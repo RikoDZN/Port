@@ -900,6 +900,76 @@ a:hover{color:inherit}
    screen-sized layer: no separate GPU layers sized to the giant letters. */
 .zi-stage[data-deep] .zi-mi .zi-echo{animation:none !important}
 .zi-stage[data-deep] .zi-mi .zi-word{transform:none !important;filter:none !important;transition:none !important;will-change:auto !important}
+
+/* ============ home screen ============ */
+.hs{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#07060A;isolation:isolate;--hp:0}
+.hs-bg{position:absolute;inset:0;z-index:0;transform:translateY(calc(var(--hp) * 18%))}
+.hs-cam{position:absolute;inset:0;transition:transform 2.2s cubic-bezier(0.16,1,0.3,1),opacity 1.1s ease}
+.hs-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.hs-slide[data-on]{opacity:1;z-index:2}
+.hs-slide[data-was]{opacity:1;z-index:1;transition:opacity 0s 1.4s}
+.hs-slide img{width:100%;height:100%;object-fit:cover;object-position:var(--hx,50%) 38%;transform:scale(1.04)}
+.hs-slide[data-on] img{animation:hsPush 9s cubic-bezier(0.2,0.6,0.3,1) both}
+@keyframes hsPush{from{transform:scale(1.16)}to{transform:scale(1.04)}}
+.hs-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:
+  linear-gradient(90deg,rgba(7,6,10,0.86) 0%,rgba(7,6,10,0.5) 34%,rgba(7,6,10,0) 62%),
+  linear-gradient(0deg,#07060A 0%,rgba(7,6,10,0.78) 20%,rgba(7,6,10,0) 52%),
+  linear-gradient(180deg,rgba(7,6,10,0.6) 0%,rgba(7,6,10,0) 20%),
+  radial-gradient(70% 55% at 18% 100%,color-mix(in srgb,var(--a) 34%,transparent),transparent 70%)}
+.hs-in{position:absolute;z-index:4;left:clamp(20px,5vw,80px);bottom:calc(min(13.4vw,30svh) * 0.8 + clamp(28px,4vh,56px));width:min(620px,calc(100% - 40px));transform:translateY(calc(var(--hp) * -40px))}
+.hs-in .kick{margin:0 0 18px}
+.hs-line{margin:0;font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(30px,3.6vw,56px);line-height:1.02;letter-spacing:-0.02em;color:#fff;text-wrap:balance}
+.hs-line em{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-stretch:100%;letter-spacing:-0.01em;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:0.06em}
+.hs-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hs-cta .b{white-space:nowrap}
+.hs-side{position:absolute;z-index:4;right:clamp(20px,4vw,64px);bottom:calc(min(13.4vw,30svh) * 0.8 + clamp(28px,4vh,56px));width:300px}
+.hs-lab{margin:0 0 12px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.hs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hs-item{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:14px;width:100%;padding:8px;border:0;border-radius:14px;background:rgba(10,9,14,0.42);color:#fff;text-align:left;cursor:pointer;position:relative;overflow:hidden;opacity:0.62;transition:opacity 0.3s ease,background-color 0.3s ease}
+.hs-item img{width:84px;aspect-ratio:16 / 9;object-fit:cover;border-radius:8px}
+.hs-item .t{display:flex;flex-direction:column;min-width:0}
+.hs-item b{font-family:Anybody,sans-serif;font-stretch:115%;font-weight:800;font-size:15px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-item .t .mono{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.62);margin-top:4px}
+.hs-item:hover{opacity:0.9}
+.hs-item[data-on]{opacity:1;background:rgba(20,17,27,0.72)}
+.hs-item .bar{position:absolute;left:8px;right:8px;bottom:3px;height:2px;border-radius:2px;background:rgba(255,255,255,0.12);overflow:hidden}
+.hs-item .bar i{position:absolute;inset:0;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+.hs-item[data-on] .bar i{animation:hsBar var(--hsd,6500ms) linear both}
+.hs[data-paused] .hs-item[data-on] .bar i{animation-play-state:paused}
+@keyframes hsBar{to{transform:scaleX(1)}}
+.hs-mark{position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:center;overflow:hidden;line-height:0.8;pointer-events:none;transform:translateY(calc(var(--hp) * 30%))}
+.hs-mk{display:flex;font-family:Anybody,sans-serif;font-weight:900;font-stretch:150%;font-size:min(13.4vw,30svh);letter-spacing:-0.045em;white-space:nowrap;padding:0 0.04em 0.02em}
+.hs-mk span{display:block;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 46%,rgba(255,255,255,0.18) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs-mk span:nth-child(2){background:var(--sun);-webkit-background-clip:text;background-clip:text}
+/* entrance, held while the loading animation plays */
+.hs-cam,.hs-in > *,.hs-side,.hs-mk span{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.16,1,0.3,1)}
+.hs-in > *{transition-duration:0.9s;transition-delay:calc(0.55s + var(--d,0s))}
+.hs-in > :nth-child(2){--d:0.08s}
+.hs-in > :nth-child(3){--d:0.16s}
+.hs-side{transition-duration:1s;transition-delay:0.75s}
+.hs-mk span{transition-duration:1.1s;transition-delay:calc(0.2s + var(--k) * 0.06s)}
+.hs[data-wait] .hs-cam{transform:scale(1.3);opacity:0}
+.hs[data-wait] .hs-in > *{opacity:0;transform:translateY(26px)}
+.hs[data-wait] .hs-side{opacity:0;transform:translateX(34px)}
+.hs[data-wait] .hs-mk span{transform:translateY(105%)}
+@media (max-width:1000px){.hs-side{width:250px}.hs-item{grid-template-columns:64px 1fr}.hs-item img{width:64px}}
+@media (max-width:760px){
+  .hs-in{bottom:calc(min(13.4vw,30svh) * 0.8 + 74px);left:20px;width:calc(100% - 40px)}
+  .hs-line{font-size:clamp(26px,7.4vw,34px)}
+  .hs-cta .b{flex:1;justify-content:center}
+  .hs-side{left:20px;right:20px;width:auto;bottom:calc(min(13.4vw,30svh) * 0.8 + 22px)}
+  .hs-lab{display:none}
+  .hs-list{flex-direction:row;gap:6px}
+  .hs-list li{flex:1}
+  .hs-item{display:block;height:30px;padding:0;background:none;opacity:1}
+  .hs-item img,.hs-item .t{display:none}
+  .hs-item .bar{left:0;right:0;bottom:auto;top:13px;height:3px;background:rgba(255,255,255,0.25)}
+  .hs-item[data-on]{background:none}
+  .hs-shade{background:
+    linear-gradient(0deg,#07060A 0%,rgba(7,6,10,0.85) 34%,rgba(7,6,10,0.15) 66%,rgba(7,6,10,0.35) 100%),
+    radial-gradient(90% 50% at 20% 100%,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%)}
+}
+@media (prefers-reduced-motion: reduce){.hs-slide[data-on] img{animation:none}.hs-bg,.hs-in,.hs-mark{transform:none}}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -966,34 +1036,25 @@ a:hover{color:inherit}
 </header>
 
 <!-- HERO: ZOOM-THROUGH INTRO, THEN POSTER -->
-<section id="top" class="zi" aria-label="Intro">
-<div class="zi-pin">
-<div class="zi-stage">
-<img class="zi-img" src="images/w13-sea-queen-lg.webp" alt="Sea Queen wallpaper by RikoDZN: a sea queen with glowing yellow eyes holding a trident, rising from the ocean under a full moon" fetchpriority="high" decoding="async">
-<div class="zi-shade" aria-hidden="true"></div>
-<div class="zi-mask" aria-hidden="true"><div class="zi-mi"><p class="zi-echo e1"><span>RIKODZN</span></p><p class="zi-echo e2"><span>RIKODZN</span></p><p class="zi-echo e3"><span>RIKODZN</span></p><p class="zi-echo e4"><span>RIKODZN</span></p><i class="zi-beam"></i><p class="zi-word"><span>R</span><span class="zi-i">I</span><span>K</span><span>O</span><span>D</span><span>Z</span><span>N</span></p></div></div>
-<i class="zi-floor" aria-hidden="true"></i>
-<i class="zi-flare" aria-hidden="true"></i>
-<p class="zi-rf2" aria-hidden="true"><span>R</span><span>I</span><span>K</span><span>O</span><span>D</span><span>Z</span><span>N</span></p>
-<div class="zi-top" aria-hidden="true"><p class="kick mono"><i></i>Commissions open · Fortnite &amp; UEFN</p></div>
-<div class="zi-hud" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-<p class="h tl mono"><b class="rec"></b>Rec · <span class="zi-tc">00:00:00:00</span></p>
-<p class="h tr mono">RikoDZN / Portfolio · 18 pieces</p>
-<p class="h bl mono">Key art · Thumbnails · 3D renders · Wallpapers</p>
-<p class="h br mono">Rendered in Blender · Finished in Photoshop</p></div>
-<p class="zi-cue mono" aria-hidden="true">Scroll to enter<i></i></p>
-<div class="zi-ui">
+<section id="top" class="hs" aria-label="Intro">
+<div class="hs-bg" aria-hidden="true"><div class="hs-cam">
+<sc-for list="{{ hs }}" as="h"><figure class="hs-slide {{ h.cls }}" style="--hx: {{ h.x }}"><img src="{{ h.src }}" alt="" decoding="async" loading="{{ h.load }}"></figure></sc-for>
+</div><i class="hs-shade"></i></div>
+<div class="hs-in">
 <p class="kick mono"><i aria-hidden="true"></i>Commissions open · Fortnite &amp; UEFN</p>
-<h1 class="cv-h" aria-label="RikoDZN"><span class="cw" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span></span><span class="cw o" aria-hidden="true"><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
-<p class="cv-sub">Key art, thumbnails &amp; 3D renders that <em>win the click.</em></p>
-<div class="cv-cta">
+<p class="hs-line">Key art, thumbnails &amp; 3D renders that <em>win the click.</em></p>
+<div class="hs-cta">
 <a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g mag" href="#work" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See the work</a>
 </div>
-<p class="zi-plat mono"><span>Map key art</span><span>Thumbnails</span><span>3D renders</span><span>Wallpapers</span></p>
 </div>
+<div class="hs-side">
+<p class="hs-lab mono">Now showing</p>
+<ol class="hs-list">
+<sc-for list="{{ hs }}" as="h"><li><button type="button" class="hs-item" data-k="{{ h.k }}" aria-label="Show {{ h.name }}"><img src="{{ h.sm }}" alt="" loading="lazy" decoding="async"><span class="t"><b>{{ h.name }}</b><span class="mono">{{ h.cat }}</span></span><i class="bar"><i></i></i></button></li></sc-for>
+</ol>
 </div>
-</div>
+<h1 class="hs-mark" aria-label="RikoDZN"><span class="hs-mk" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
 </section>
 
 <!-- SHARD STRIP -->
@@ -1453,6 +1514,7 @@ class Component extends DCLogic {
       const op = (i) => (e) => this.openArt(i, e ? e.currentTarget : null);
       const tb = (t) => () => this.setState({ tab: t });
       this._zx = {
+        hs: [15, 14, 4, 0, 7].map((i, k) => ({ k: k, name: P[i].name, cat: P[i].cat, src: P[i].lg, sm: P[i].sm, cls: k === 0 ? 'hs-first' : '', load: k === 0 ? 'eager' : 'lazy', x: ['48%', '46%', '34%', '50%', '58%'][k] })),
         shards: [14, 2, 7, 3, 15, 9, 10, 1, 17, 0, 13].map((i) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, open: op(i) })),
         ch: {
           a: { open: op(14), s0: op(4), s1: op(12), go: tb('map') },
@@ -1465,6 +1527,7 @@ class Component extends DCLogic {
     return {
       v2Cls: (s.mo ? 'mo' : '') + (s.zo ? ' zo' : '') + (s.pv ? ' pv' : '') + (af === 'Classic serif' ? ' af-classic' : (af === 'Brush script' ? ' af-brush' : '')),
       shards: this._zx.shards,
+      hs: this._zx.hs,
       shdDown: (e) => this.shdDown(e),
       shdMove: (e) => this.shdMove(e),
       shdUp: (e) => this.shdUp(e),
@@ -2831,6 +2894,7 @@ class Component extends DCLogic {
       if (look() !== before) el.removeAttribute('data-ad');
     };
     try { document.addEventListener('animationend', this._onAnEnd, true); } catch (err) {}
+    try { this.hsInit(); } catch (err) {}
     try { this.motionInit(); } catch (err) {}
     try { this.ldInit(); } catch (err) {}
     try { this.visInit(); } catch (err) {}
@@ -2865,7 +2929,7 @@ class Component extends DCLogic {
     if (!el || window.getComputedStyle(el).display === 'none') return;
     const t0 = performance.now();
     const MIN = 1500, MAX = 3200;
-    const imgs = [].slice.call(document.querySelectorAll('.zi-img'));
+    const imgs = [].slice.call(document.querySelectorAll('.hs-first img'));
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
     const n = el.querySelector('.ld-n');
@@ -3018,6 +3082,57 @@ class Component extends DCLogic {
     const y = Math.max(0, el.getBoundingClientRect().top - (root ? 0 : sc.getBoundingClientRect().top) + sc.scrollTop);
     const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     try { sc.scrollTo({ top: id === 'top' ? 0 : y, behavior: rm ? 'auto' : 'smooth' }); } catch (err) { sc.scrollTop = id === 'top' ? 0 : y; }
+  }
+  // Home screen: full-screen rotation of the best pieces with a "Now showing" index.
+  // Active state lives in data attributes (not template classes) so re-renders keep it.
+  hsInit() {
+    const hs = document.querySelector('.hs');
+    if (!hs || hs.__init) return;
+    hs.__init = true;
+    const slides = [].slice.call(hs.querySelectorAll('.hs-slide'));
+    const items = [].slice.call(hs.querySelectorAll('.hs-item'));
+    if (!slides.length) return;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const DUR = 6500;
+    let cur = -1, timer = 0, paused = false;
+    const go = (k) => {
+      k = (k + slides.length) % slides.length;
+      if (k === cur) return;
+      const prev = cur;
+      cur = k;
+      slides.forEach((el, i) => {
+        if (i === k) el.setAttribute('data-on', '');
+        else el.removeAttribute('data-on');
+        if (i === prev) el.setAttribute('data-was', ''); else el.removeAttribute('data-was');
+      });
+      // warm up the next image so the crossfade never waits on a download
+      const nx = slides[(k + 1) % slides.length].querySelector('img');
+      if (nx && nx.loading === 'lazy') nx.loading = 'eager';
+      items.forEach((el, i) => {
+        el.removeAttribute('data-on');
+        if (i === k) { void el.offsetWidth; el.setAttribute('data-on', ''); el.setAttribute('aria-current', 'true'); } else el.removeAttribute('aria-current');
+      });
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (!paused && !rm) timer = setTimeout(() => go(cur + 1), DUR); };
+    const pause = (v) => { paused = v; if (v) { clearTimeout(timer); hs.setAttribute('data-paused', ''); } else { hs.removeAttribute('data-paused'); schedule(); } };
+    hs.style.setProperty('--hsd', DUR + 'ms');
+    items.forEach((el, i) => el.addEventListener('click', () => go(i)));
+    try {
+      new window.IntersectionObserver((es) => es.forEach((e) => pause(!e.isIntersecting))).observe(hs);
+      document.addEventListener('visibilitychange', () => pause(document.hidden));
+    } catch (err) {}
+    // Hold the entrance until the loading animation flies out (only if it is playing).
+    const ld = document.querySelector('.ld');
+    const ldOn = ld && window.getComputedStyle(ld).display !== 'none' && !ld.getAttribute('data-ld');
+    const start = () => { if (hs.hasAttribute('data-wait')) { hs.removeAttribute('data-wait'); } go(0); };
+    if (ldOn && !rm) {
+      hs.setAttribute('data-wait', '');
+      const mo = new MutationObserver(() => { if (ld.getAttribute('data-ld')) { mo.disconnect(); start(); } });
+      mo.observe(ld, { attributes: true, attributeFilter: ['data-ld'] });
+      setTimeout(() => { mo.disconnect(); start(); }, 6600);
+    } else start();
+    this._hsEl = hs;
   }
   ziOrigin(mask, word, ii) {
     const fst = document.fonts ? document.fonts.status : 'loaded';
@@ -3275,6 +3390,11 @@ class Component extends DCLogic {
     }
   }
   navScroll() {
+    const hsEl = this._hsEl;
+    if (hsEl) {
+      const hp = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
+      if (hp !== this._hsP && (hp < 1 || this._hsP !== 1)) { this._hsP = hp; hsEl.style.setProperty('--hp', hp.toFixed(3)); }
+    }
     if (!this._hasEnd && this._onRest) this.wkRestSoon();
     if (this._navRaf) return;
     this._navRaf = requestAnimationFrame(() => {

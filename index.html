@@ -132,7 +132,7 @@ a:hover{color:inherit}
 @media (max-height:100000px) and (prefers-reduced-motion: no-preference){
 .v2.zo .zi-pin{height:calc(100vh + 230vh)}
 .v2.zo .zi-stage{position:sticky;top:0;height:100vh;min-height:0}
-.v2.zo .zi-mask{display:flex;position:absolute;inset:0;z-index:4;align-items:center;justify-content:center;background:#000;mix-blend-mode:multiply;transform:translate(var(--ztx,0px),var(--zty,0px)) scale(var(--zs,1));transform-origin:var(--zox,50%) var(--zoy,50%);opacity:var(--zmo,1);pointer-events:none}
+.v2.zo .zi-mask{display:flex;position:absolute;inset:0;z-index:4;align-items:center;justify-content:center;background:#000;mix-blend-mode:multiply;opacity:var(--zmo,1);pointer-events:none;overflow:hidden}
 .v2.zo .zi-cue{display:flex;position:absolute;left:0;right:0;bottom:clamp(26px,5vh,54px);z-index:5;flex-direction:column;align-items:center;gap:12px;margin:0;color:#E6E3EC;opacity:var(--zco,1);pointer-events:none}
 .v2.zo .zi-cue i{display:block;width:1.5px;height:46px;background:linear-gradient(180deg,var(--a),transparent);animation:cueDrop 1.8s ease-in-out infinite}
 .v2.zo .zi-ui{opacity:var(--zu,0);transform:translateY(calc((1 - var(--zu,0)) * 44px));filter:blur(calc((1 - var(--zu,0)) * 10px))}
@@ -887,7 +887,19 @@ a:hover{color:inherit}
 @media (pointer:coarse),(max-width:760px){
   .zi-flare{mix-blend-mode:normal}
 }
-.zi-stage[data-zooming] .zi-mask{will-change:transform,opacity}
+
+
+
+/* Zoom through the "I": the text itself grows (font size) instead of a scaled-up
+   layer, so no browser ever has to hold a giant magnified copy (Safari crashed). */
+.zi-mi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translate(var(--zmx,0px),var(--zmy,0px)) scale(var(--zmk,1));transform-origin:var(--zqx,50%) var(--zqy,50%)}
+.zi-mi .zi-word,.zi-mi .zi-echo{font-size:calc(min(13.6vw,30vh) * var(--zf,1))}
+.zi-mi .zi-echo{-webkit-text-stroke-width:calc(2px * var(--zf,1))}
+@media (max-width:760px){.zi-mi .zi-word,.zi-mi .zi-echo{font-size:calc(min(13.6vw,24vh) * var(--zf,1))}.zi-mi .zi-echo{-webkit-text-stroke-width:calc(1.2px * var(--zf,1))}}
+/* While zoomed in, keep the growing text painted inside the overlay's own
+   screen-sized layer: no separate GPU layers sized to the giant letters. */
+.zi-stage[data-deep] .zi-mi .zi-echo{animation:none !important}
+.zi-stage[data-deep] .zi-mi .zi-word{transform:none !important;filter:none !important;transition:none !important;will-change:auto !important}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -959,7 +971,7 @@ a:hover{color:inherit}
 <div class="zi-stage">
 <img class="zi-img" src="images/w13-sea-queen-lg.webp" alt="Sea Queen wallpaper by RikoDZN: a sea queen with glowing yellow eyes holding a trident, rising from the ocean under a full moon" fetchpriority="high" decoding="async">
 <div class="zi-shade" aria-hidden="true"></div>
-<div class="zi-mask" aria-hidden="true"><p class="zi-echo e1"><span>RIKODZN</span></p><p class="zi-echo e2"><span>RIKODZN</span></p><p class="zi-echo e3"><span>RIKODZN</span></p><p class="zi-echo e4"><span>RIKODZN</span></p><i class="zi-beam"></i><p class="zi-word"><span>R</span><span class="zi-i">I</span><span>K</span><span>O</span><span>D</span><span>Z</span><span>N</span></p></div>
+<div class="zi-mask" aria-hidden="true"><div class="zi-mi"><p class="zi-echo e1"><span>RIKODZN</span></p><p class="zi-echo e2"><span>RIKODZN</span></p><p class="zi-echo e3"><span>RIKODZN</span></p><p class="zi-echo e4"><span>RIKODZN</span></p><i class="zi-beam"></i><p class="zi-word"><span>R</span><span class="zi-i">I</span><span>K</span><span>O</span><span>D</span><span>Z</span><span>N</span></p></div></div>
 <i class="zi-floor" aria-hidden="true"></i>
 <i class="zi-flare" aria-hidden="true"></i>
 <p class="zi-rf2" aria-hidden="true"><span>R</span><span>I</span><span>K</span><span>O</span><span>D</span><span>Z</span><span>N</span></p>
@@ -1406,7 +1418,7 @@ class Component extends DCLogic {
       const open = (i) => (e) => this.openArt(i, e ? e.currentTarget : null);
       this._fx = {
         cv: this.cvOrder().map((idx, k) => ({ src: P[idx].sm, open: open(idx), load: (e) => this.cvImg(k, e) })),
-        wk: this.wkList().map((idx, k) => ({ k: k, idx: idx, name: P[idx].name, src: P[idx].lg, sm: P[idx].sm, label: 'Show ' + P[idx].name, load: (e) => this.wkImg(k, e, 'lg'), smLoad: (e) => this.wkImg(k, e, 'sm'), go: () => this.wkGo(k) })),
+        wk: this.wkList().map((idx, k) => ({ k: k, idx: idx, name: P[idx].name, src: (typeof window !== 'undefined' && window.innerWidth <= 760 ? P[idx].sm : P[idx].lg), sm: P[idx].sm, label: 'Show ' + P[idx].name, load: (e) => this.wkImg(k, e, 'lg'), smLoad: (e) => this.wkImg(k, e, 'sm'), go: () => this.wkGo(k) })),
         arch: [4, 0, 1, 2, 3, 14, 7, 12, 17, 10, 15, 5, 6, 8, 9, 11, 13, 16].map((idx) => ({ id: P[idx].id, name: P[idx].name, cat: P[idx].cat, c: P[idx].c, src: P[idx].sm, alt: P[idx].alt, size: idx === 4 ? 'big' : (idx === 14 ? 'big rt' : ''), label: 'View ' + P[idx].name + ' full size', open: open(idx) })),
         svc: this.services()
       };
@@ -3028,6 +3040,7 @@ class Component extends DCLogic {
       }
     } catch (err) {}
     this._zo = [word.offsetLeft + ii.offsetLeft + cx, word.offsetTop + ii.offsetTop + cy, mask.offsetWidth, mask.offsetHeight];
+    this._zFont = parseFloat(window.getComputedStyle(word).fontSize) || 60;
     mask.style.setProperty('--zox', this._zo[0].toFixed(1) + 'px');
     mask.style.setProperty('--zoy', this._zo[1].toFixed(1) + 'px');
   }
@@ -3206,17 +3219,32 @@ class Component extends DCLogic {
         const mask = stage.querySelector('.zi-mask');
         const word = stage.querySelector('.zi-word');
         const ii = stage.querySelector('.zi-i');
-        if (mask && word && ii) this.ziOrigin(mask, word, ii);
+        if (mask && word && ii && (!this._zo || !this._zf || this._zf < 1.002)) this.ziOrigin(mask, word, ii);
         const z = Math.min(1, p / 0.7);
         const ez = z * z * (3 - 2 * z);
         const st = stage.style;
-        st.setProperty('--zs', Math.exp(ez * Math.log(70)).toFixed(3));
+        const zs = Math.exp(ez * Math.log(70));
         const zo0 = this._zo;
         if (zo0 && mask) {
           const pull = Math.min(1, ez * 1.6);
-          mask.style.setProperty('--ztx', ((zo0[2] / 2 - zo0[0]) * pull).toFixed(1) + 'px');
-          mask.style.setProperty('--zty', ((zo0[3] / 2 - zo0[1]) * pull).toFixed(1) + 'px');
-        }
+          const tx = (zo0[2] / 2 - zo0[0]) * pull, ty = (zo0[3] / 2 - zo0[1]) * pull;
+          // Text grows zs times around the overlay centre; shift it so the "I" stays
+          // where a zs-times magnification around the "I" would put it.
+          const cx = zo0[2] / 2, cy = zo0[3] / 2;
+          // Browsers cap text at about 10,000px, so the text grows up to just
+          // under that and the rest of the zoom is a scale around the "I".
+          const zf = Math.min(zs, 8000 / (this._zFont || 60));
+          const dx = (1 - zf) * (zo0[0] - cx) + tx, dy = (1 - zf) * (zo0[1] - cy) + ty;
+          st.setProperty('--zmx', dx.toFixed(2) + 'px');
+          st.setProperty('--zmy', dy.toFixed(2) + 'px');
+          st.setProperty('--zmk', (zs / zf).toFixed(4));
+          st.setProperty('--zqx', (zo0[0] + tx - dx).toFixed(2) + 'px');
+          st.setProperty('--zqy', (zo0[1] + ty - dy).toFixed(2) + 'px');
+          this._zf = zf;
+        } else this._zf = zs;
+        const deep = zs > 1.01;
+        if (deep !== !!this._zDeep) { this._zDeep = deep; if (deep) stage.setAttribute('data-deep', ''); else stage.removeAttribute('data-deep'); }
+        st.setProperty('--zf', this._zf.toFixed(4));
         st.setProperty('--zmo', Math.min(1, Math.max(0, (1 - z) / 0.12)).toFixed(3));
         st.setProperty('--zi', (1.32 - ez * 0.28 - Math.max(0, p - 0.7) * 0.06).toFixed(4));
         st.setProperty('--zco', Math.max(0, 1 - p / 0.08).toFixed(3));
@@ -3336,9 +3364,34 @@ class Component extends DCLogic {
   };
   var hole = function (s, scope) { var m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(s || ''); return m ? get(m[1], scope) : s; };
   var fill = function (s, scope) { return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { var v = get(p, scope); return v == null ? '' : String(v); }); };
-  function build(node, scope) {
-    if (node.nodeType === 3) return [document.createTextNode(fill(node.data, scope))];
-    if (node.nodeType !== 1) return [];
+  // Parts of the template with no {{holes}}, loops or conditions never change,
+  // so after the first render they are skipped instead of rebuilt. Changed parts
+  // are built in an inert document so their images don't start loading twice.
+  var idoc = document.implementation.createHTMLDocument('');
+  var rendered = false;
+  function isStatic(node) {
+    if (node.__st !== undefined) return node.__st;
+    var st = true;
+    if (node.nodeType === 3) st = node.data.indexOf('{{') < 0;
+    else if (node.nodeType === 1) {
+      if (node.localName === 'sc-for' || node.localName === 'sc-if') st = false;
+      else {
+        for (var i = 0; i < node.attributes.length && st; i++) if (node.attributes[i].value.indexOf('{{') >= 0) st = false;
+        for (var j = 0; j < node.childNodes.length && st; j++) if (!isStatic(node.childNodes[j])) st = false;
+      }
+    }
+    node.__st = st;
+    return st;
+  }
+  function build(node, scope, full) {
+    if (node.nodeType !== 1 && node.nodeType !== 3) return [];
+    if (rendered && !full && isStatic(node)) {
+      var mk = idoc.createComment('');
+      mk.__skip = true; mk.__tplN = node; mk.__scope = scope;
+      return [mk];
+    }
+    var D = rendered ? idoc : document;
+    if (node.nodeType === 3) { var tx = D.createTextNode(fill(node.data, scope)); tx.__tpl = node; return [tx]; }
     var tag = node.localName;
     if (tag === 'sc-for') {
       var list = hole(node.getAttribute('list'), scope) || [];
@@ -3347,17 +3400,17 @@ class Component extends DCLogic {
       list.forEach(function (item) {
         var s2 = Object.create(scope);
         s2[as] = item;
-        node.childNodes.forEach(function (ch) { out.push.apply(out, build(ch, s2)); });
+        node.childNodes.forEach(function (ch) { out.push.apply(out, build(ch, s2, full)); });
       });
       return out;
     }
     if (tag === 'sc-if') {
       if (!hole(node.getAttribute('value'), scope)) return [];
       var o2 = [];
-      node.childNodes.forEach(function (ch) { o2.push.apply(o2, build(ch, scope)); });
+      node.childNodes.forEach(function (ch) { o2.push.apply(o2, build(ch, scope, full)); });
       return o2;
     }
-    var el = document.createElementNS(node.namespaceURI, node.localName);
+    var el = D.createElementNS(node.namespaceURI, node.localName);
     var h = {}, ta = [];
     Array.from(node.attributes).forEach(function (a) {
       if (a.name.indexOf('hint-') === 0) return;
@@ -3365,10 +3418,16 @@ class Component extends DCLogic {
       el.setAttribute(a.name, fill(a.value, scope));
       ta.push(a.name);
     });
-    el.__h = h; el.__ta = ta;
+    el.__h = h; el.__ta = ta; el.__tpl = node;
     wire(el);
-    node.childNodes.forEach(function (ch) { build(ch, scope).forEach(function (n) { el.appendChild(n); }); });
+    node.childNodes.forEach(function (ch) { build(ch, scope, full).forEach(function (n) { el.appendChild(n); }); });
     return [el];
+  }
+  // Turn any skip markers inside a brand-new node into real content.
+  function realize(n) {
+    if (n.__skip) return build(n.__tplN, n.__scope, true)[0];
+    if (n.nodeType === 1) Array.from(n.childNodes).forEach(function (c) { var r = realize(c); if (r !== c) c.replaceWith(r); });
+    return n;
   }
   function wire(el) {
     el.__w = el.__w || {};
@@ -3379,14 +3438,15 @@ class Component extends DCLogic {
     });
   }
   function morph(a, b) {
-    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
-    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+    if (b.__skip) { if (a.__tpl !== b.__tplN) a.replaceWith(realize(b)); return; }
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(realize(b)); return; }
+    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; a.__tpl = b.__tpl; return; }
     (a.__ta || []).forEach(function (n) { if (!b.hasAttribute(n)) a.removeAttribute(n); });
     Array.from(b.attributes).forEach(function (at) { if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); });
-    a.__ta = b.__ta; a.__h = b.__h;
+    a.__ta = b.__ta; a.__h = b.__h; a.__tpl = b.__tpl;
     wire(a);
     var ac = Array.from(a.childNodes), bc = Array.from(b.childNodes);
-    bc.forEach(function (n, i) { if (i < ac.length) morph(ac[i], n); else a.appendChild(n); });
+    bc.forEach(function (n, i) { if (i < ac.length) morph(ac[i], n); else a.appendChild(realize(n)); });
     for (var i = bc.length; i < ac.length; i++) ac[i].remove();
   }
   var root = document.createElement('div');
@@ -3396,8 +3456,8 @@ class Component extends DCLogic {
     var scope = comp.renderVals();
     var frag = [];
     tpl.content.childNodes.forEach(function (ch) { frag.push.apply(frag, build(ch, scope)); });
-    if (!root.firstChild) { frag.forEach(function (n) { root.appendChild(n); }); return; }
-    var wrap = document.createElement('div');
+    if (!root.firstChild) { frag.forEach(function (n) { root.appendChild(n); }); rendered = true; return; }
+    var wrap = idoc.createElement('div');
     frag.forEach(function (n) { wrap.appendChild(n); });
     wrap.__ta = []; wrap.__h = {};
     morph(root, wrap);

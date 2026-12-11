@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=9f65b2b0">
+<link rel="stylesheet" href="site.css?v=193143c6">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -98,26 +98,44 @@
 <p class="lab mono rv-t scr">Process</p>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><em class="wi" style="--wi: 2">passes</em></span></h2>
 </div>
-<p class="note rv">Every piece goes through the same four passes, from the first pose to the last glow.</p>
+<p class="note rv">Click through all four passes — every interactive stage uses my real renders, from framing to Blender lighting and Photoshop finish.</p>
 </div>
-<div class="proc-pin">
-<div class="proc-stage wrap">
-<div class="pl">
-<div class="pstep s1">
-<div class="ps-t"><span class="ps-n mono">01</span><h3 class="ps-h">Rig &amp; pose</h3><p class="ps-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender, so the silhouette reads before any colour goes on.</p><ul class="ps-k mono"><li>Blender</li><li>Auto-Rig Pro</li></ul></div>
-<figure class="ps-f"><img src="images/w05-loadouts-lg.webp" alt="YouTube thumbnail: a purple-haired anime-style character holding a golden minigun beside three new item cards, with the text Loadouts" loading="lazy" decoding="async"><figcaption class="mono">Example · Loadouts</figcaption></figure>
+<div class="wrap">
+<div class="proc-deck" id="procDeck">
+<div class="proc-tabs" role="tablist" aria-label="Production passes">
+<button type="button" class="proc-tab" role="tab" aria-selected="true" data-stage="0">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 01</span><span class="mono" style="color:var(--lab)">Blender · Auto-Rig Pro</span></div>
+<h3 class="proc-tab-h">Rig &amp; pose</h3>
+<p class="proc-tab-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="1">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 02</span><span class="mono" style="color:var(--lab)">Blender · EEVEE</span></div>
+<h3 class="proc-tab-h">Light &amp; render</h3>
+<p class="proc-tab-p">Key, rim and bounce lights carve out the characters, rendered in EEVEE so I can dial in the mood fast.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="2">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 03</span><span class="mono" style="color:var(--a)">Crowd Scatter add-on</span></div>
+<h3 class="proc-tab-h">Crowds &amp; effects</h3>
+<p class="proc-tab-p">Props, confetti and effects fill the frame. Crowd Scatter, my own Blender add-on, wraps crowds around the hero without clipping.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="3">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 04</span><span class="mono" style="color:var(--lab)">Photoshop</span></div>
+<h3 class="proc-tab-h">Finish &amp; text</h3>
+<p class="proc-tab-p">Glow, colour and the headline text that sells the click go on last in Photoshop — tested at phone-feed size.</p>
+</button>
 </div>
-<div class="pstep s2">
-<div class="ps-t"><span class="ps-n mono">02</span><h3 class="ps-h">Light &amp; render</h3><p class="ps-p">Key, rim and bounce lights carve out the faces, rendered in EEVEE so I can try ideas fast.</p><ul class="ps-k mono"><li>Blender</li><li>EEVEE</li></ul></div>
-<figure class="ps-f"><img src="images/w18-entity-hunters-lg.webp" alt="Map key art: survivors with a flashlight in a red-lit alley surrounded by shadowy creatures, with the title Entity Hunters Early Access" loading="lazy" decoding="async"><figcaption class="mono">Example · Entity Hunters</figcaption></figure>
+<div class="proc-view">
+<div class="proc-vp-bar">
+<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition check)</span>
+<div class="proc-vp-ctrl" id="procVpCtrl"></div>
 </div>
-<div class="pstep s3">
-<div class="ps-t"><span class="ps-n mono">03</span><h3 class="ps-h">Crowds &amp; effects</h3><p class="ps-p">Confetti, props and effects fill the frame. For crowd scenes, Crowd Scatter, my own add-on, wraps characters around the hero without clipping into it.</p><ul class="ps-k mono"><li>Blender</li><li class="me">Crowd Scatter</li></ul></div>
-<figure class="ps-f"><img src="images/w03-crowd-lg.webp" alt="3D render: a character in a red shirt stands on top of a wooden tower, surrounded by a huge crowd of characters in purple tracksuits" loading="lazy" decoding="async"><figcaption class="mono">Example · Crowd render</figcaption></figure>
+<div class="proc-stage-box" id="procStageBox" data-mode="grid">
+<img class="proc-stage-img" id="procStageImg" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" decoding="async">
+<div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
 </div>
-<div class="pstep s4">
-<div class="ps-t"><span class="ps-n mono">04</span><h3 class="ps-h">Finish &amp; text</h3><p class="ps-p">Glow, colour and the headline text that sells the click go on last, in Photoshop.</p><ul class="ps-k mono"><li>Photoshop</li></ul></div>
-<figure class="ps-f"><img src="images/w04-best30-lg.webp" alt="YouTube thumbnail: three characters on first, second and third place podiums under falling confetti, with the text Best 30 year old" loading="lazy" decoding="async"><figcaption class="mono">Example · Best 30 Year Old</figcaption></figure>
+<div class="proc-vp-foot">
+<p id="procVpNote">Toggle the rule-of-thirds and Discover safe-frame overlay to see how the silhouette and focal points lock in.</p>
+<a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
 </div>
 </div>
@@ -198,6 +216,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=54bfc154"></script>
+<script defer src="site.js?v=28a88a33"></script>
 </body>
 </html>

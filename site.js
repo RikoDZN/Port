@@ -1528,50 +1528,169 @@ class Component extends DCLogic {
         }), { rootMargin: '100% 0px 100% 0px' });
         this._wkIO.observe(wk);
       } else { wkHook(true); if (wk && !this._wkTried) this.wkInit(null); }
-      this.procKeyLightInit();
+      this.v2Init();
     } catch (err) { wkHook(true); }
   }
-  procKeyLightInit() {
-    const fig = document.querySelector('.pstep.s2 .ps-f');
-    if (!fig || !fig.querySelector('img') || fig.classList.contains('ps-kl')) return;
-    fig.classList.add('ps-kl');
+  v2Init() {
+    this.hwParallaxInit();
+    this.budBuilderInit();
+    this.procStudioInit();
+  }
+  hwParallaxInit() {
+    const hw = document.querySelector('.hw');
+    const wall = hw && hw.querySelector('.hw-wall');
+    if (!hw || !wall || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, vis = true;
+    const step = () => {
+      raf = 0;
+      if (!vis || this._dead) return;
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      wall.style.setProperty('--hx', cx.toFixed(2) + 'deg');
+      wall.style.setProperty('--hy', cy.toFixed(2) + 'deg');
+      if (Math.abs(tx - cx) > 0.03 || Math.abs(ty - cy) > 0.03) raf = requestAnimationFrame(step);
+    };
+    hw.addEventListener('pointermove', (e) => {
+      if (!vis) return;
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      tx = ((e.clientX / w) - 0.5) * 6.5;
+      ty = ((e.clientY / h) - 0.5) * -5;
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    if (window.IntersectionObserver) {
+      new window.IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(hw);
+    }
+  }
+  svcCardsInit() {
+    document.querySelectorAll('.svc .card').forEach((card) => {
+      if (card.querySelector('.card-links')) return;
+      const nameEl = card.querySelector('.card-name');
+      const body = card.querySelector('.card-body');
+      if (!nameEl || !body) return;
+      const name = encodeURIComponent(nameEl.textContent.trim() + ' — my budget');
+      const row = document.createElement('div');
+      row.className = 'card-links';
+      row.innerHTML = '<a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject=' + name + '">Negotiate budget</a>';
+      body.appendChild(row);
+    });
+  }
+  budBuilderInit() {
+    const wrap = document.querySelector('.bud-build');
+    if (!wrap || wrap.dataset.ready) return;
+    wrap.dataset.ready = '1';
+    const chips = [].slice.call(wrap.querySelectorAll('.bud-chip'));
+    const est = wrap.querySelector('.bud-est');
+    const mail = document.querySelector('.bud-mail');
+    const update = () => {
+      const picked = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
+      const sum = picked.reduce((a, c) => a + (parseInt(c.dataset.add, 10) || 0), 0);
+      if (!picked.length) {
+        est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
+        if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
+        return;
+      }
+      const names = picked.map((c) => c.dataset.lbl).join(', ');
+      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') — always open to negotiation.';
+      if (mail) {
+        mail.href = 'mailto:dznriko061@gmail.com?subject=' + encodeURIComponent('Budget inquiry: ' + names)
+          + '&body=' + encodeURIComponent('Hi Riko,\n\nI am interested in: ' + names + ' (ballpark from $' + sum + ').\nMy budget is: $\nDeadline / details: ');
+      }
+    };
+    chips.forEach((c) => c.addEventListener('click', () => {
+      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      update();
+    }));
+  }
+  procStudioInit() {
+    const deck = document.getElementById('procDeck');
+    if (!deck || deck.dataset.ready) return;
+    deck.dataset.ready = '1';
+    const tabs = [].slice.call(deck.querySelectorAll('.proc-tab'));
+    const box = document.getElementById('procStageBox');
+    const img = document.getElementById('procStageImg');
+    const title = document.getElementById('procVpTitle');
+    const ctrl = document.getElementById('procVpCtrl');
+    const note = document.getElementById('procVpNote');
+    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const STAGES = [
+      {
+        title: 'Pass 01 · Loadouts (Composition & safe frame)',
+        src: 'images/w05-loadouts-lg.webp',
+        alt: 'Loadouts thumbnail by RikoDZN',
+        note: 'Toggle the rule-of-thirds and Discover safe-frame overlay to see how silhouettes and focal points lock in.',
+        modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
+        def: 'grid'
+      },
+      {
+        title: 'Pass 02 · Entity Hunters (Interactive Key Light)',
+        src: 'images/w18-entity-hunters-lg.webp',
+        alt: 'Entity Hunters map key art by RikoDZN',
+        note: coarse ? 'Drag sideways or tap the viewport to aim the key light, or tap Render Full.' : 'Move your pointer across the dark viewport to aim the key light, or hit Render Full.',
+        modes: [['keylight', 'Key Light'], ['full', 'Render Full']],
+        def: 'keylight'
+      },
+      {
+        title: 'Pass 03 · Crowd Render (Crowd Scatter add-on)',
+        src: 'images/w03-crowd-lg.webp',
+        alt: 'Crowd render by RikoDZN using Crowd Scatter',
+        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero.',
+        modes: [['hero', 'Hero Focus'], ['crowd', 'Full Crowd Scatter']],
+        def: 'hero'
+      },
+      {
+        title: 'Pass 04 · Best 30 Year Old (Mobile feed readability)',
+        src: 'images/w04-best30-lg.webp',
+        alt: 'Best 30 Year Old thumbnail by RikoDZN',
+        note: 'Shrink the finished Photoshop artwork down to real phone-feed size to see how the headline and glow hold up.',
+        modes: [['feed', 'Phone Feed Size'], ['clean', 'Full 16:9 View']],
+        def: 'feed'
+      }
+    ];
+
+    // Compositor-only Key Light layer (Claude's zero-repaint transform approach)
     const shade = document.createElement('span');
     shade.className = 'ps-kl-shade';
     shade.setAttribute('aria-hidden', 'true');
-    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    const aimTxt = coarse ? 'Drag sideways or tap to aim key light' : 'Move pointer to aim key light';
-    const hint = document.createElement('span');
-    hint.className = 'ps-kl-hint mono';
-    hint.textContent = aimTxt;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ps-kl-btn';
-    btn.textContent = 'Render full';
-    fig.appendChild(shade);
-    fig.appendChild(hint);
-    fig.appendChild(btn);
-    // rAF-throttled, rect measured once per hover (and after scroll), light moved with transform only.
-    let full = false, rect = null, raf = 0, px = 0, py = 0;
-    const apply = () => {
+    shade.style.display = 'none';
+    box.appendChild(shade);
+    let rect = null, raf = 0, px = 0, py = 0, klOn = false;
+    const applyKL = () => {
       raf = 0;
-      if (full) return;
-      if (!rect) rect = fig.getBoundingClientRect();
+      if (!klOn) return;
+      if (!rect) rect = box.getBoundingClientRect();
       const x = Math.max(0, Math.min(rect.width, px - rect.left)) - rect.width / 2;
       const y = Math.max(0, Math.min(rect.height, py - rect.top)) - rect.height / 2;
       shade.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     };
-    const aim = (e) => { if (full) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
-    fig.addEventListener('pointerenter', () => { rect = null; shade.style.willChange = 'transform'; }, { passive: true });
-    fig.addEventListener('pointerleave', () => { rect = null; shade.style.willChange = ''; }, { passive: true });
-    fig.addEventListener('pointerdown', aim, { passive: true });
-    fig.addEventListener('pointermove', aim, { passive: true });
+    const aimKL = (e) => { if (!klOn) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(applyKL); };
+    box.addEventListener('pointerenter', () => { rect = null; if (klOn) shade.style.willChange = 'transform'; }, { passive: true });
+    box.addEventListener('pointerleave', () => { rect = null; shade.style.willChange = ''; }, { passive: true });
+    box.addEventListener('pointerdown', aimKL, { passive: true });
+    box.addEventListener('pointermove', aimKL, { passive: true });
     window.addEventListener('scroll', () => { rect = null; }, { passive: true });
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      full = !full;
-      if (full) { fig.setAttribute('data-lit', ''); btn.textContent = 'Reset light'; hint.textContent = 'EEVEE + Photoshop final'; }
-      else { fig.removeAttribute('data-lit'); btn.textContent = 'Render full'; hint.textContent = aimTxt; }
-    });
+
+    const setMode = (stageIdx, mode) => {
+      box.setAttribute('data-mode', mode);
+      klOn = (stageIdx === 1 && mode === 'keylight');
+      shade.style.display = klOn ? 'block' : 'none';
+      box.classList.toggle('ps-kl', klOn);
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
+    };
+
+    const selectStage = (idx) => {
+      const st = STAGES[idx];
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      title.textContent = st.title;
+      img.src = st.src;
+      img.alt = st.alt;
+      note.textContent = st.note;
+      ctrl.innerHTML = st.modes.map(([m, lbl]) => '<button type="button" class="proc-vp-btn" data-m="' + m + '" aria-pressed="false">' + lbl + '</button>').join('');
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
+      setMode(idx, st.def);
+    };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => selectStage(i)));
+    selectStage(0);
   }
   ldInit() {
     const el = document.querySelector('.ld');
@@ -1900,6 +2019,21 @@ class Component extends DCLogic {
       if (sh.center) sh.center.removeAttribute('data-center');
       if (best) best.setAttribute('data-center', '');
       sh.center = best;
+      if (best) {
+        const rd = el.sec.querySelector('.shd-read');
+        if (rd) {
+          const nm = best.querySelector('.shd-cap b');
+          const ct = best.querySelector('.shd-cap i');
+          const rt = rd.querySelector('.shd-rt');
+          const rp = rd.querySelector('.shd-rp');
+          const catTxt = ct ? ct.textContent.trim() : 'Key art';
+          const priceTxt = /thumb/i.test(catTxt) ? 'From $40' : (/wall|render/i.test(catTxt) ? 'From $75' : 'From $125');
+          if (rt && nm) rt.textContent = nm.textContent.trim();
+          if (rp) rp.textContent = catTxt + ' · ' + priceTxt + ' · Negotiable';
+          const insp = rd.querySelector('.shd-inspect');
+          if (insp) insp.onclick = () => best.click();
+        }
+      }
     };
     const tick = () => {
       sh.raf = 0;

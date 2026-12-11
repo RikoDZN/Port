@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=9f65b2b0">
+<link rel="stylesheet" href="site.css?v=193143c6">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -84,7 +84,7 @@
 <div class="hw-in">
 <p class="kick mono"><i aria-hidden="true"></i>Commissions open · Fortnite &amp; UEFN</p>
 <h1 class="hw-name" aria-label="RikoDZN"><span class="hw-mk" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
-<p class="hw-line">Crafting <em>immersive worlds</em>, one render at a time.</p>
+<p class="hw-line">Your world, <em>lit</em> like a blockbuster.</p>
 <div class="hw-cta">
 <a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g mag" href="work.html" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See the work</a>
@@ -101,6 +101,10 @@
 <div class="shd-glow" aria-hidden="true"></div>
 <div class="shd-floor" aria-hidden="true"><i></i></div>
 <div class="shd-row rv-g" onPointerDown="{{ shdDown }}" onPointerMove="{{ shdMove }}" onPointerUp="{{ shdUp }}" onPointerCancel="{{ shdUp }}" onClickCapture="{{ shdClick }}"><sc-for list="{{ shards }}" as="sh" hint-placeholder-count="11"><button type="button" class="shd-s" aria-label="Open {{ sh.name }}" onClick="{{ sh.open }}"><span class="shd-in"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-rf" aria-hidden="true"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-cap" aria-hidden="true"><b>{{ sh.name }}</b><i class="mono">{{ sh.cat }}</i></span></button></sc-for></div>
+<div class="shd-read" aria-live="polite">
+  <div class="shd-rm"><strong class="shd-rt">Entity Hunters</strong><span class="shd-rp mono">Map key art · From $125 · Negotiable</span></div>
+  <div class="shd-ra"><button type="button" class="b b-g shd-inspect">Inspect</button><a class="b b-a" href="https://getskystudio.com/shop/riko">Order like this ↗</a></div>
+</div>
 <div class="shd-cue" aria-hidden="true"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-m mono">Drag to explore</span><span class="shd-ch"><i></i><i></i><i></i></span><a class="shd-all mono" href="work.html#archive">See them all</a></div>
 </section>
 
@@ -108,12 +112,24 @@
 <section class="sec stmt" aria-label="What I do">
 <div class="wrap">
 <p class="lab mono rv-t scr">The work</p>
-<div class="stmt-w rv"><p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p><p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p></div>
+<div class="stmt-grid">
+<div class="stmt-w rv">
+<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p>
+<p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p>
+<div class="stmt-act"><a class="b b-a" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+</div>
+<div class="stmt-right">
 <div class="stats rv-g">
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 40" data-pre="$" aria-hidden="true"></span><span class="sr">$40</span></span><span class="stat-l mono rv-t">Thumbnails from</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 125" data-pre="$" aria-hidden="true"></span><span class="sr">$125</span></span><span class="stat-l mono rv-t">Map key art from</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Revision rounds included</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Blender add-ons I built</span></div>
+</div>
+<a class="addon-card" href="about.html#about">
+<div><span class="mono" style="color:var(--a)">Custom Blender Tools</span><strong>Crowd Scatter &amp; Skin Fusion — built by me</strong></div>
+<span class="arw" aria-hidden="true">→</span>
+</a>
+</div>
 </div>
 </div>
 </section>
@@ -192,6 +208,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=54bfc154"></script>
+<script defer src="site.js?v=28a88a33"></script>
 </body>
 </html>

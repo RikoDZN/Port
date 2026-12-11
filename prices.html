@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=9f65b2b0">
+<link rel="stylesheet" href="site.css?v=193143c6">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -100,7 +100,7 @@
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.name }}%20budget">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -133,8 +133,20 @@
 <p class="bud-d">Every price on this page is a starting point, not a wall. Tell me what you need and what you can spend, and we&#39;ll negotiate something that works for both of us.</p>
 </div>
 <div class="bud-act">
-<a class="b b-a mag" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Send me your budget</a>
+<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Send me your budget</a>
 <a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Message me on Sky</a>
+</div>
+<div class="bud-build" aria-label="Quick ballpark budget builder">
+<p class="mono" style="margin:0;color:rgba(8,6,12,0.78)">Quick ballpark builder — tap what you need:</p>
+<div class="bud-chips">
+<button type="button" class="bud-chip" data-add="40" data-lbl="Thumbnail" aria-pressed="false">Thumbnail · $40+</button>
+<button type="button" class="bud-chip" data-add="125" data-lbl="Map Key Art" aria-pressed="false">Map Key Art · $125+</button>
+<button type="button" class="bud-chip" data-add="75" data-lbl="Portrait Key Art" aria-pressed="false">Portrait · +$75</button>
+<button type="button" class="bud-chip" data-add="75" data-lbl="Lobby Background" aria-pressed="false">Lobby · $75+</button>
+<button type="button" class="bud-chip" data-add="25" data-lbl="A/B Variant" aria-pressed="false">A/B Test · +$25</button>
+<button type="button" class="bud-chip" data-add="20" data-lbl="24h Rush" aria-pressed="false">Rush · +$20</button>
+</div>
+<p class="bud-est">Pick items above to build a ballpark — every price stays negotiable.</p>
 </div>
 </aside>
 <div class="svc-cta rv">
@@ -220,6 +232,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=54bfc154"></script>
+<script defer src="site.js?v=28a88a33"></script>
 </body>
 </html>

@@ -1185,4 +1185,126 @@ a:hover{color:inherit}
 .kit li:hover{transform:translate3d(0,-3px,0);border-color:rgba(255,92,138,0.5)}
 .kit li.me{border-color:rgba(255,92,138,0.42)}
 .qc{border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#120F1C 0%,#08070F 100%)}
+
+/* ============ V2 BREAKTHROUGH: HOME BENTO + LIVE STRIP READOUT + FEATURED MENU + 4-STAGE PROCESS STUDIO ============ */
+/* Loader & Hero perf fixes (Claude Phase 1 notes: no per-frame clip-path, no animated drop-shadow repaint) */
+.ld-core .ld-word.f{clip-path:none !important;opacity:calc(0.16 + var(--lp,0) * 0.84)}
+.hw-name{filter:none !important}
+.hw-mk{filter:none !important;text-shadow:0 10px 32px rgba(0,0,0,0.75)}
+.hw-mk span:nth-child(2){text-shadow:none}
+.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}
+
+/* Home: Live Center-Piece Stage Readout in Draggable Floor-Reflection Strip */
+.shd-read{
+  position:relative;z-index:3;width:min(760px,calc(100% - 32px));min-height:74px;
+  margin:calc(clamp(90px,16vh,190px) * -0.52) auto 18px;
+  padding:14px 20px;border-radius:6px;
+  background:rgba(9,8,15,0.9);border:1px solid rgba(255,255,255,0.14);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+  box-shadow:0 20px 50px -16px rgba(0,0,0,0.9);
+}
+.shd-rm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.shd-rt{font-family:Anybody,sans-serif;font-weight:900;font-stretch:118%;font-size:clamp(18px,2.1vw,24px);line-height:1.05;color:#F5F2EC;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shd-rp{color:var(--a);font-size:11px;letter-spacing:0.15em}
+.shd-ra{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.shd-ra .b{min-height:38px;padding:0 16px;font-size:11.5px}
+
+/* Home: 2-Column Cinematic Studio Bento (Statement + 2x2 Monoliths + Add-ons Card) */
+.stmt-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.stmt-t{font-size:clamp(28px,3.6vw,54px)}
+.stmt-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stmt-right{display:flex;flex-direction:column;gap:16px}
+.stmt-right .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:14px}
+.addon-card{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 22px;border-radius:6px;text-decoration:none;
+  border:1px solid rgba(255,92,138,0.38);
+  background:linear-gradient(105deg,rgba(255,181,71,0.1) 0%,rgba(255,92,138,0.12) 50%,rgba(155,92,255,0.14) 100%);
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.25s;
+}
+.addon-card:hover{transform:translate3d(0,-3px,0);border-color:#FF5C8A}
+.addon-card strong{display:block;font-family:Anybody,sans-serif;font-weight:800;font-stretch:115%;font-size:17px;color:#F5F2EC;margin-top:4px}
+.addon-card span.arw{font-family:Anybody,sans-serif;font-weight:900;font-size:22px;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Prices: Featured 2-Col Flagship Card + Per-Card Actions + Interactive Ballpark Budget Builder */
+@media (min-width:960px){
+  .cards .card[style*="--i: 0"]{grid-column:span 2;display:grid;grid-template-columns:1.25fr 1fr}
+  .cards .card[style*="--i: 0"] > *{min-width:0}
+  .cards .card[style*="--i: 0"] .card-img{width:100%;height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid rgba(255,255,255,0.1)}
+  .cards .card[style*="--i: 0"] .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cards .card[style*="--i: 0"] .card-body{justify-content:center;padding:28px 30px}
+  .cards .card[style*="--i: 0"] .card-name{font-size:clamp(24px,2.2vw,32px)}
+  .cards .card[style*="--i: 0"] .card-price{font-size:clamp(28px,2.5vw,38px)}
+}
+.card-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09)}
+.card-lnk{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;color:#F5F2EC;transition:color 0.2s}
+.card-lnk:hover{color:#FF5C8A}
+.card-lnk.pri{color:#FFB547;font-weight:600}
+.bud-build{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid rgba(8,6,12,0.22);display:flex;flex-direction:column;gap:12px}
+.bud-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bud-chip{
+  padding:8px 14px;border-radius:4px;border:1.5px solid rgba(8,6,12,0.45);
+  background:rgba(8,6,12,0.1);color:#08060C;font-family:'Geist Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s,color 0.2s,border-color 0.2s;
+}
+.bud-chip[aria-pressed="true"]{background:#08060C;color:#F5F2EC;border-color:#08060C}
+.bud-est{font-family:Anybody,sans-serif;font-weight:900;font-stretch:115%;font-size:clamp(16px,1.8vw,22px);color:#08060C;margin:0}
+
+/* About / Process: Complete Interactive 4-Stage Blender -> Photoshop Studio (Tabs, Zero Sticky Overlap) */
+.proc .proc-pin{height:auto !important}
+.proc .proc-stage{position:static !important;height:auto !important;min-height:0 !important;padding-top:0 !important;padding-bottom:0 !important}
+.proc-deck{display:grid;grid-template-columns:0.85fr 1.35fr;gap:clamp(20px,3vw,36px);align-items:stretch}
+.proc-tabs{display:flex;flex-direction:column;gap:10px}
+.proc-tab{
+  text-align:left;padding:18px 20px;border-radius:6px;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.11);background:linear-gradient(180deg,#110E1A 0%,#08070F 100%);
+  color:var(--ink);transition:border-color 0.25s,transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.proc-tab:hover{border-color:rgba(255,255,255,0.28)}
+.proc-tab[aria-selected="true"]{border-color:var(--a);border-left:3px solid var(--a);background:linear-gradient(105deg,rgba(255,92,138,0.14),rgba(17,14,26,0.96))}
+.proc-tab-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.proc-tab-n{color:var(--a);font-size:11px}
+.proc-tab-h{margin:6px 0 6px;font-family:Anybody,sans-serif;font-weight:900;font-stretch:118%;font-size:clamp(18px,1.8vw,23px);text-transform:uppercase;color:#F5F2EC}
+.proc-tab-p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.proc-view{
+  position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);
+  background:#06050B;display:flex;flex-direction:column;
+}
+.proc-vp-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.1);background:#0B0913;
+}
+.proc-vp-ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.proc-vp-btn{
+  padding:6px 12px;border-radius:3px;border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.04);color:#F5F2EC;font-family:'Geist Mono',monospace;
+  font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+}
+.proc-vp-btn[aria-pressed="true"]{background:var(--sun);color:#08060C;border-color:transparent;font-weight:700}
+.proc-stage-box{position:relative;aspect-ratio:16 / 9;width:100%;overflow:hidden;background:#040308}
+.proc-stage-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.65s cubic-bezier(0.16,1,0.3,1)}
+/* Stage 01: Honest Composition & Safe-Zone Grid Overlay */
+.proc-grid-ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.3s ease}
+.proc-stage-box[data-mode="grid"] .proc-grid-ov{opacity:1}
+.proc-grid-ov i{position:absolute;background:rgba(255,255,255,0.35)}
+.proc-grid-ov .v1{top:0;bottom:0;left:33.33%;width:1px}.proc-grid-ov .v2{top:0;bottom:0;left:66.66%;width:1px}
+.proc-grid-ov .h1{left:0;right:0;top:33.33%;height:1px}.proc-grid-ov .h2{left:0;right:0;top:66.66%;height:1px}
+.proc-grid-ov .safe{inset:8%;background:none;border:1.5px dashed #FFB547}
+/* Stage 03: Honest Crowd Scatter Zoom */
+.proc-stage-box[data-mode="hero"] .proc-stage-img{transform:scale(2.05) translate3d(2%,14%,0)}
+/* Stage 04: Honest Mobile Feed Readability Preview */
+.proc-stage-box[data-mode="feed"] .proc-stage-img{transform:scale(0.38);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.95),0 0 0 2px rgba(255,255,255,0.22)}
+.proc-vp-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#090810}
+.proc-vp-foot p{margin:0;color:var(--mut);font-size:13.5px}
+
+@media (max-width:920px){
+  .stmt-grid,.proc-deck{grid-template-columns:1fr}
+  .shd-read{margin-top:0}
+}
+@media (max-width:760px){
+  .shd-read{padding:12px 14px}
+  .shd-ra{width:100%}
+  .shd-ra .b{flex:1;justify-content:center}
+}
 .cnt.cnt-js::after{content:none}

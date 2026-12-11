@@ -1209,6 +1209,128 @@ a:hover{color:inherit}
 .kit li:hover{transform:translate3d(0,-3px,0);border-color:rgba(255,92,138,0.5)}
 .kit li.me{border-color:rgba(255,92,138,0.42)}
 .qc{border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#120F1C 0%,#08070F 100%)}
+
+/* ============ V2 BREAKTHROUGH: HOME BENTO + LIVE STRIP READOUT + FEATURED MENU + 4-STAGE PROCESS STUDIO ============ */
+/* Loader & Hero perf fixes (Claude Phase 1 notes: no per-frame clip-path, no animated drop-shadow repaint) */
+.ld-core .ld-word.f{clip-path:none !important;opacity:calc(0.16 + var(--lp,0) * 0.84)}
+.hw-name{filter:none !important}
+.hw-mk{filter:none !important;text-shadow:0 10px 32px rgba(0,0,0,0.75)}
+.hw-mk span:nth-child(2){text-shadow:none}
+.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}
+
+/* Home: Live Center-Piece Stage Readout in Draggable Floor-Reflection Strip */
+.shd-read{
+  position:relative;z-index:3;width:min(760px,calc(100% - 32px));min-height:74px;
+  margin:calc(clamp(90px,16vh,190px) * -0.52) auto 18px;
+  padding:14px 20px;border-radius:6px;
+  background:rgba(9,8,15,0.9);border:1px solid rgba(255,255,255,0.14);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+  box-shadow:0 20px 50px -16px rgba(0,0,0,0.9);
+}
+.shd-rm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.shd-rt{font-family:Anybody,sans-serif;font-weight:900;font-stretch:118%;font-size:clamp(18px,2.1vw,24px);line-height:1.05;color:#F5F2EC;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shd-rp{color:var(--a);font-size:11px;letter-spacing:0.15em}
+.shd-ra{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.shd-ra .b{min-height:38px;padding:0 16px;font-size:11.5px}
+
+/* Home: 2-Column Cinematic Studio Bento (Statement + 2x2 Monoliths + Add-ons Card) */
+.stmt-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.stmt-t{font-size:clamp(28px,3.6vw,54px)}
+.stmt-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stmt-right{display:flex;flex-direction:column;gap:16px}
+.stmt-right .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:14px}
+.addon-card{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 22px;border-radius:6px;text-decoration:none;
+  border:1px solid rgba(255,92,138,0.38);
+  background:linear-gradient(105deg,rgba(255,181,71,0.1) 0%,rgba(255,92,138,0.12) 50%,rgba(155,92,255,0.14) 100%);
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.25s;
+}
+.addon-card:hover{transform:translate3d(0,-3px,0);border-color:#FF5C8A}
+.addon-card strong{display:block;font-family:Anybody,sans-serif;font-weight:800;font-stretch:115%;font-size:17px;color:#F5F2EC;margin-top:4px}
+.addon-card span.arw{font-family:Anybody,sans-serif;font-weight:900;font-size:22px;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Prices: Featured 2-Col Flagship Card + Per-Card Actions + Interactive Ballpark Budget Builder */
+@media (min-width:960px){
+  .cards .card[style*="--i: 0"]{grid-column:span 2;display:grid;grid-template-columns:1.25fr 1fr}
+  .cards .card[style*="--i: 0"] > *{min-width:0}
+  .cards .card[style*="--i: 0"] .card-img{width:100%;height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid rgba(255,255,255,0.1)}
+  .cards .card[style*="--i: 0"] .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cards .card[style*="--i: 0"] .card-body{justify-content:center;padding:28px 30px}
+  .cards .card[style*="--i: 0"] .card-name{font-size:clamp(24px,2.2vw,32px)}
+  .cards .card[style*="--i: 0"] .card-price{font-size:clamp(28px,2.5vw,38px)}
+}
+.card-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09)}
+.card-lnk{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;color:#F5F2EC;transition:color 0.2s}
+.card-lnk:hover{color:#FF5C8A}
+.card-lnk.pri{color:#FFB547;font-weight:600}
+.bud-build{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid rgba(8,6,12,0.22);display:flex;flex-direction:column;gap:12px}
+.bud-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bud-chip{
+  padding:8px 14px;border-radius:4px;border:1.5px solid rgba(8,6,12,0.45);
+  background:rgba(8,6,12,0.1);color:#08060C;font-family:'Geist Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s,color 0.2s,border-color 0.2s;
+}
+.bud-chip[aria-pressed="true"]{background:#08060C;color:#F5F2EC;border-color:#08060C}
+.bud-est{font-family:Anybody,sans-serif;font-weight:900;font-stretch:115%;font-size:clamp(16px,1.8vw,22px);color:#08060C;margin:0}
+
+/* About / Process: Complete Interactive 4-Stage Blender -> Photoshop Studio (Tabs, Zero Sticky Overlap) */
+.proc .proc-pin{height:auto !important}
+.proc .proc-stage{position:static !important;height:auto !important;min-height:0 !important;padding-top:0 !important;padding-bottom:0 !important}
+.proc-deck{display:grid;grid-template-columns:0.85fr 1.35fr;gap:clamp(20px,3vw,36px);align-items:stretch}
+.proc-tabs{display:flex;flex-direction:column;gap:10px}
+.proc-tab{
+  text-align:left;padding:18px 20px;border-radius:6px;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.11);background:linear-gradient(180deg,#110E1A 0%,#08070F 100%);
+  color:var(--ink);transition:border-color 0.25s,transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.proc-tab:hover{border-color:rgba(255,255,255,0.28)}
+.proc-tab[aria-selected="true"]{border-color:var(--a);border-left:3px solid var(--a);background:linear-gradient(105deg,rgba(255,92,138,0.14),rgba(17,14,26,0.96))}
+.proc-tab-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.proc-tab-n{color:var(--a);font-size:11px}
+.proc-tab-h{margin:6px 0 6px;font-family:Anybody,sans-serif;font-weight:900;font-stretch:118%;font-size:clamp(18px,1.8vw,23px);text-transform:uppercase;color:#F5F2EC}
+.proc-tab-p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.proc-view{
+  position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);
+  background:#06050B;display:flex;flex-direction:column;
+}
+.proc-vp-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.1);background:#0B0913;
+}
+.proc-vp-ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.proc-vp-btn{
+  padding:6px 12px;border-radius:3px;border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.04);color:#F5F2EC;font-family:'Geist Mono',monospace;
+  font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+}
+.proc-vp-btn[aria-pressed="true"]{background:var(--sun);color:#08060C;border-color:transparent;font-weight:700}
+.proc-stage-box{position:relative;aspect-ratio:16 / 9;width:100%;overflow:hidden;background:#040308}
+.proc-stage-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.65s cubic-bezier(0.16,1,0.3,1)}
+/* Stage 01: Honest Composition & Safe-Zone Grid Overlay */
+.proc-grid-ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.3s ease}
+.proc-stage-box[data-mode="grid"] .proc-grid-ov{opacity:1}
+.proc-grid-ov i{position:absolute;background:rgba(255,255,255,0.35)}
+.proc-grid-ov .v1{top:0;bottom:0;left:33.33%;width:1px}.proc-grid-ov .v2{top:0;bottom:0;left:66.66%;width:1px}
+.proc-grid-ov .h1{left:0;right:0;top:33.33%;height:1px}.proc-grid-ov .h2{left:0;right:0;top:66.66%;height:1px}
+.proc-grid-ov .safe{inset:8%;background:none;border:1.5px dashed #FFB547}
+/* Stage 03: Honest Crowd Scatter Zoom */
+.proc-stage-box[data-mode="hero"] .proc-stage-img{transform:scale(2.05) translate3d(2%,14%,0)}
+/* Stage 04: Honest Mobile Feed Readability Preview */
+.proc-stage-box[data-mode="feed"] .proc-stage-img{transform:scale(0.38);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.95),0 0 0 2px rgba(255,255,255,0.22)}
+.proc-vp-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#090810}
+.proc-vp-foot p{margin:0;color:var(--mut);font-size:13.5px}
+
+@media (max-width:920px){
+  .stmt-grid,.proc-deck{grid-template-columns:1fr}
+  .shd-read{margin-top:0}
+}
+@media (max-width:760px){
+  .shd-read{padding:12px 14px}
+  .shd-ra{width:100%}
+  .shd-ra .b{flex:1;justify-content:center}
+}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -1272,7 +1394,7 @@ a:hover{color:inherit}
 <div class="hw-in">
 <p class="kick mono"><i aria-hidden="true"></i>Commissions open · Fortnite &amp; UEFN</p>
 <h1 class="hw-name" aria-label="RikoDZN"><span class="hw-mk" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
-<p class="hw-line">Crafting <em>immersive worlds</em>, one render at a time.</p>
+<p class="hw-line">Your world, <em>lit</em> like a blockbuster.</p>
 <div class="hw-cta">
 <a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g mag" href="#work" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See the work</a>
@@ -1289,6 +1411,10 @@ a:hover{color:inherit}
 <div class="shd-glow" aria-hidden="true"></div>
 <div class="shd-floor" aria-hidden="true"><i></i></div>
 <div class="shd-row rv-g" onPointerDown="{{ shdDown }}" onPointerMove="{{ shdMove }}" onPointerUp="{{ shdUp }}" onPointerCancel="{{ shdUp }}" onClickCapture="{{ shdClick }}"><sc-for list="{{ shards }}" as="sh" hint-placeholder-count="11"><button type="button" class="shd-s" aria-label="Open {{ sh.name }}" onClick="{{ sh.open }}"><span class="shd-in"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-rf" aria-hidden="true"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-cap" aria-hidden="true"><b>{{ sh.name }}</b><i class="mono">{{ sh.cat }}</i></span></button></sc-for></div>
+<div class="shd-read" aria-live="polite">
+  <div class="shd-rm"><strong class="shd-rt">Entity Hunters</strong><span class="shd-rp mono">Map key art · From $125 · Negotiable</span></div>
+  <div class="shd-ra"><button type="button" class="b b-g shd-inspect">Inspect</button><a class="b b-a" href="https://getskystudio.com/shop/riko">Order like this ↗</a></div>
+</div>
 <div class="shd-cue" aria-hidden="true"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-m mono">Drag to explore</span><span class="shd-ch"><i></i><i></i><i></i></span><a class="shd-all mono" href="#archive">See them all</a></div>
 </section>
 
@@ -1296,12 +1422,24 @@ a:hover{color:inherit}
 <section class="sec stmt" aria-label="What I do">
 <div class="wrap">
 <p class="lab mono rv-t scr"><b>(01)</b> The work</p>
-<div class="stmt-w rv"><p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p><p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p></div>
+<div class="stmt-grid">
+<div class="stmt-w rv">
+<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p>
+<p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p>
+<div class="stmt-act"><a class="b b-a" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+</div>
+<div class="stmt-right">
 <div class="stats rv-g">
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 40" data-pre="$" aria-hidden="true"></span><span class="sr">$40</span></span><span class="stat-l mono rv-t">Thumbnails from</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 125" data-pre="$" aria-hidden="true"></span><span class="sr">$125</span></span><span class="stat-l mono rv-t">Map key art from</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Revision rounds included</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Blender add-ons I built</span></div>
+</div>
+<a class="addon-card" href="#about">
+<div><span class="mono" style="color:var(--a)">Custom Blender Tools</span><strong>Crowd Scatter &amp; Skin Fusion — built by me</strong></div>
+<span class="arw" aria-hidden="true">→</span>
+</a>
+</div>
 </div>
 </div>
 </section>
@@ -1456,7 +1594,7 @@ a:hover{color:inherit}
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.name }}%20budget">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -1489,8 +1627,20 @@ a:hover{color:inherit}
 <p class="bud-d">Every price on this page is a starting point, not a wall. Tell me what you need and what you can spend, and we&#39;ll negotiate something that works for both of us.</p>
 </div>
 <div class="bud-act">
-<a class="b b-a mag" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Send me your budget</a>
+<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Send me your budget</a>
 <a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Message me on Sky</a>
+</div>
+<div class="bud-build" aria-label="Quick ballpark budget builder">
+<p class="mono" style="margin:0;color:rgba(8,6,12,0.78)">Quick ballpark builder — tap what you need:</p>
+<div class="bud-chips">
+<button type="button" class="bud-chip" data-add="40" data-lbl="Thumbnail" aria-pressed="false">Thumbnail · $40+</button>
+<button type="button" class="bud-chip" data-add="125" data-lbl="Map Key Art" aria-pressed="false">Map Key Art · $125+</button>
+<button type="button" class="bud-chip" data-add="75" data-lbl="Portrait Key Art" aria-pressed="false">Portrait · +$75</button>
+<button type="button" class="bud-chip" data-add="75" data-lbl="Lobby Background" aria-pressed="false">Lobby · $75+</button>
+<button type="button" class="bud-chip" data-add="25" data-lbl="A/B Variant" aria-pressed="false">A/B Test · +$25</button>
+<button type="button" class="bud-chip" data-add="20" data-lbl="24h Rush" aria-pressed="false">Rush · +$20</button>
+</div>
+<p class="bud-est">Pick items above to build a ballpark — every price stays negotiable.</p>
 </div>
 </aside>
 <div class="svc-cta rv">
@@ -1507,26 +1657,44 @@ a:hover{color:inherit}
 <p class="lab mono rv-t scr"><b>(05)</b> Process</p>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><em class="wi" style="--wi: 2">passes</em></span></h2>
 </div>
-<p class="note rv">Every piece goes through the same four passes, from the first pose to the last glow.</p>
+<p class="note rv">Click through all four passes — every interactive stage uses my real renders, from framing to Blender lighting and Photoshop finish.</p>
 </div>
-<div class="proc-pin">
-<div class="proc-stage wrap">
-<div class="pl">
-<div class="pstep s1">
-<div class="ps-t"><span class="ps-n mono">01</span><h3 class="ps-h">Rig &amp; pose</h3><p class="ps-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender, so the silhouette reads before any colour goes on.</p><ul class="ps-k mono"><li>Blender</li><li>Auto-Rig Pro</li></ul></div>
-<figure class="ps-f"><img src="images/w05-loadouts-lg.webp" alt="YouTube thumbnail: a purple-haired anime-style character holding a golden minigun beside three new item cards, with the text Loadouts" loading="lazy" decoding="async"><figcaption class="mono">Example · Loadouts</figcaption></figure>
+<div class="wrap">
+<div class="proc-deck" id="procDeck">
+<div class="proc-tabs" role="tablist" aria-label="Production passes">
+<button type="button" class="proc-tab" role="tab" aria-selected="true" data-stage="0">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 01</span><span class="mono" style="color:var(--lab)">Blender · Auto-Rig Pro</span></div>
+<h3 class="proc-tab-h">Rig &amp; pose</h3>
+<p class="proc-tab-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="1">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 02</span><span class="mono" style="color:var(--lab)">Blender · EEVEE</span></div>
+<h3 class="proc-tab-h">Light &amp; render</h3>
+<p class="proc-tab-p">Key, rim and bounce lights carve out the characters, rendered in EEVEE so I can dial in the mood fast.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="2">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 03</span><span class="mono" style="color:var(--a)">Crowd Scatter add-on</span></div>
+<h3 class="proc-tab-h">Crowds &amp; effects</h3>
+<p class="proc-tab-p">Props, confetti and effects fill the frame. Crowd Scatter, my own Blender add-on, wraps crowds around the hero without clipping.</p>
+</button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="3">
+<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 04</span><span class="mono" style="color:var(--lab)">Photoshop</span></div>
+<h3 class="proc-tab-h">Finish &amp; text</h3>
+<p class="proc-tab-p">Glow, colour and the headline text that sells the click go on last in Photoshop — tested at phone-feed size.</p>
+</button>
 </div>
-<div class="pstep s2">
-<div class="ps-t"><span class="ps-n mono">02</span><h3 class="ps-h">Light &amp; render</h3><p class="ps-p">Key, rim and bounce lights carve out the faces, rendered in EEVEE so I can try ideas fast.</p><ul class="ps-k mono"><li>Blender</li><li>EEVEE</li></ul></div>
-<figure class="ps-f"><img src="images/w18-entity-hunters-lg.webp" alt="Map key art: survivors with a flashlight in a red-lit alley surrounded by shadowy creatures, with the title Entity Hunters Early Access" loading="lazy" decoding="async"><figcaption class="mono">Example · Entity Hunters</figcaption></figure>
+<div class="proc-view">
+<div class="proc-vp-bar">
+<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition check)</span>
+<div class="proc-vp-ctrl" id="procVpCtrl"></div>
 </div>
-<div class="pstep s3">
-<div class="ps-t"><span class="ps-n mono">03</span><h3 class="ps-h">Crowds &amp; effects</h3><p class="ps-p">Confetti, props and effects fill the frame. For crowd scenes, Crowd Scatter, my own add-on, wraps characters around the hero without clipping into it.</p><ul class="ps-k mono"><li>Blender</li><li class="me">Crowd Scatter</li></ul></div>
-<figure class="ps-f"><img src="images/w03-crowd-lg.webp" alt="3D render: a character in a red shirt stands on top of a wooden tower, surrounded by a huge crowd of characters in purple tracksuits" loading="lazy" decoding="async"><figcaption class="mono">Example · Crowd render</figcaption></figure>
+<div class="proc-stage-box" id="procStageBox" data-mode="grid">
+<img class="proc-stage-img" id="procStageImg" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" decoding="async">
+<div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
 </div>
-<div class="pstep s4">
-<div class="ps-t"><span class="ps-n mono">04</span><h3 class="ps-h">Finish &amp; text</h3><p class="ps-p">Glow, colour and the headline text that sells the click go on last, in Photoshop.</p><ul class="ps-k mono"><li>Photoshop</li></ul></div>
-<figure class="ps-f"><img src="images/w04-best30-lg.webp" alt="YouTube thumbnail: three characters on first, second and third place podiums under falling confetti, with the text Best 30 year old" loading="lazy" decoding="async"><figcaption class="mono">Example · Best 30 Year Old</figcaption></figure>
+<div class="proc-vp-foot">
+<p id="procVpNote">Toggle the rule-of-thirds and Discover safe-frame overlay to see how the silhouette and focal points lock in.</p>
+<a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
 </div>
 </div>
@@ -3157,50 +3325,169 @@ class Component extends DCLogic {
         }), { rootMargin: '100% 0px 100% 0px' });
         this._wkIO.observe(wk);
       } else { wkHook(true); if (wk && !this._wkTried) this.wkInit(null); }
-      this.procKeyLightInit();
+      this.v2Init();
     } catch (err) { wkHook(true); }
   }
-  procKeyLightInit() {
-    const fig = document.querySelector('.pstep.s2 .ps-f');
-    if (!fig || !fig.querySelector('img') || fig.classList.contains('ps-kl')) return;
-    fig.classList.add('ps-kl');
+  v2Init() {
+    this.hwParallaxInit();
+    this.budBuilderInit();
+    this.procStudioInit();
+  }
+  hwParallaxInit() {
+    const hw = document.querySelector('.hw');
+    const wall = hw && hw.querySelector('.hw-wall');
+    if (!hw || !wall || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, vis = true;
+    const step = () => {
+      raf = 0;
+      if (!vis || this._dead) return;
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      wall.style.setProperty('--hx', cx.toFixed(2) + 'deg');
+      wall.style.setProperty('--hy', cy.toFixed(2) + 'deg');
+      if (Math.abs(tx - cx) > 0.03 || Math.abs(ty - cy) > 0.03) raf = requestAnimationFrame(step);
+    };
+    hw.addEventListener('pointermove', (e) => {
+      if (!vis) return;
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      tx = ((e.clientX / w) - 0.5) * 6.5;
+      ty = ((e.clientY / h) - 0.5) * -5;
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    if (window.IntersectionObserver) {
+      new window.IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(hw);
+    }
+  }
+  svcCardsInit() {
+    document.querySelectorAll('.svc .card').forEach((card) => {
+      if (card.querySelector('.card-links')) return;
+      const nameEl = card.querySelector('.card-name');
+      const body = card.querySelector('.card-body');
+      if (!nameEl || !body) return;
+      const name = encodeURIComponent(nameEl.textContent.trim() + ' — my budget');
+      const row = document.createElement('div');
+      row.className = 'card-links';
+      row.innerHTML = '<a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject=' + name + '">Negotiate budget</a>';
+      body.appendChild(row);
+    });
+  }
+  budBuilderInit() {
+    const wrap = document.querySelector('.bud-build');
+    if (!wrap || wrap.dataset.ready) return;
+    wrap.dataset.ready = '1';
+    const chips = [].slice.call(wrap.querySelectorAll('.bud-chip'));
+    const est = wrap.querySelector('.bud-est');
+    const mail = document.querySelector('.bud-mail');
+    const update = () => {
+      const picked = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
+      const sum = picked.reduce((a, c) => a + (parseInt(c.dataset.add, 10) || 0), 0);
+      if (!picked.length) {
+        est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
+        if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
+        return;
+      }
+      const names = picked.map((c) => c.dataset.lbl).join(', ');
+      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') — always open to negotiation.';
+      if (mail) {
+        mail.href = 'mailto:dznriko061@gmail.com?subject=' + encodeURIComponent('Budget inquiry: ' + names)
+          + '&body=' + encodeURIComponent('Hi Riko,\n\nI am interested in: ' + names + ' (ballpark from $' + sum + ').\nMy budget is: $\nDeadline / details: ');
+      }
+    };
+    chips.forEach((c) => c.addEventListener('click', () => {
+      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      update();
+    }));
+  }
+  procStudioInit() {
+    const deck = document.getElementById('procDeck');
+    if (!deck || deck.dataset.ready) return;
+    deck.dataset.ready = '1';
+    const tabs = [].slice.call(deck.querySelectorAll('.proc-tab'));
+    const box = document.getElementById('procStageBox');
+    const img = document.getElementById('procStageImg');
+    const title = document.getElementById('procVpTitle');
+    const ctrl = document.getElementById('procVpCtrl');
+    const note = document.getElementById('procVpNote');
+    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const STAGES = [
+      {
+        title: 'Pass 01 · Loadouts (Composition & safe frame)',
+        src: 'images/w05-loadouts-lg.webp',
+        alt: 'Loadouts thumbnail by RikoDZN',
+        note: 'Toggle the rule-of-thirds and Discover safe-frame overlay to see how silhouettes and focal points lock in.',
+        modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
+        def: 'grid'
+      },
+      {
+        title: 'Pass 02 · Entity Hunters (Interactive Key Light)',
+        src: 'images/w18-entity-hunters-lg.webp',
+        alt: 'Entity Hunters map key art by RikoDZN',
+        note: coarse ? 'Drag sideways or tap the viewport to aim the key light, or tap Render Full.' : 'Move your pointer across the dark viewport to aim the key light, or hit Render Full.',
+        modes: [['keylight', 'Key Light'], ['full', 'Render Full']],
+        def: 'keylight'
+      },
+      {
+        title: 'Pass 03 · Crowd Render (Crowd Scatter add-on)',
+        src: 'images/w03-crowd-lg.webp',
+        alt: 'Crowd render by RikoDZN using Crowd Scatter',
+        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero.',
+        modes: [['hero', 'Hero Focus'], ['crowd', 'Full Crowd Scatter']],
+        def: 'hero'
+      },
+      {
+        title: 'Pass 04 · Best 30 Year Old (Mobile feed readability)',
+        src: 'images/w04-best30-lg.webp',
+        alt: 'Best 30 Year Old thumbnail by RikoDZN',
+        note: 'Shrink the finished Photoshop artwork down to real phone-feed size to see how the headline and glow hold up.',
+        modes: [['feed', 'Phone Feed Size'], ['clean', 'Full 16:9 View']],
+        def: 'feed'
+      }
+    ];
+
+    // Compositor-only Key Light layer (Claude's zero-repaint transform approach)
     const shade = document.createElement('span');
     shade.className = 'ps-kl-shade';
     shade.setAttribute('aria-hidden', 'true');
-    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    const aimTxt = coarse ? 'Drag sideways or tap to aim key light' : 'Move pointer to aim key light';
-    const hint = document.createElement('span');
-    hint.className = 'ps-kl-hint mono';
-    hint.textContent = aimTxt;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ps-kl-btn';
-    btn.textContent = 'Render full';
-    fig.appendChild(shade);
-    fig.appendChild(hint);
-    fig.appendChild(btn);
-    // rAF-throttled, rect measured once per hover (and after scroll), light moved with transform only.
-    let full = false, rect = null, raf = 0, px = 0, py = 0;
-    const apply = () => {
+    shade.style.display = 'none';
+    box.appendChild(shade);
+    let rect = null, raf = 0, px = 0, py = 0, klOn = false;
+    const applyKL = () => {
       raf = 0;
-      if (full) return;
-      if (!rect) rect = fig.getBoundingClientRect();
+      if (!klOn) return;
+      if (!rect) rect = box.getBoundingClientRect();
       const x = Math.max(0, Math.min(rect.width, px - rect.left)) - rect.width / 2;
       const y = Math.max(0, Math.min(rect.height, py - rect.top)) - rect.height / 2;
       shade.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     };
-    const aim = (e) => { if (full) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
-    fig.addEventListener('pointerenter', () => { rect = null; shade.style.willChange = 'transform'; }, { passive: true });
-    fig.addEventListener('pointerleave', () => { rect = null; shade.style.willChange = ''; }, { passive: true });
-    fig.addEventListener('pointerdown', aim, { passive: true });
-    fig.addEventListener('pointermove', aim, { passive: true });
+    const aimKL = (e) => { if (!klOn) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(applyKL); };
+    box.addEventListener('pointerenter', () => { rect = null; if (klOn) shade.style.willChange = 'transform'; }, { passive: true });
+    box.addEventListener('pointerleave', () => { rect = null; shade.style.willChange = ''; }, { passive: true });
+    box.addEventListener('pointerdown', aimKL, { passive: true });
+    box.addEventListener('pointermove', aimKL, { passive: true });
     window.addEventListener('scroll', () => { rect = null; }, { passive: true });
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      full = !full;
-      if (full) { fig.setAttribute('data-lit', ''); btn.textContent = 'Reset light'; hint.textContent = 'EEVEE + Photoshop final'; }
-      else { fig.removeAttribute('data-lit'); btn.textContent = 'Render full'; hint.textContent = aimTxt; }
-    });
+
+    const setMode = (stageIdx, mode) => {
+      box.setAttribute('data-mode', mode);
+      klOn = (stageIdx === 1 && mode === 'keylight');
+      shade.style.display = klOn ? 'block' : 'none';
+      box.classList.toggle('ps-kl', klOn);
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
+    };
+
+    const selectStage = (idx) => {
+      const st = STAGES[idx];
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      title.textContent = st.title;
+      img.src = st.src;
+      img.alt = st.alt;
+      note.textContent = st.note;
+      ctrl.innerHTML = st.modes.map(([m, lbl]) => '<button type="button" class="proc-vp-btn" data-m="' + m + '" aria-pressed="false">' + lbl + '</button>').join('');
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
+      setMode(idx, st.def);
+    };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => selectStage(i)));
+    selectStage(0);
   }
   ldInit() {
     const el = document.querySelector('.ld');
@@ -3529,6 +3816,21 @@ class Component extends DCLogic {
       if (sh.center) sh.center.removeAttribute('data-center');
       if (best) best.setAttribute('data-center', '');
       sh.center = best;
+      if (best) {
+        const rd = el.sec.querySelector('.shd-read');
+        if (rd) {
+          const nm = best.querySelector('.shd-cap b');
+          const ct = best.querySelector('.shd-cap i');
+          const rt = rd.querySelector('.shd-rt');
+          const rp = rd.querySelector('.shd-rp');
+          const catTxt = ct ? ct.textContent.trim() : 'Key art';
+          const priceTxt = /thumb/i.test(catTxt) ? 'From $40' : (/wall|render/i.test(catTxt) ? 'From $75' : 'From $125');
+          if (rt && nm) rt.textContent = nm.textContent.trim();
+          if (rp) rp.textContent = catTxt + ' · ' + priceTxt + ' · Negotiable';
+          const insp = rd.querySelector('.shd-inspect');
+          if (insp) insp.onclick = () => best.click();
+        }
+      }
     };
     const tick = () => {
       sh.raf = 0;

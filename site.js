@@ -1530,8 +1530,16 @@ class Component extends DCLogic {
   ldInit() {
     const el = document.querySelector('.ld');
     if (!el || window.getComputedStyle(el).display === 'none') return;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem('rk_ld_seen')) {
+        el.setAttribute('data-ld', 'done');
+        const hw = document.querySelector('.hw');
+        if (hw) hw.removeAttribute('data-wait');
+        return;
+      }
+    } catch (err) {}
     const t0 = performance.now();
-    const MIN = 1500, MAX = 3200;
+    const MIN = 850, MAX = 1800;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
@@ -1540,36 +1548,25 @@ class Component extends DCLogic {
     const finish = () => {
       if (done) return;
       done = true;
+      try { if (window.sessionStorage) window.sessionStorage.setItem('rk_ld_seen', '1'); } catch (err) {}
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
       this._ldOut = setTimeout(() => {
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 2300);
-      }, 220);
+        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 950);
+      }, 140);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
-      try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
     };
     this._ldSkip = () => finish();
-    this._ldPar = (e) => {
-      const w = window.innerWidth || 1, h = window.innerHeight || 1;
-      el.style.setProperty('--px', ((e.clientX / w) - 0.5).toFixed(3));
-      el.style.setProperty('--py', ((e.clientY / h) - 0.5).toFixed(3));
-    };
-    try { window.addEventListener('pointermove', this._ldPar, { passive: true }); } catch (err) {}
-    if (!window.matchMedia || !window.matchMedia('(pointer:fine)').matches) {
-      const t1 = performance.now();
-      const drift = (now) => { if (done || this._dead) return; const k = (now - t1) / 1000; el.style.setProperty('--px', (Math.sin(k * 0.9) * 0.16).toFixed(3)); el.style.setProperty('--py', (Math.cos(k * 0.7) * 0.12).toFixed(3)); requestAnimationFrame(drift); };
-      requestAnimationFrame(drift);
-    }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, this._ldSkip, { passive: true }));
     const tick = (now) => {
       if (done || this._dead) return;
       const el2 = now - t0;
       const loaded = imgs.length ? imgs.filter((i) => i.complete && i.naturalWidth > 0).length / imgs.length : 1;
-      const ready = (fontsOk ? 0.4 : 0) + loaded * 0.6;
+      const ready = (fontsOk ? 0.35 : 0) + loaded * 0.65;
       const timeP = Math.min(1, el2 / MIN);
-      const target = Math.min(timeP, 0.15 + ready * 0.85, el2 >= MAX ? 1 : 0.999);
-      shown += (target - shown) * 0.12;
+      const target = Math.min(timeP, 0.12 + ready * 0.88, el2 >= MAX ? 1 : 0.999);
+      shown += (target - shown) * 0.18;
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');
@@ -1834,10 +1831,21 @@ class Component extends DCLogic {
   shdSet(x, now) {
     const el = this.shdEl();
     if (!el) return;
-    const sh = this._shd || (this._shd = { x: 0, tx: 0, raf: 0, init: false });
+    const sh = this._shd || (this._shd = { x: 0, tx: 0, tilt: 0, raf: 0, init: false });
     sh.tx = x;
     if (now) sh.x = x;
     if (sh.raf) return;
+    const cards = [].slice.call(el.row.querySelectorAll('.shd-s'));
+    const markCenter = () => {
+      const mid = (window.innerWidth || 1000) / 2;
+      let best = null, bestD = 1e9;
+      cards.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs((r.left + r.width / 2) - mid);
+        if (d < bestD) { bestD = d; best = c; }
+      });
+      cards.forEach((c) => { if (c === best) c.setAttribute('data-center', ''); else c.removeAttribute('data-center'); });
+    };
     const tick = () => {
       sh.raf = 0;
       if (this._dead) return;
@@ -1846,10 +1854,15 @@ class Component extends DCLogic {
         if (sh.tx < L.min) sh.tx += (L.min - sh.tx) * 0.2;
         if (sh.tx > L.max) sh.tx += (L.max - sh.tx) * 0.2;
       }
+      const prev = sh.x;
       sh.x += (sh.tx - sh.x) * (sh.drag ? 0.5 : 0.12);
+      const targetTilt = Math.max(-10, Math.min(10, (sh.x - prev) * 0.45));
+      sh.tilt += (targetTilt - sh.tilt) * 0.18;
       el.row.style.setProperty('--sx', sh.x.toFixed(1) + 'px');
       el.sec.style.setProperty('--sx', sh.x.toFixed(1) + 'px');
-      if (Math.abs(sh.tx - sh.x) > 0.3 || sh.drag) sh.raf = requestAnimationFrame(tick);
+      el.row.style.setProperty('--tilt', (Math.abs(sh.tilt) < 0.05 ? 0 : sh.tilt).toFixed(2) + 'deg');
+      markCenter();
+      if (Math.abs(sh.tx - sh.x) > 0.3 || Math.abs(sh.tilt) > 0.08 || sh.drag) sh.raf = requestAnimationFrame(tick);
     };
     sh.raf = requestAnimationFrame(tick);
   }

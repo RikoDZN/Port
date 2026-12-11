@@ -1056,6 +1056,86 @@ a:hover{color:inherit}
   .hw-cue{display:none}
   .hw-glow{width:150vw;height:60vh}
 }
+
+/* ============ PHASE 1: CINEMATIC 3D OBSIDIAN DESIGN SYSTEM + HOME ============ */
+/* Global: drop generic italic-serif accent & glass-pill nav */
+.v2{--bg:#050408;background:#050408}
+.v2 h1 em,.v2 h2 em,.v2 .hw-line em,.v2 .stmt-t em{font-family:Anybody,sans-serif;font-style:normal;font-weight:900;font-stretch:118%;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:0}
+.b{border-radius:4px;letter-spacing:0.06em;text-transform:uppercase;font-size:13px;font-weight:700}
+.b-a{box-shadow:0 14px 36px -10px color-mix(in srgb,var(--a) 72%,transparent)}
+.b-g{background:rgba(14,12,21,0.86);border-color:rgba(255,255,255,0.22)}
+
+/* Sleek Obsidian Cinema HUD Nav (replaces floating glass pill) */
+.nav{top:0;left:0;right:0;padding:0;width:100%}
+.isl{width:100%;max-width:none;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,0.11);background:rgba(5,4,8,0.92);box-shadow:none;padding:0 clamp(16px,3.2vw,40px)}
+.isl-row{height:60px;padding:0}
+.brand-t{font-family:Anybody,sans-serif;font-weight:900;font-stretch:130%;letter-spacing:0.06em;font-size:17px}
+.isl-cta{border-radius:3px;min-height:36px;padding:0 18px}
+.isl-prog{height:2px;bottom:0;border-radius:0}
+
+/* Precision Cinematic Shutter Loader (zero animated blur!) */
+@media (max-height:100000px) and (prefers-reduced-motion: no-preference){
+  .ld{background:transparent;transition:none}
+  .ld-top,.ld-bot{position:absolute;left:0;right:0;height:50.5%;background:#050408;transition:transform 0.85s cubic-bezier(0.76,0,0.24,1)}
+  .ld-top{top:0;transform:translate3d(0,0,0)}
+  .ld-bot{bottom:0;transform:translate3d(0,0,0)}
+  .ld[data-ld="out"] .ld-top{transform:translate3d(0,-102%,0)}
+  .ld[data-ld="out"] .ld-bot{transform:translate3d(0,102%,0)}
+  .ld-laser{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:3;background:var(--sun);transform:scaleX(var(--lp,0));transform-origin:center;opacity:0.95;transition:opacity 0.35s ease}
+  .ld[data-ld="out"] .ld-laser{opacity:0}
+  .ld-core{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.4s ease,transform 0.55s cubic-bezier(0.16,1,0.3,1)}
+  .ld[data-ld="out"] .ld-core{opacity:0;transform:scale(1.06)}
+  .ld-core .ld-main{position:relative;left:auto;top:auto;transform:none;animation:none}
+  .ld-core .ld-word{font-size:clamp(42px,11vw,144px);letter-spacing:-0.03em}
+  .ld-core .ld-word.o{color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,0.25)}
+  .ld-core .ld-word.f{animation:none}
+  .ld-core .ld-meta{display:flex;align-items:center;gap:16px;color:var(--lab)}
+  .ld-core .ld-n{font-size:13px;color:#F5F2EC;letter-spacing:0.22em}
+  .ld[data-ld="out"] .ld-l,.ld[data-ld="out"] .ld-main{filter:none;transition:none}
+}
+
+/* Elevated Home Hero */
+.hw{background:#050408}
+.hw-mk{
+  background:linear-gradient(180deg,#FFFFFF 0%,#ECE6DC 56%,#9E95A8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 36px rgba(0,0,0,0.85));
+}
+.hw-mk span{color:inherit}
+.hw-mk span:nth-child(2){background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw-line{max-width:44ch;font-size:clamp(18px,1.9vw,25px);font-weight:500;color:#ECE7F2;text-shadow:0 4px 24px rgba(0,0,0,0.85)}
+.hw-neg{margin:2px 0 0;color:rgba(244,241,234,0.74);letter-spacing:0.14em}
+
+/* Upgraded Draggable Strip + Lit Floor Reflection (compositor-only, zero blur!) */
+.shd{background:radial-gradient(ellipse 75% 42% at 50% 62%,rgba(255,92,138,0.12),transparent 72%),#050408;padding-bottom:clamp(44px,5vw,76px)}
+.shd-row{perspective:1200px;transform-style:preserve-3d}
+.shd-s{transform:rotateY(var(--tilt,0deg));transition:width 0.55s var(--ease),opacity 0.35s}
+.shd-s[data-center] .shd-in{opacity:1;box-shadow:0 24px 60px -18px rgba(0,0,0,0.9),0 0 36px -14px color-mix(in srgb,var(--a) 55%,transparent)}
+.shd-s[data-center] .shd-in::before{box-shadow:inset 2px 0 0 rgba(255,255,255,0.75)}
+.shd-rf{filter:none !important;opacity:0.28;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.28) 26%,transparent 52%);mask-image:linear-gradient(0deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.28) 26%,transparent 52%);transition:opacity 0.35s ease}
+.shd-s[data-center] .shd-rf,.shd-s:hover .shd-rf{opacity:0.56}
+.shd-floor{position:absolute;left:4%;right:4%;height:1px;top:calc(50% + clamp(150px,25vh,280px));z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.16) 22%,rgba(255,255,255,0.52) 50%,rgba(255,255,255,0.16) 78%,transparent);pointer-events:none}
+.shd-floor i{position:absolute;left:50%;top:-1px;width:min(420px,55vw);height:3px;translate:-50% 0;background:var(--sun);opacity:0.65;border-radius:999px}
+.shd-all{border-radius:4px}
+
+/* Choreographed Statement + Sculptural 3D Obsidian Stat Monoliths */
+.stmt{background:linear-gradient(180deg,#050408 0%,#090710 100%);border-top:1px solid rgba(255,255,255,0.08)}
+.stmt-t{font-size:clamp(30px,4.5vw,66px);line-height:1.06;color:var(--ink);background:none;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.stmt-ln{display:block;overflow:hidden}
+.stmt-ln > span{display:block;transition:transform 0.85s cubic-bezier(0.16,1,0.3,1),opacity 0.65s ease;transition-delay:calc(var(--li,0) * 90ms)}
+.v2.mo .stmt-w:not([data-in]) .stmt-ln > span{transform:translate3d(0,108%,0);opacity:0}
+.stmt-note{margin:20px 0 0;color:var(--mut);font-size:14px;letter-spacing:0.06em;text-transform:uppercase}
+.stats{gap:16px;margin-top:clamp(38px,5vw,68px)}
+.stat{position:relative;padding:26px 22px 24px;border:1px solid rgba(255,255,255,0.12);border-radius:6px;background:linear-gradient(180deg,#110E1A 0%,#08070E 100%);overflow:hidden;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1),border-color 0.3s,opacity 0.55s}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 0.85s cubic-bezier(0.16,1,0.3,1) 0.15s}
+.stats[data-in] .stat::before,.v2:not(.mo) .stat::before{transform:scaleX(1)}
+.stat:hover{border-color:rgba(255,92,138,0.5);transform:translate3d(0,-4px,0)}
+.stat-v{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-l{color:#C8C2D4;font-size:11px;letter-spacing:0.14em}
+@media (max-width:760px){
+  .shd-floor{top:calc(50% + min(28vh,190px))}
+  .stat{padding:20px 16px}
+}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -1066,24 +1146,13 @@ a:hover{color:inherit}
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <!-- LOAD-IN INTRO -->
 <div class="ld" aria-hidden="true">
-<div class="ld-cam">
-<div class="ld-dolly">
-<div class="ld-3d">
-<p class="ld-l" style="--z: -3000px; --dx: 0%; --dy: 0%; --o: 0.34; --d: 0ms">RIKODZN</p>
-<p class="ld-l" style="--z: -2600px; --dx: 0%; --dy: 0%; --o: 0.38; --d: 45ms">RIKODZN</p>
-<p class="ld-l" style="--z: -2200px; --dx: 0%; --dy: 0%; --o: 0.42; --d: 90ms">RIKODZN</p>
-<p class="ld-l" style="--z: -1800px; --dx: 0%; --dy: 0%; --o: 0.46; --d: 135ms">RIKODZN</p>
-<p class="ld-l" style="--z: -1450px; --dx: 0%; --dy: 0%; --o: 0.5; --d: 180ms">RIKODZN</p>
-<p class="ld-l" style="--z: -1100px; --dx: 0%; --dy: 0%; --o: 0.55; --d: 225ms">RIKODZN</p>
-<p class="ld-l" style="--z: -800px; --dx: 0%; --dy: 0%; --o: 0.6; --d: 270ms">RIKODZN</p>
-<p class="ld-l" style="--z: -520px; --dx: 0%; --dy: 0%; --o: 0.66; --d: 315ms">RIKODZN</p>
-<p class="ld-l" style="--z: -260px; --dx: 0%; --dy: 0%; --o: 0.72; --d: 360ms">RIKODZN</p>
-<div class="ld-main" style="--d: 420ms"><p class="ld-word o">RIKODZN</p><p class="ld-word f">RIKODZN</p></div>
+<div class="ld-top"></div>
+<div class="ld-bot"></div>
+<div class="ld-laser"></div>
+<div class="ld-core">
+<div class="ld-main"><p class="ld-word o">RIKODZN</p><p class="ld-word f">RIKODZN</p></div>
+<p class="ld-meta mono"><span>Blender EEVEE · Photoshop</span><span class="ld-n">000</span></p>
 </div>
-</div>
-</div>
-<p class="ld-tag mono">Fortnite &amp; UEFN key art</p>
-<p class="ld-row mono"><span class="ld-n">000</span></p>
 </div>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="v2-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#v2-grain)"></rect></svg>
 
@@ -1130,11 +1199,12 @@ a:hover{color:inherit}
 <div class="hw-in">
 <p class="kick mono"><i aria-hidden="true"></i>Commissions open · Fortnite &amp; UEFN</p>
 <h1 class="hw-name" aria-label="RikoDZN"><span class="hw-mk" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
-<p class="hw-line">Key art, thumbnails &amp; 3D renders that <em>win the click.</em></p>
+<p class="hw-line">Crafting <em>immersive worlds</em>, one render at a time.</p>
 <div class="hw-cta">
 <a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g mag" href="#work" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See the work</a>
 </div>
+<p class="hw-neg mono">Thumbnails from $40 · Map key art from $125 · Open to negotiation</p>
 </div>
 <p class="hw-foot mono" aria-hidden="true"><span>18 pieces</span><span>Map key art</span><span>Thumbnails</span><span>3D renders</span><span>Wallpapers</span></p>
 <i class="hw-cue" aria-hidden="true"></i>
@@ -1142,8 +1212,9 @@ a:hover{color:inherit}
 
 <!-- SHARD STRIP -->
 <section class="shd" aria-label="Highlights">
-<div class="shd-bg" aria-hidden="true"><p class="shd-word a"><span>Key art · Thumbnails · 3D renders · Wallpapers · </span><span>Key art · Thumbnails · 3D renders · Wallpapers · </span></p><p class="shd-word b"><span>Win the click · Win the play · Win the follow · </span><span>Win the click · Win the play · Win the follow · </span></p></div>
+<div class="shd-bg" aria-hidden="true"><p class="shd-word a"><span>Key art · Thumbnails · 3D renders · Wallpapers · </span><span>Key art · Thumbnails · 3D renders · Wallpapers · </span></p><p class="shd-word b"><span>Immersive worlds · Blender EEVEE · Photoshop · </span><span>Immersive worlds · Blender EEVEE · Photoshop · </span></p></div>
 <div class="shd-glow" aria-hidden="true"></div>
+<div class="shd-floor" aria-hidden="true"><i></i></div>
 <div class="shd-row rv-g" onPointerDown="{{ shdDown }}" onPointerMove="{{ shdMove }}" onPointerUp="{{ shdUp }}" onPointerCancel="{{ shdUp }}" onClickCapture="{{ shdClick }}"><sc-for list="{{ shards }}" as="sh" hint-placeholder-count="11"><button type="button" class="shd-s" aria-label="Open {{ sh.name }}" onClick="{{ sh.open }}"><span class="shd-in"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-rf" aria-hidden="true"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-cap" aria-hidden="true"><b>{{ sh.name }}</b><i class="mono">{{ sh.cat }}</i></span></button></sc-for></div>
 <div class="shd-cue" aria-hidden="true"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-m mono">Drag to explore</span><span class="shd-ch"><i></i><i></i><i></i></span><a class="shd-all mono" href="#archive">See them all</a></div>
 </section>
@@ -1152,7 +1223,7 @@ a:hover{color:inherit}
 <section class="sec stmt" aria-label="What I do">
 <div class="wrap">
 <p class="lab mono rv-t scr"><b>(01)</b> The work</p>
-<div class="stmt-w rv"><p class="stmt-t">I pose, light and render Fortnite and UEFN characters into <em>key art</em> that gets the click, for creators, map makers and studios.</p></div>
+<div class="stmt-w rv"><p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p><p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p></div>
 <div class="stats rv-g">
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 40" data-pre="$" aria-hidden="true"></span><span class="sr">$40</span></span><span class="stat-l mono rv-t">Thumbnails from</span></div>
 <div class="stat"><span class="stat-v"><span class="cnt" style="--to: 125" data-pre="$" aria-hidden="true"></span><span class="sr">$125</span></span><span class="stat-l mono rv-t">Map key art from</span></div>
@@ -3015,8 +3086,16 @@ class Component extends DCLogic {
   ldInit() {
     const el = document.querySelector('.ld');
     if (!el || window.getComputedStyle(el).display === 'none') return;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem('rk_ld_seen')) {
+        el.setAttribute('data-ld', 'done');
+        const hw = document.querySelector('.hw');
+        if (hw) hw.removeAttribute('data-wait');
+        return;
+      }
+    } catch (err) {}
     const t0 = performance.now();
-    const MIN = 1500, MAX = 3200;
+    const MIN = 850, MAX = 1800;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
@@ -3025,36 +3104,25 @@ class Component extends DCLogic {
     const finish = () => {
       if (done) return;
       done = true;
+      try { if (window.sessionStorage) window.sessionStorage.setItem('rk_ld_seen', '1'); } catch (err) {}
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
       this._ldOut = setTimeout(() => {
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 2300);
-      }, 220);
+        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 950);
+      }, 140);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
-      try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
     };
     this._ldSkip = () => finish();
-    this._ldPar = (e) => {
-      const w = window.innerWidth || 1, h = window.innerHeight || 1;
-      el.style.setProperty('--px', ((e.clientX / w) - 0.5).toFixed(3));
-      el.style.setProperty('--py', ((e.clientY / h) - 0.5).toFixed(3));
-    };
-    try { window.addEventListener('pointermove', this._ldPar, { passive: true }); } catch (err) {}
-    if (!window.matchMedia || !window.matchMedia('(pointer:fine)').matches) {
-      const t1 = performance.now();
-      const drift = (now) => { if (done || this._dead) return; const k = (now - t1) / 1000; el.style.setProperty('--px', (Math.sin(k * 0.9) * 0.16).toFixed(3)); el.style.setProperty('--py', (Math.cos(k * 0.7) * 0.12).toFixed(3)); requestAnimationFrame(drift); };
-      requestAnimationFrame(drift);
-    }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, this._ldSkip, { passive: true }));
     const tick = (now) => {
       if (done || this._dead) return;
       const el2 = now - t0;
       const loaded = imgs.length ? imgs.filter((i) => i.complete && i.naturalWidth > 0).length / imgs.length : 1;
-      const ready = (fontsOk ? 0.4 : 0) + loaded * 0.6;
+      const ready = (fontsOk ? 0.35 : 0) + loaded * 0.65;
       const timeP = Math.min(1, el2 / MIN);
-      const target = Math.min(timeP, 0.15 + ready * 0.85, el2 >= MAX ? 1 : 0.999);
-      shown += (target - shown) * 0.12;
+      const target = Math.min(timeP, 0.12 + ready * 0.88, el2 >= MAX ? 1 : 0.999);
+      shown += (target - shown) * 0.18;
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');
@@ -3319,10 +3387,21 @@ class Component extends DCLogic {
   shdSet(x, now) {
     const el = this.shdEl();
     if (!el) return;
-    const sh = this._shd || (this._shd = { x: 0, tx: 0, raf: 0, init: false });
+    const sh = this._shd || (this._shd = { x: 0, tx: 0, tilt: 0, raf: 0, init: false });
     sh.tx = x;
     if (now) sh.x = x;
     if (sh.raf) return;
+    const cards = [].slice.call(el.row.querySelectorAll('.shd-s'));
+    const markCenter = () => {
+      const mid = (window.innerWidth || 1000) / 2;
+      let best = null, bestD = 1e9;
+      cards.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs((r.left + r.width / 2) - mid);
+        if (d < bestD) { bestD = d; best = c; }
+      });
+      cards.forEach((c) => { if (c === best) c.setAttribute('data-center', ''); else c.removeAttribute('data-center'); });
+    };
     const tick = () => {
       sh.raf = 0;
       if (this._dead) return;
@@ -3331,10 +3410,15 @@ class Component extends DCLogic {
         if (sh.tx < L.min) sh.tx += (L.min - sh.tx) * 0.2;
         if (sh.tx > L.max) sh.tx += (L.max - sh.tx) * 0.2;
       }
+      const prev = sh.x;
       sh.x += (sh.tx - sh.x) * (sh.drag ? 0.5 : 0.12);
+      const targetTilt = Math.max(-10, Math.min(10, (sh.x - prev) * 0.45));
+      sh.tilt += (targetTilt - sh.tilt) * 0.18;
       el.row.style.setProperty('--sx', sh.x.toFixed(1) + 'px');
       el.sec.style.setProperty('--sx', sh.x.toFixed(1) + 'px');
-      if (Math.abs(sh.tx - sh.x) > 0.3 || sh.drag) sh.raf = requestAnimationFrame(tick);
+      el.row.style.setProperty('--tilt', (Math.abs(sh.tilt) < 0.05 ? 0 : sh.tilt).toFixed(2) + 'deg');
+      markCenter();
+      if (Math.abs(sh.tx - sh.x) > 0.3 || Math.abs(sh.tilt) > 0.08 || sh.drag) sh.raf = requestAnimationFrame(tick);
     };
     sh.raf = requestAnimationFrame(tick);
   }

@@ -1532,9 +1532,37 @@ class Component extends DCLogic {
     } catch (err) { wkHook(true); }
   }
   v2Init() {
+    this.navActiveInit();
     this.hwParallaxInit();
     this.budBuilderInit();
     this.procStudioInit();
+    this.aboutTiltInit();
+  }
+  navActiveInit() {
+    const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('.links a').forEach((a) => {
+      const h = (a.getAttribute('href') || '').toLowerCase();
+      if ((file === 'work.html' && (h === '#work' || h === 'work.html')) ||
+          (file === 'prices.html' && (h === '#services' || h === 'prices.html')) ||
+          (file === 'about.html' && (h === '#process' || h === 'about.html'))) {
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+  aboutTiltInit() {
+    const art = document.querySelector('.ab-art');
+    if (!art || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    art.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+      const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+      art.style.setProperty('--arx', (py * -8).toFixed(2) + 'deg');
+      art.style.setProperty('--ary', (px * 8).toFixed(2) + 'deg');
+    }, { passive: true });
+    art.addEventListener('pointerleave', () => {
+      art.style.setProperty('--arx', '0deg');
+      art.style.setProperty('--ary', '0deg');
+    }, { passive: true });
   }
   hwParallaxInit() {
     const hw = document.querySelector('.hw');
@@ -1677,6 +1705,10 @@ class Component extends DCLogic {
     const selectStage = (idx) => {
       const st = STAGES[idx];
       tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      const pv = document.getElementById('procView');
+      const cam = document.getElementById('procCamTag');
+      if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
+      if (cam) cam.textContent = 'CAM 35MM · PASS 0' + (idx + 1) + ' / 04';
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
@@ -1685,6 +1717,26 @@ class Component extends DCLogic {
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
       setMode(idx, st.def);
     };
+
+    // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
+    const pv = document.getElementById('procView');
+    if (pv && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      pv.addEventListener('pointermove', (e) => {
+        if (klOn) { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); return; }
+        const r = pv.getBoundingClientRect();
+        const x = (e.clientX - r.left) / (r.width || 1) - 0.5;
+        const y = (e.clientY - r.top) / (r.height || 1) - 0.5;
+        pv.style.setProperty('--prx', (y * -6).toFixed(2) + 'deg');
+        pv.style.setProperty('--pry', (x * 6).toFixed(2) + 'deg');
+      }, { passive: true });
+      pv.addEventListener('pointerleave', () => { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+    }
+    if (window.IntersectionObserver) {
+      let pre = false;
+      new window.IntersectionObserver((es) => {
+        if (!pre && es[0].isIntersecting) { pre = true; STAGES.forEach((s) => { const im = new Image(); im.src = s.src; }); }
+      }, { rootMargin: '200px 0px' }).observe(deck);
+    }
 
     tabs.forEach((t, i) => t.addEventListener('click', () => selectStage(i)));
     selectStage(0);

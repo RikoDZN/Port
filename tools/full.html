@@ -1331,6 +1331,128 @@ a:hover{color:inherit}
   .shd-ra{width:100%}
   .shd-ra .b{flex:1;justify-content:center}
 }
+
+/* ============ V3 IMMERSIVE 3D STUDIO POLISH (ALL 4 PAGES) ============ */
+/* 1. Cohesive Obsidian Studio Background (architectural micro-grid + static volumetric washes, zero blur) */
+.v2{
+  background:
+    radial-gradient(ellipse 68% 44% at 14% 6%,rgba(255,140,80,0.09) 0%,transparent 65%),
+    radial-gradient(ellipse 62% 48% at 88% 24%,rgba(155,92,255,0.11) 0%,transparent 68%),
+    radial-gradient(ellipse 56% 42% at 50% 82%,rgba(255,92,138,0.08) 0%,transparent 70%),
+    linear-gradient(90deg,rgba(255,255,255,0.026) 1px,transparent 1px),
+    linear-gradient(0deg,rgba(255,255,255,0.024) 1px,transparent 1px),
+    #05040A;
+  background-size:100% 100%,100% 100%,100% 100%,76px 76px,76px 76px,100% 100%;
+}
+.aura{display:none !important}
+
+/* 2. Fixed Full-Width Obsidian Studio Navbar (never collapses into awkward mini stub!) */
+.nav{position:fixed !important;top:0;left:0;right:0;height:auto !important;z-index:80}
+.isl{
+  position:relative !important;top:0 !important;width:100% !important;max-width:none !important;
+  border-radius:0 !important;border:0 !important;border-bottom:1px solid rgba(255,255,255,0.11) !important;
+  background:rgba(6,5,11,0.92) !important;box-shadow:0 12px 40px -18px rgba(0,0,0,0.9) !important;
+  padding:0 clamp(16px,3.2vw,42px) !important;animation:none !important;transition:background 0.3s ease !important;
+}
+.isl-row{height:60px !important;padding:0 !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){width:100% !important;background:rgba(6,5,11,0.95) !important;border-color:rgba(255,255,255,0.11) !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-row{height:56px !important;padding:0 !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.links,.isl-cta,.brand-t){display:inline-flex !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-now{display:none !important}
+.brand-t .bi{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{gap:6px}
+.links a{border-radius:4px;font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,241,234,0.72);padding:0 12px;transition:color 0.2s,background 0.2s,transform 0.15s}
+.links a:hover,.links a[aria-current="page"]{color:#FFFFFF;background:rgba(255,255,255,0.06)}
+.links a[aria-current="page"]::after{transform:scaleX(1);background:var(--sun)}
+.links a:active{transform:scale(0.95)}
+.isl-prog{left:0 !important;right:0 !important;height:2px;background:var(--sun)}
+.nav.open .isl{width:100% !important;border-radius:0 !important}
+.isl-link{border-radius:5px}
+@media (max-width:980px){.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .links{display:none !important}}
+
+/* 3. AAA Studio Aperture Loader (zero blur, perspective floor + sunset aperture ring) */
+@media (max-height:100000px) and (prefers-reduced-motion: no-preference){
+  .ld-bot{
+    background:
+      linear-gradient(180deg,rgba(5,4,10,0.98) 0%,rgba(5,4,10,0.6) 45%,rgba(5,4,10,0.98) 100%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,0.05) 0 1px,transparent 1px 72px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0 1px,transparent 1px 36px),
+      #05040A;
+  }
+  .ld-ring{
+    position:absolute;left:50%;top:50%;width:min(420px,76vw);aspect-ratio:1;
+    margin:0;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:1;
+    border:1px solid rgba(255,92,138,0.34);
+    box-shadow:0 0 60px -12px rgba(255,92,138,0.35),inset 0 0 40px -14px rgba(155,92,255,0.3);
+    transform:scale(calc(0.65 + var(--lp,0) * 0.42));opacity:calc(0.25 + var(--lp,0) * 0.65);
+    transition:opacity 0.35s ease,transform 0.55s cubic-bezier(0.16,1,0.3,1);
+  }
+  .ld[data-ld="out"] .ld-ring{opacity:0;transform:scale(1.45)}
+  .ld-bar{width:min(240px,62vw);height:2px;background:rgba(255,255,255,0.14);overflow:hidden;border-radius:2px}
+  .ld-bar i{display:block;height:100%;background:var(--sun);transform:scaleX(var(--lp,0));transform-origin:left}
+}
+
+/* 4. Elevated Home Hero Typography & Strip Polish */
+.hw-in{gap:clamp(14px,2.2vh,22px)}
+.hw-in .kick{border-radius:4px;background:rgba(7,6,12,0.82);border-color:rgba(255,255,255,0.18);letter-spacing:0.18em}
+.hw-line{font-family:Anybody,sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(20px,2.4vw,32px);line-height:1.15;letter-spacing:-0.01em;color:#F5F2EC}
+.hw-neg{padding:6px 14px;border-radius:4px;background:rgba(7,6,12,0.72);border:1px solid rgba(255,255,255,0.12);font-size:10.5px}
+.shd-read{transition:transform 0.25s cubic-bezier(0.16,1,0.3,1),border-color 0.25s}
+.shd-read:hover{border-color:rgba(255,92,138,0.45)}
+
+/* 5. Selected Work Screening Room Polish */
+.wk-stage{border:1px solid rgba(255,255,255,0.14);background:#06050B}
+.wk-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:4;background:var(--sun);opacity:0.75;pointer-events:none}
+.wk-nb{border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(8,7,14,0.86);transition:transform 0.18s,border-color 0.2s,background 0.2s}
+.wk-nb:hover{border-color:#FF5C8A;background:rgba(255,92,138,0.16)}
+.wk-nb:active{transform:scale(0.92)}
+.wk-th{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),opacity 0.25s,box-shadow 0.25s}
+.wk-th:hover{opacity:0.9;transform:translateY(-3px)}
+.wk-th.on{opacity:1;box-shadow:0 0 0 2px #FF5C8A,0 10px 24px -8px rgba(255,92,138,0.6)}
+
+/* 6. Services Featured Card Specs + Tactile Interactions */
+.card-perks{display:none;list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,0.09);gap:8px;flex-direction:column}
+.card-perks li{display:flex;align-items:center;gap:8px;font-size:13px;color:#CFCAD8}
+.card-perks li::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--sun);flex:none}
+@media (min-width:960px){
+  .cards .card[style*="--i: 0"] .card-perks{display:flex}
+  .cards .card[style*="--i: 0"] .card-links{gap:10px}
+  .cards .card[style*="--i: 0"] .card-lnk.pri{padding:9px 16px;border-radius:4px;background:var(--sun);color:#08060C;font-weight:700}
+  .cards .card[style*="--i: 0"] .card-lnk:not(.pri){padding:9px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.22);color:#F5F2EC}
+  .cards .card[style*="--i: 0"] .card-lnk:not(.pri):hover{border-color:#FF5C8A;color:#FFFFFF}
+}
+
+/* 7. Immersive 3D Process Studio Stage */
+.proc-3d{perspective:1300px;display:flex;flex-direction:column;gap:0}
+.proc-view{
+  transform:rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg));
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),box-shadow 0.35s ease;
+  box-shadow:0 36px 80px -24px rgba(0,0,0,0.95),0 0 50px -20px rgba(255,92,138,0.28);
+}
+.proc-view.is-swap .proc-stage-box{animation:procFlip 0.42s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes procFlip{from{opacity:0.45;transform:scale(0.965) translate3d(0,8px,0)}to{opacity:1;transform:none}}
+.proc-hud{position:absolute;inset:12px;pointer-events:none;z-index:5}
+.proc-hud i{position:absolute;width:16px;height:16px;border:1.5px solid rgba(255,255,255,0.5)}
+.proc-hud .tl{top:0;left:0;border-right:0;border-bottom:0}
+.proc-hud .tr{top:0;right:0;border-left:0;border-bottom:0}
+.proc-hud .bl{bottom:0;left:0;border-right:0;border-top:0}
+.proc-hud .br{bottom:0;right:0;border-left:0;border-top:0}
+.proc-cam-tag{position:absolute;left:12px;bottom:12px;z-index:6;padding:4px 9px;border-radius:3px;background:rgba(5,4,10,0.82);border:1px solid rgba(255,255,255,0.16);color:#DCD6E4;font-size:10px;pointer-events:none}
+.proc-floor-glow{height:3px;width:72%;margin:10px auto 0;border-radius:99px;background:var(--sun);opacity:0.42;pointer-events:none}
+
+/* 8. Elevated 3D About Showcase + FAQ Polish */
+.ab-art{transform:perspective(1100px) rotateX(var(--arx,0deg)) rotateY(var(--ary,0deg));transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),border-color 0.3s}
+.ab-art:hover{border-color:rgba(255,92,138,0.5)}
+.kit li.me .kit-r{color:#FFB547}
+.qa:hover{border-color:rgba(255,255,255,0.26)}
+.qa-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:3px;background:rgba(255,92,138,0.14);border:1px solid rgba(255,92,138,0.35);color:#FFB547;font-size:10.5px}
+.faq-foot{margin-top:22px;padding:18px 22px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(100deg,rgba(255,181,71,0.08),rgba(255,92,138,0.1),rgba(155,92,255,0.1));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.faq-foot p{margin:0;color:#DCD6E4;font-size:14.5px}
+
+/* 9. Universal Tactile Click & Scroll Polish (compositor-only!) */
+.b,.fp,.bud-chip,.proc-tab,.proc-vp-btn,.shd-all,.qa summary{transition:transform 0.2s cubic-bezier(0.16,1,0.3,1),border-color 0.25s,background 0.25s,box-shadow 0.25s,opacity 0.25s}
+.b:active,.fp:active,.bud-chip:active,.proc-tab:active,.proc-vp-btn:active,.shd-all:active{transform:scale(0.965)}
+.sec{scroll-margin-top:68px}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -1343,9 +1465,11 @@ a:hover{color:inherit}
 <div class="ld" aria-hidden="true">
 <div class="ld-top"></div>
 <div class="ld-bot"></div>
+<div class="ld-ring"></div>
 <div class="ld-laser"></div>
 <div class="ld-core">
 <div class="ld-main"><p class="ld-word o">RIKODZN</p><p class="ld-word f">RIKODZN</p></div>
+<div class="ld-bar"><i></i></div>
 <p class="ld-meta mono"><span>Blender EEVEE · Photoshop</span><span class="ld-n">000</span></p>
 </div>
 </div>
@@ -1356,7 +1480,7 @@ a:hover{color:inherit}
 <nav class="isl" aria-label="Main">
 <div class="isl-row">
 <div class="isl-l">
-<a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span class="brand-t">RIKODZN</span></a>
+<a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span class="brand-t">R<span class="bi">I</span>KODZN</span></a>
 <span class="isl-now mono" aria-hidden="true">{{ secLabel }}</span>
 </div>
 <div class="links">
@@ -1424,7 +1548,7 @@ a:hover{color:inherit}
 <p class="lab mono rv-t scr"><b>(01)</b> The work</p>
 <div class="stmt-grid">
 <div class="stmt-w rv">
-<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light and render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p>
+<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light &amp; render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p>
 <p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p>
 <div class="stmt-act"><a class="b b-a" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
@@ -1594,7 +1718,7 @@ a:hover{color:inherit}
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Starting price — open to your budget</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -1683,7 +1807,8 @@ a:hover{color:inherit}
 <p class="proc-tab-p">Glow, colour and the headline text that sells the click go on last in Photoshop — tested at phone-feed size.</p>
 </button>
 </div>
-<div class="proc-view">
+<div class="proc-3d">
+<div class="proc-view" id="procView">
 <div class="proc-vp-bar">
 <span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition check)</span>
 <div class="proc-vp-ctrl" id="procVpCtrl"></div>
@@ -1691,11 +1816,15 @@ a:hover{color:inherit}
 <div class="proc-stage-box" id="procStageBox" data-mode="grid">
 <img class="proc-stage-img" id="procStageImg" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" decoding="async">
 <div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
+<div class="proc-hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<span class="proc-cam-tag mono" id="procCamTag">CAM 35MM · PASS 01 / 04</span>
 </div>
 <div class="proc-vp-foot">
 <p id="procVpNote">Toggle the rule-of-thirds and safe-frame overlay to see how the silhouette and focal points lock in.</p>
 <a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
+</div>
+<div class="proc-floor-glow" aria-hidden="true"></div>
 </div>
 </div>
 </div>
@@ -1738,6 +1867,7 @@ a:hover{color:inherit}
 <details class="qa"><summary><span class="qa-n mono">05</span><span class="qa-q">Can you make a custom character?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes. With Skin Fusion, my own Blender add-on, I can combine parts of different characters into one custom character that's fully rigged and ready to pose.</p></details>
 <details class="qa"><summary><span class="qa-n mono">06</span><span class="qa-q">How does payment work?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New clients pay 50% upfront. Order from my Sky shop, or message me for a custom quote.</p></details>
 <details class="qa"><summary><span class="qa-n mono">07</span><span class="qa-q">Can you work with my budget?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes, always. My prices are starting points, not fixed. Tell me your budget and what you need, and we&#39;ll negotiate something that works for both of us. Just <a class="tl" href="mailto:dznriko061@gmail.com?subject=My%20budget">email me</a> or message me on Sky.</p></details>
+<div class="faq-foot"><p>Still have a question or want a custom quote?</p><a class="b b-a" style="min-height:42px;padding:0 20px;font-size:12px" href="mailto:dznriko061@gmail.com?subject=Custom%20question">Email me directly ↗</a></div>
 </div>
 </div>
 </section>
@@ -3329,9 +3459,37 @@ class Component extends DCLogic {
     } catch (err) { wkHook(true); }
   }
   v2Init() {
+    this.navActiveInit();
     this.hwParallaxInit();
     this.budBuilderInit();
     this.procStudioInit();
+    this.aboutTiltInit();
+  }
+  navActiveInit() {
+    const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('.links a').forEach((a) => {
+      const h = (a.getAttribute('href') || '').toLowerCase();
+      if ((file === 'work.html' && (h === '#work' || h === 'work.html')) ||
+          (file === 'prices.html' && (h === '#services' || h === 'prices.html')) ||
+          (file === 'about.html' && (h === '#process' || h === 'about.html'))) {
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+  aboutTiltInit() {
+    const art = document.querySelector('.ab-art');
+    if (!art || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    art.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+      const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+      art.style.setProperty('--arx', (py * -8).toFixed(2) + 'deg');
+      art.style.setProperty('--ary', (px * 8).toFixed(2) + 'deg');
+    }, { passive: true });
+    art.addEventListener('pointerleave', () => {
+      art.style.setProperty('--arx', '0deg');
+      art.style.setProperty('--ary', '0deg');
+    }, { passive: true });
   }
   hwParallaxInit() {
     const hw = document.querySelector('.hw');
@@ -3474,6 +3632,10 @@ class Component extends DCLogic {
     const selectStage = (idx) => {
       const st = STAGES[idx];
       tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      const pv = document.getElementById('procView');
+      const cam = document.getElementById('procCamTag');
+      if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
+      if (cam) cam.textContent = 'CAM 35MM · PASS 0' + (idx + 1) + ' / 04';
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
@@ -3482,6 +3644,26 @@ class Component extends DCLogic {
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
       setMode(idx, st.def);
     };
+
+    // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
+    const pv = document.getElementById('procView');
+    if (pv && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      pv.addEventListener('pointermove', (e) => {
+        if (klOn) { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); return; }
+        const r = pv.getBoundingClientRect();
+        const x = (e.clientX - r.left) / (r.width || 1) - 0.5;
+        const y = (e.clientY - r.top) / (r.height || 1) - 0.5;
+        pv.style.setProperty('--prx', (y * -6).toFixed(2) + 'deg');
+        pv.style.setProperty('--pry', (x * 6).toFixed(2) + 'deg');
+      }, { passive: true });
+      pv.addEventListener('pointerleave', () => { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+    }
+    if (window.IntersectionObserver) {
+      let pre = false;
+      new window.IntersectionObserver((es) => {
+        if (!pre && es[0].isIntersecting) { pre = true; STAGES.forEach((s) => { const im = new Image(); im.src = s.src; }); }
+      }, { rootMargin: '200px 0px' }).observe(deck);
+    }
 
     tabs.forEach((t, i) => t.addEventListener('click', () => selectStage(i)));
     selectStage(0);

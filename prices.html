@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=03af11f2">
+<link rel="stylesheet" href="site.css?v=500da1f0">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -38,7 +38,7 @@
 <nav class="isl" aria-label="Main">
 <div class="isl-row">
 <div class="isl-l">
-<a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span class="brand-t">RIKODZN</span></a>
+<a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span class="brand-t">R<span class="bi">I</span>KODZN</span></a>
 <span class="isl-now mono" aria-hidden="true">{{ secLabel }}</span>
 </div>
 <div class="links">
@@ -100,7 +100,7 @@
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Starting price — open to your budget</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -178,6 +178,7 @@
 <details class="qa"><summary><span class="qa-n mono">05</span><span class="qa-q">Can you make a custom character?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes. With Skin Fusion, my own Blender add-on, I can combine parts of different characters into one custom character that's fully rigged and ready to pose.</p></details>
 <details class="qa"><summary><span class="qa-n mono">06</span><span class="qa-q">How does payment work?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New clients pay 50% upfront. Order from my Sky shop, or message me for a custom quote.</p></details>
 <details class="qa"><summary><span class="qa-n mono">07</span><span class="qa-q">Can you work with my budget?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes, always. My prices are starting points, not fixed. Tell me your budget and what you need, and we&#39;ll negotiate something that works for both of us. Just <a class="tl" href="mailto:dznriko061@gmail.com?subject=My%20budget">email me</a> or message me on Sky.</p></details>
+<div class="faq-foot"><p>Still have a question or want a custom quote?</p><a class="b b-a" style="min-height:42px;padding:0 20px;font-size:12px" href="mailto:dznriko061@gmail.com?subject=Custom%20question">Email me directly ↗</a></div>
 </div>
 </div>
 </section>
@@ -232,6 +233,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=473394dd"></script>
+<script defer src="site.js?v=0d5b46cd"></script>
 </body>
 </html>

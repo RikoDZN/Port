@@ -1488,10 +1488,11 @@ a:hover{color:inherit}
 
 /* A2. Living Animated Gradient RIKODZN Wordmark + Dense Glowing 3D Art Wall + Studio Glows */
 .hw-name{
-  position:relative;perspective:1100px;
-  transform:rotateX(calc(var(--hy,0deg) * -1.15)) rotateY(calc(var(--hx,0deg) * 1.2));
-  transition:transform 0.2s linear;
+  position:relative;
+  transform:perspective(1100px) rotateX(calc(var(--hy,0deg) * -1.15)) rotateY(calc(var(--hx,0deg) * 1.2));
 }
+/* --hx/--hy are already smoothed per frame in hwParallaxInit(); a CSS transition here (esp. the delayed .hw-in > * one) would restart every frame and freeze the tilt. */
+.hw-in > .hw-name{transition:none !important}
 .hw-name::before{
   content:"";position:absolute;left:50%;top:50%;width:108%;height:190%;
   transform:translate(-50%,-50%);pointer-events:none;z-index:-1;border-radius:50%;
@@ -1511,7 +1512,7 @@ a:hover{color:inherit}
   -webkit-text-fill-color:transparent !important;color:transparent !important;
   text-shadow:none !important;
   scale:1;translate:0 0;
-  transition:transform 0.36s cubic-bezier(0.34,1.56,0.64,1),scale 0.8s cubic-bezier(0.16,1,0.3,1),opacity 0.5s ease !important;
+  transition:transform 0.36s cubic-bezier(0.34,1.56,0.64,1),scale 0.8s cubic-bezier(0.16,1,0.3,1),translate 0.8s cubic-bezier(0.16,1,0.3,1),opacity 0.5s ease !important;
   transition-delay:0s !important;
   animation:hwWave 5.4s cubic-bezier(0.4,0,0.2,1) calc(1.1s + var(--k) * 0.1s) infinite;
 }
@@ -1531,7 +1532,7 @@ a:hover{color:inherit}
   .hw-mk span:hover + span,.hw-mk span:has(+ span:hover){transform:translate3d(0,-6px,0) scale(1.04)}
 }
 .hw[data-wait] .hw-mk span{scale:0.93;translate:0 10px;animation:none !important;transform:none !important}
-.hw:not([data-wait]) .hw-mk span{transition-delay:0s,calc(var(--k) * 42ms),0s !important}
+.hw:not([data-wait]) .hw-mk span{transition-delay:0s,calc(var(--k) * 42ms),calc(var(--k) * 42ms),0s !important}
 .hw[data-paused] .hw-mk span,.hw[data-paused] .hw-name::before,.hw[data-paused] .hw-glow{animation-play-state:paused !important}
 
 /* Dense Edge-to-Edge 3D Art Wall + Glowing Tiles + Rich Hero Ambient Glows */
@@ -1577,7 +1578,7 @@ a:hover{color:inherit}
   animation:hwGlowBreath 8s ease-in-out infinite alternate;
   transition:opacity 1s ease 0.15s,scale 1.2s cubic-bezier(0.16,1,0.3,1) 0.1s !important;
 }
-@keyframes hwGlowBreath{0%{transform:scale(0.95);opacity:0.78}100%{transform:scale(1.07);opacity:0.98}}
+@keyframes hwGlowBreath{0%{transform:scale(0.95)}100%{transform:scale(1.07)}}
 .hw[data-wait] .hw-wall{opacity:0 !important;scale:0.82}
 .hw[data-wait] .hw-glow{opacity:0 !important;scale:0.55}
 .hw-in > *{transition:opacity 0.78s cubic-bezier(0.16,1,0.3,1),transform 0.88s cubic-bezier(0.16,1,0.3,1) !important;transition-delay:calc(0.1s + var(--d,0s)) !important}

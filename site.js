@@ -115,7 +115,7 @@ class Component extends DCLogic {
         hw: [0, 1, 2, 3, 4, 5, 6].map((r) => {
           const order = [15, 14, 4, 2, 9, 7, 0, 12, 3, 10, 17, 11, 1, 13, 6, 8, 16, 5];
           const ids = order.map((_, k) => order[(k * 7 + r * 5) % order.length]).slice(0, 10);
-          const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: k < ids.length ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
+          const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: (r === 3 && k < ids.length) ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
           return { cls: r % 2 ? 'rev' : '', sp: [78, 60, 88, 66, 82, 62, 74][r] + 's', items: items };
         }),
         shards: [14, 2, 7, 3, 15, 9, 10, 1, 17, 0, 13].map((i) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, open: op(i) })),

@@ -1807,16 +1807,21 @@ class Component extends DCLogic {
     const t0 = performance.now();
     const MIN = 1150, MAX = 2200;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
-    const align = () => {
+    // aligned = the hero wordmark was on screen at least once, so the loader word is locked onto it.
+    // `follow` (used once the loader is flying out) keeps tracking it even after a wheel/touch skip scrolled the page,
+    // so the fading loader word never sits as a ghost where the hero used to be.
+    let aligned = false;
+    const align = (follow) => {
       try {
         const mk = document.querySelector('.hw-mk');
         const lw = el.querySelector('.ld-word.o');
         const vh = window.innerHeight || 800;
-        if (mk && (window.scrollY || 0) < 40) {
+        if (mk && ((window.scrollY || 0) < 40 || (follow && aligned))) {
           const r = mk.getBoundingClientRect();
-          if (r.height > 10 && r.top > -40 && r.bottom < vh + 40) {
+          if (r.height > 10 && ((follow && aligned) || (r.top > -40 && r.bottom < vh + 40))) {
             const cy = r.top + r.height / 2;
             el.style.setProperty('--ld-y', cy.toFixed(1) + 'px');
+            aligned = true;
           }
           if (lw && lw.offsetWidth > 10 && r.width > 10) {
             const sx = Math.max(0.92, Math.min(1.08, r.width / lw.offsetWidth));
@@ -1826,6 +1831,9 @@ class Component extends DCLogic {
       } catch (e) {}
     };
     align();
+    this._ldAlign = () => align();
+    window.addEventListener('resize', this._ldAlign, { passive: true });
+    this._ldFollow = () => align(true);
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; align(); }); } catch (err) { fontsOk = true; }
     const n = el.querySelector('.ld-n');
@@ -1836,10 +1844,15 @@ class Component extends DCLogic {
       align();
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
+      window.removeEventListener('resize', this._ldAlign);
       this._ldOut = setTimeout(() => {
-        align();
+        align(true);
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 1050);
+        window.addEventListener('scroll', this._ldFollow, { passive: true });
+        this._ldDone = setTimeout(() => {
+          window.removeEventListener('scroll', this._ldFollow);
+          el.setAttribute('data-ld', 'done');
+        }, 1050);
       }, 120);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
       try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
@@ -2374,6 +2387,8 @@ class Component extends DCLogic {
     if (this._ldOut) clearTimeout(this._ldOut);
     if (this._ldDone) clearTimeout(this._ldDone);
     if (this._ldSkip) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
+    if (this._ldAlign) window.removeEventListener('resize', this._ldAlign);
+    if (this._ldFollow) window.removeEventListener('scroll', this._ldFollow);
     if (this._moScanT) clearTimeout(this._moScanT);
     if (this._wkRestT) clearTimeout(this._wkRestT);
     try {

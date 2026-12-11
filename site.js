@@ -1533,37 +1533,44 @@ class Component extends DCLogic {
   }
   procKeyLightInit() {
     const fig = document.querySelector('.pstep.s2 .ps-f');
-    const img = fig && fig.querySelector('img');
-    if (!fig || !img || fig.classList.contains('ps-kl')) return;
+    if (!fig || !fig.querySelector('img') || fig.classList.contains('ps-kl')) return;
     fig.classList.add('ps-kl');
-    img.classList.add('ps-kl-dark');
-    const lit = document.createElement('img');
-    lit.className = 'ps-kl-lit';
-    lit.src = img.getAttribute('src');
-    lit.alt = '';
-    lit.setAttribute('aria-hidden', 'true');
+    const shade = document.createElement('span');
+    shade.className = 'ps-kl-shade';
+    shade.setAttribute('aria-hidden', 'true');
+    const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const aimTxt = coarse ? 'Drag sideways or tap to aim key light' : 'Move pointer to aim key light';
     const hint = document.createElement('span');
     hint.className = 'ps-kl-hint mono';
-    hint.textContent = 'Move pointer to aim key light';
+    hint.textContent = aimTxt;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ps-kl-btn';
     btn.textContent = 'Render full';
-    fig.appendChild(lit);
+    fig.appendChild(shade);
     fig.appendChild(hint);
     fig.appendChild(btn);
-    let full = false;
-    fig.addEventListener('pointermove', (e) => {
+    // rAF-throttled, rect measured once per hover (and after scroll), light moved with transform only.
+    let full = false, rect = null, raf = 0, px = 0, py = 0;
+    const apply = () => {
+      raf = 0;
       if (full) return;
-      const r = fig.getBoundingClientRect();
-      fig.style.setProperty('--lx', Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1) + '%');
-      fig.style.setProperty('--ly', Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1) + '%');
-    }, { passive: true });
+      if (!rect) rect = fig.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, px - rect.left)) - rect.width / 2;
+      const y = Math.max(0, Math.min(rect.height, py - rect.top)) - rect.height / 2;
+      shade.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    };
+    const aim = (e) => { if (full) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
+    fig.addEventListener('pointerenter', () => { rect = null; shade.style.willChange = 'transform'; }, { passive: true });
+    fig.addEventListener('pointerleave', () => { rect = null; shade.style.willChange = ''; }, { passive: true });
+    fig.addEventListener('pointerdown', aim, { passive: true });
+    fig.addEventListener('pointermove', aim, { passive: true });
+    window.addEventListener('scroll', () => { rect = null; }, { passive: true });
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       full = !full;
       if (full) { fig.setAttribute('data-lit', ''); btn.textContent = 'Reset light'; hint.textContent = 'EEVEE + Photoshop final'; }
-      else { fig.removeAttribute('data-lit'); btn.textContent = 'Render full'; hint.textContent = 'Move pointer to aim key light'; }
+      else { fig.removeAttribute('data-lit'); btn.textContent = 'Render full'; hint.textContent = aimTxt; }
     });
   }
   ldInit() {

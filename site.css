@@ -1531,7 +1531,7 @@ a:hover{color:inherit}
   transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.3s,box-shadow 0.35s !important;
 }
 .v2.mo .stats:not([data-in]) .stat{opacity:0;transform:perspective(900px) translate3d(0,42px,0) rotateX(18deg) scale(0.92)}
-.v2.mo .stats[data-in] .stat{animation:statPopIn 0.85s cubic-bezier(0.16,1,0.3,1) calc(var(--si,0) * 110ms) both,statFloat 5.5s ease-in-out calc(1s + var(--si,0) * 0.45s) infinite alternate}
+.v2.mo .stats[data-in] .stat{animation:statPopIn 0.85s cubic-bezier(0.16,1,0.3,1) calc(var(--si,0) * 110ms) backwards,statFloat 5.5s ease-in-out calc(1s + var(--si,0) * 0.45s) infinite alternate}
 @keyframes statPopIn{from{opacity:0;transform:perspective(900px) translate3d(0,44px,0) rotateX(18deg) scale(0.92)}to{opacity:1;transform:none}}
 @keyframes statFloat{from{translate:0 0}to{translate:0 -5px}}
 .stat::after{
@@ -1541,7 +1541,7 @@ a:hover{color:inherit}
   animation:statBeam 6.5s cubic-bezier(0.4,0,0.2,1) calc(var(--si,0) * 0.9s) infinite;
 }
 @keyframes statBeam{0%,62%{transform:translate3d(-140%,0,0)}100%{transform:translate3d(140%,0,0)}}
-.stat:hover{border-color:rgba(255,92,138,0.65) !important;box-shadow:0 24px 60px -16px rgba(0,0,0,0.95),0 0 36px -12px rgba(255,92,138,0.45)}
+.stat:hover{transform:perspective(900px) translate3d(0,-4px,0) rotateX(var(--srx,0deg)) rotateY(var(--sry,0deg));border-color:rgba(255,92,138,0.65) !important;box-shadow:0 24px 60px -16px rgba(0,0,0,0.95),0 0 36px -12px rgba(255,92,138,0.45)}
 .stat-gauge{display:block;width:100%;height:3px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,0.09);overflow:hidden}
 .stat-gauge i{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(0.16,1,0.3,1) calc(0.25s + var(--si,0) * 120ms)}
 .stats[data-in] .stat-gauge i,.v2:not(.mo) .stat-gauge i{transform:scaleX(var(--sg,1))}

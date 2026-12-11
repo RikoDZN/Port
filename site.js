@@ -1795,7 +1795,9 @@ class Component extends DCLogic {
     // Skip only when returning to Home from another internal page (work/prices/about) so direct loads & reloads show the 3D tunnel.
     try {
       const ref = document.referrer || '';
-      if (ref && ref.indexOf(location.origin) === 0 && /\/(work|prices|about)\.html/i.test(ref)) {
+      let nav = '';
+      try { const ne = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; nav = ne ? ne.type : ''; } catch (e2) {}
+      if (nav !== 'reload' && ref &&ref.indexOf(location.origin) === 0 && /\/(work|prices|about)\.html/i.test(ref)) {
         el.setAttribute('data-ld', 'done');
         const hw = document.querySelector('.hw');
         if (hw) hw.removeAttribute('data-wait');

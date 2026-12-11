@@ -1216,7 +1216,7 @@ a:hover{color:inherit}
 .hw-name{filter:none !important}
 .hw-mk{filter:none !important;text-shadow:0 10px 32px rgba(0,0,0,0.75)}
 .hw-mk span:nth-child(2){text-shadow:none}
-.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}
+@media (min-width:761px) and (prefers-reduced-motion: no-preference){.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}}
 
 /* Home: Live Center-Piece Stage Readout in Draggable Floor-Reflection Strip */
 .shd-read{
@@ -1594,7 +1594,7 @@ a:hover{color:inherit}
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.name }}%20budget">Negotiate budget</a></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -1635,10 +1635,10 @@ a:hover{color:inherit}
 <div class="bud-chips">
 <button type="button" class="bud-chip" data-add="40" data-lbl="Thumbnail" aria-pressed="false">Thumbnail · $40+</button>
 <button type="button" class="bud-chip" data-add="125" data-lbl="Map Key Art" aria-pressed="false">Map Key Art · $125+</button>
-<button type="button" class="bud-chip" data-add="75" data-lbl="Portrait Key Art" aria-pressed="false">Portrait · +$75</button>
+<button type="button" class="bud-chip" data-add="125" data-lbl="Portrait Key Art" aria-pressed="false">Portrait · $125+</button>
 <button type="button" class="bud-chip" data-add="75" data-lbl="Lobby Background" aria-pressed="false">Lobby · $75+</button>
-<button type="button" class="bud-chip" data-add="25" data-lbl="A/B Variant" aria-pressed="false">A/B Test · +$25</button>
-<button type="button" class="bud-chip" data-add="20" data-lbl="24h Rush" aria-pressed="false">Rush · +$20</button>
+<button type="button" class="bud-chip" data-add="25" data-lbl="A/B Version" aria-pressed="false">A/B version · +$25</button>
+<button type="button" class="bud-chip" data-add="20" data-lbl="Rush" aria-pressed="false">Rush · +$20</button>
 </div>
 <p class="bud-est">Pick items above to build a ballpark — every price stays negotiable.</p>
 </div>
@@ -1693,7 +1693,7 @@ a:hover{color:inherit}
 <div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
 </div>
 <div class="proc-vp-foot">
-<p id="procVpNote">Toggle the rule-of-thirds and Discover safe-frame overlay to see how the silhouette and focal points lock in.</p>
+<p id="procVpNote">Toggle the rule-of-thirds and safe-frame overlay to see how the silhouette and focal points lock in.</p>
 <a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
 </div>
@@ -1863,7 +1863,7 @@ class Component extends DCLogic {
     const seen = {};
     return list.map((x) => {
       seen[x.t] = (seen[x.t] || 0) + 1;
-      return { t: x.t, ti: seen[x.t] - 1, name: x.name, price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
+      return { t: x.t, ti: seen[x.t] - 1, name: x.name, subj: encodeURIComponent(x.name + ' — my budget'), price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
     });
   }
   renderVals() {
@@ -3358,19 +3358,6 @@ class Component extends DCLogic {
       new window.IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(hw);
     }
   }
-  svcCardsInit() {
-    document.querySelectorAll('.svc .card').forEach((card) => {
-      if (card.querySelector('.card-links')) return;
-      const nameEl = card.querySelector('.card-name');
-      const body = card.querySelector('.card-body');
-      if (!nameEl || !body) return;
-      const name = encodeURIComponent(nameEl.textContent.trim() + ' — my budget');
-      const row = document.createElement('div');
-      row.className = 'card-links';
-      row.innerHTML = '<a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject=' + name + '">Negotiate budget</a>';
-      body.appendChild(row);
-    });
-  }
   budBuilderInit() {
     const wrap = document.querySelector('.bud-build');
     if (!wrap || wrap.dataset.ready) return;
@@ -3380,7 +3367,17 @@ class Component extends DCLogic {
     const mail = document.querySelector('.bud-mail');
     const update = () => {
       const picked = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
-      const sum = picked.reduce((a, c) => a + (parseInt(c.dataset.add, 10) || 0), 0);
+      // Match the real add-on list: portrait is +$75 next to key art; A/B and rush cost more on key art (+$60 / +$40).
+      const has = (l) => picked.some((c) => c.dataset.lbl === l);
+      const mapArt = has('Map Key Art') || has('Portrait Key Art') || has('Lobby Background');
+      const cost = (c) => {
+        const l = c.dataset.lbl;
+        if (l === 'Portrait Key Art' && has('Map Key Art')) return 75;
+        if (l === 'A/B Version') return (has('Map Key Art') ? 60 : 0) + (has('Thumbnail') || !has('Map Key Art') ? 25 : 0);
+        if (l === 'Rush') return Math.max(mapArt ? 40 : 0, has('Thumbnail') || !mapArt ? 20 : 0);
+        return parseInt(c.dataset.add, 10) || 0;
+      };
+      const sum = picked.reduce((a, c) => a + cost(c), 0);
       if (!picked.length) {
         est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
         if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
@@ -3414,7 +3411,7 @@ class Component extends DCLogic {
         title: 'Pass 01 · Loadouts (Composition & safe frame)',
         src: 'images/w05-loadouts-lg.webp',
         alt: 'Loadouts thumbnail by RikoDZN',
-        note: 'Toggle the rule-of-thirds and Discover safe-frame overlay to see how silhouettes and focal points lock in.',
+        note: 'Toggle the rule-of-thirds and safe-frame overlay to see how silhouettes and focal points lock in.',
         modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
         def: 'grid'
       },

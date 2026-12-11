@@ -66,7 +66,7 @@ class Component extends DCLogic {
     const seen = {};
     return list.map((x) => {
       seen[x.t] = (seen[x.t] || 0) + 1;
-      return { t: x.t, ti: seen[x.t] - 1, name: x.name, price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
+      return { t: x.t, ti: seen[x.t] - 1, name: x.name, subj: encodeURIComponent(x.name + ' — my budget'), price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
     });
   }
   renderVals() {
@@ -1561,19 +1561,6 @@ class Component extends DCLogic {
       new window.IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(hw);
     }
   }
-  svcCardsInit() {
-    document.querySelectorAll('.svc .card').forEach((card) => {
-      if (card.querySelector('.card-links')) return;
-      const nameEl = card.querySelector('.card-name');
-      const body = card.querySelector('.card-body');
-      if (!nameEl || !body) return;
-      const name = encodeURIComponent(nameEl.textContent.trim() + ' — my budget');
-      const row = document.createElement('div');
-      row.className = 'card-links';
-      row.innerHTML = '<a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject=' + name + '">Negotiate budget</a>';
-      body.appendChild(row);
-    });
-  }
   budBuilderInit() {
     const wrap = document.querySelector('.bud-build');
     if (!wrap || wrap.dataset.ready) return;
@@ -1583,7 +1570,17 @@ class Component extends DCLogic {
     const mail = document.querySelector('.bud-mail');
     const update = () => {
       const picked = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
-      const sum = picked.reduce((a, c) => a + (parseInt(c.dataset.add, 10) || 0), 0);
+      // Match the real add-on list: portrait is +$75 next to key art; A/B and rush cost more on key art (+$60 / +$40).
+      const has = (l) => picked.some((c) => c.dataset.lbl === l);
+      const mapArt = has('Map Key Art') || has('Portrait Key Art') || has('Lobby Background');
+      const cost = (c) => {
+        const l = c.dataset.lbl;
+        if (l === 'Portrait Key Art' && has('Map Key Art')) return 75;
+        if (l === 'A/B Version') return (has('Map Key Art') ? 60 : 0) + (has('Thumbnail') || !has('Map Key Art') ? 25 : 0);
+        if (l === 'Rush') return Math.max(mapArt ? 40 : 0, has('Thumbnail') || !mapArt ? 20 : 0);
+        return parseInt(c.dataset.add, 10) || 0;
+      };
+      const sum = picked.reduce((a, c) => a + cost(c), 0);
       if (!picked.length) {
         est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
         if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
@@ -1617,7 +1614,7 @@ class Component extends DCLogic {
         title: 'Pass 01 · Loadouts (Composition & safe frame)',
         src: 'images/w05-loadouts-lg.webp',
         alt: 'Loadouts thumbnail by RikoDZN',
-        note: 'Toggle the rule-of-thirds and Discover safe-frame overlay to see how silhouettes and focal points lock in.',
+        note: 'Toggle the rule-of-thirds and safe-frame overlay to see how silhouettes and focal points lock in.',
         modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
         def: 'grid'
       },

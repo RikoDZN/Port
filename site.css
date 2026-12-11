@@ -1192,7 +1192,7 @@ a:hover{color:inherit}
 .hw-name{filter:none !important}
 .hw-mk{filter:none !important;text-shadow:0 10px 32px rgba(0,0,0,0.75)}
 .hw-mk span:nth-child(2){text-shadow:none}
-.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}
+@media (min-width:761px) and (prefers-reduced-motion: no-preference){.hw-wall{transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg))) rotateY(var(--hx,0deg)) translateY(calc(var(--hp) * -10%))}}
 
 /* Home: Live Center-Piece Stage Readout in Draggable Floor-Reflection Strip */
 .shd-read{

@@ -1807,19 +1807,40 @@ class Component extends DCLogic {
     const t0 = performance.now();
     const MIN = 1150, MAX = 2200;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
+    const align = () => {
+      try {
+        const mk = document.querySelector('.hw-mk');
+        const lw = el.querySelector('.ld-word.o');
+        const vh = window.innerHeight || 800;
+        if (mk && (window.scrollY || 0) < 40) {
+          const r = mk.getBoundingClientRect();
+          if (r.height > 10 && r.top > -40 && r.bottom < vh + 40) {
+            const cy = r.top + r.height / 2;
+            el.style.setProperty('--ld-y', cy.toFixed(1) + 'px');
+          }
+          if (lw && lw.offsetWidth > 10 && r.width > 10) {
+            const sx = Math.max(0.92, Math.min(1.08, r.width / lw.offsetWidth));
+            el.style.setProperty('--ld-sx', sx.toFixed(4));
+          }
+        }
+      } catch (e) {}
+    };
+    align();
     let fontsOk = !document.fonts;
-    try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
+    try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; align(); }); } catch (err) { fontsOk = true; }
     const n = el.querySelector('.ld-n');
     let shown = 0, done = false;
     const finish = () => {
       if (done) return;
       done = true;
+      align();
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
       this._ldOut = setTimeout(() => {
+        align();
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 1250);
-      }, 150);
+        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 1050);
+      }, 120);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
       try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
     };

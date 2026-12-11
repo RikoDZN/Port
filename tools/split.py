@@ -113,11 +113,33 @@ js_gz = len(gzip.compress(site_js.encode('utf-8')))
 print(f'site.css?v={css_v}  raw {len(site_css) / 1024:.1f} KB, gzip {css_gz / 1024:.1f} KB')
 print(f'site.js?v={js_v}   raw {len(site_js) / 1024:.1f} KB, gzip {js_gz / 1024:.1f} KB')
 
+BASE_URL = 'https://rikodzn.github.io/Port/'
+
 PAGES = {
-    'index.html':  {'keep': ['ld', 'top', 'shd', 'stmt', 'contact'], 'title': None},
-    'work.html':   {'keep': ['make', 'tapes', 'work', 'archive', 'contact'], 'title': 'Work'},
-    'prices.html': {'keep': ['services', 'faq', 'contact'], 'title': 'Prices'},
-    'about.html':  {'keep': ['process', 'about', 'contact'], 'title': 'About'},
+    'index.html': {
+        'keep': ['ld', 'top', 'shd', 'stmt', 'contact'],
+        'title': None,
+        'url': BASE_URL,
+        'description': 'RikoDZN: Fortnite and UEFN key art, thumbnails and 3D renders for creators, map makers and studios. Thumbnails from $40, map key art from $125.',
+    },
+    'work.html': {
+        'keep': ['make', 'tapes', 'work', 'archive', 'contact'],
+        'title': 'Work',
+        'url': BASE_URL + 'work.html',
+        'description': 'Portfolio of Fortnite and UEFN key art, thumbnails, lobby art and 3D renders by RikoDZN — posed, lit and rendered in Blender (EEVEE) and finished in Photoshop.',
+    },
+    'prices.html': {
+        'keep': ['services', 'faq', 'contact'],
+        'title': 'Prices',
+        'url': BASE_URL + 'prices.html',
+        'description': 'Pricing for Fortnite and UEFN thumbnails (from $40), map key art (from $125), packs and add-ons by RikoDZN. Starting prices are negotiable — share your budget.',
+    },
+    'about.html': {
+        'keep': ['process', 'about', 'contact'],
+        'title': 'About',
+        'url': BASE_URL + 'about.html',
+        'description': 'How RikoDZN creates Fortnite and UEFN key art in Blender (EEVEE) and Photoshop, plus project process and contact details.',
+    },
 }
 HOME_OF = {
     'top': 'index.html', 'work': 'work.html', 'archive': 'work.html', 'make': 'work.html',
@@ -127,6 +149,8 @@ HOME_OF = {
 
 page_ids = {}
 page_html = {}
+seen_canonicals = set()
+seen_descriptions = set()
 
 for page, cfg in PAGES.items():
     unknown = [k for k in cfg['keep'] if k not in MARK]
@@ -157,20 +181,109 @@ for page, cfg in PAGES.items():
     t = re.sub(r'<b>\(0\d\)</b> ', '', t)
 
     s = head_part + t + tail_part
-    if cfg['title']:
-        s = re.sub(r'<title>([^<]*)</title>', lambda m: f'<title>{cfg["title"]} · RikoDZN</title>', s, count=1)
+    full_title = f'{cfg["title"]} · RikoDZN' if cfg['title'] else None
+    if full_title:
+        s = re.sub(r'<title>([^<]*)</title>', lambda m: f'<title>{full_title}</title>', s, count=1)
+        s = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{full_title}">', s, count=1)
+        s = re.sub(r'<meta name="twitter:title" content="[^"]*">', lambda m: f'<meta name="twitter:title" content="{full_title}">', s, count=1)
 
-    # Per-page structural checks
+    url = cfg['url']
+    desc = cfg['description']
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{url}">', s, count=1)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', lambda m: f'<meta property="og:url" content="{url}">', s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{desc}">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{desc}">', s, count=1)
+    s = re.sub(r'<meta name="twitter:description" content="[^"]*">', lambda m: f'<meta name="twitter:description" content="{desc}">', s, count=1)
+
+    # Per-page structural and SEO checks
     assert '<template id="dc-tpl">' in s, f'{page}: missing dc-tpl template'
     assert f'site.css?v={css_v}' in s, f'{page}: missing site.css link'
     assert f'site.js?v={js_v}' in s, f'{page}: missing site.js script'
     assert 'fonts.googleapis.com/css2?' in s, f'{page}: missing Google Fonts link'
+    assert f'<link rel="canonical" href="{url}">' in s, f'{page}: canonical mismatch'
+    assert f'<meta property="og:url" content="{url}">' in s, f'{page}: og:url mismatch'
+    assert f'<meta name="description" content="{desc}">' in s, f'{page}: description mismatch'
+    assert url not in seen_canonicals, f'{page}: duplicate canonical {url}'
+    assert desc not in seen_descriptions, f'{page}: duplicate description'
+    seen_canonicals.add(url)
+    seen_descriptions.add(desc)
     if page == 'index.html':
         assert '<div class="ld"' in s and 'hw-first' in site_js, 'index.html: missing loader or .hw-first logic'
 
     page_html[page] = s
     open(os.path.join(OUT, page), 'w', encoding='utf-8').write(s)
     print(f'{page:<12} sections: {cfg["keep"]}  size {len(s) / 1024:.1f} KB')
+
+# Generate sitemap.xml
+sitemap_urls = '\n'.join(
+    f'  <url><loc>{cfg["url"]}</loc></url>' for cfg in PAGES.values()
+)
+sitemap_xml = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'{sitemap_urls}\n'
+    '</urlset>\n'
+)
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap_xml)
+print('sitemap.xml  written (4 URLs)')
+
+# Generate 404.html (uses /Port/ root-relative paths so nested 404 routes resolve cleanly on GitHub Pages)
+not_found_html = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found · RikoDZN</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07060A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D9FF3F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&amp;family=Geist:wght@400;600&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07060A;color:#F4F1EA;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:32px 20px;text-align:center;background:radial-gradient(60vw 60vw at 50% 0%,rgba(255,92,138,.16),transparent 70%),radial-gradient(50vw 50vw at 80% 100%,rgba(155,92,255,.14),transparent 70%),#07060A}
+main{max-width:560px;width:100%}
+.brand{font-family:Anybody,sans-serif;font-weight:900;font-stretch:125%;letter-spacing:.08em;font-size:clamp(18px,3vw,24px);margin:0 0 28px;color:#F4F1EA;text-decoration:none;display:inline-block}
+.code{font-family:Anybody,sans-serif;font-weight:900;font-stretch:130%;font-size:clamp(76px,18vw,136px);line-height:.92;margin:0;background:linear-gradient(100deg,#FFB547 0%,#FF5C8A 48%,#9B5CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#918D9E;margin:18px 0 8px}
+p.msg{margin:0 auto 28px;max-width:38ch;color:#ABA7B5;font-size:16px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,border-color .2s}
+.b:hover{transform:translateY(-1px)}
+.b-a{background:linear-gradient(100deg,#FFB547 0%,#FF5C8A 48%,#9B5CFF 100%);color:#0B0710}
+.b-g{background:rgba(26,24,33,.82);color:#F4F1EA;border:1px solid rgba(255,255,255,.18)}
+.b-g:hover{border-color:#F4F1EA}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:24px}
+nav a{color:#ABA7B5;text-decoration:none;font-size:14px}
+nav a:hover{color:#F4F1EA}
+.mail{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#918D9E;text-decoration:none}
+.mail:hover{color:#F4F1EA}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/Port/">RIKODZN</a>
+<h1 class="code">404</h1>
+<p class="lab">Page not found</p>
+<p class="msg">That link doesn't point to a page on this portfolio. Head back home or browse the work.</p>
+<div class="actions">
+<a class="b b-a" href="/Port/">Back to Home</a>
+<a class="b b-g" href="https://getskystudio.com/shop/riko">Order on Sky</a>
+</div>
+<nav aria-label="Pages">
+<a href="/Port/work.html">Work</a>
+<a href="/Port/prices.html">Prices</a>
+<a href="/Port/about.html">About</a>
+</nav>
+<a class="mail" href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a>
+</main>
+</body>
+</html>
+"""
+open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(not_found_html)
+print(f'404.html     written ({len(not_found_html) / 1024:.1f} KB)')
 
 # Cross-page anchor sanity checks: no dangling #anchors or broken page#anchors.
 errors = []
@@ -185,4 +298,4 @@ for page, s in page_html.items():
             errors.append(f'{page}: dangling cross-page anchor {target_page}#{tid}')
 if errors:
     raise ValueError('Anchor sanity checks failed:\n  ' + '\n  '.join(errors))
-print('Sanity checks passed: all markers matched, zero dangling anchors.')
+print('Sanity checks passed: all markers matched, unique SEO tags, zero dangling anchors.')

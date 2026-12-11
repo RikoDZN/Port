@@ -112,11 +112,11 @@ class Component extends DCLogic {
       const op = (i) => (e) => this.openArt(i, e ? e.currentTarget : null);
       const tb = (t) => () => this.setState({ tab: t });
       this._zx = {
-        hw: [0, 1, 2, 3, 4].map((r) => {
+        hw: [0, 1, 2, 3, 4, 5, 6].map((r) => {
           const order = [15, 14, 4, 2, 9, 7, 0, 12, 3, 10, 17, 11, 1, 13, 6, 8, 16, 5];
-          const ids = order.map((_, k) => order[(k * 7 + r * 4) % order.length]).slice(0, 9);
-          const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: k < ids.length ? '0' : '-1', cls: r === 2 && k === 0 ? 'hw-first' : '' }));
-          return { cls: r % 2 ? 'rev' : '', sp: [74, 58, 86, 64, 80][r] + 's', items: items };
+          const ids = order.map((_, k) => order[(k * 7 + r * 5) % order.length]).slice(0, 10);
+          const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: k < ids.length ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
+          return { cls: r % 2 ? 'rev' : '', sp: [78, 60, 88, 66, 82, 62, 74][r] + 's', items: items };
         }),
         shards: [14, 2, 7, 3, 15, 9, 10, 1, 17, 0, 13].map((i) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, open: op(i) })),
         ch: {
@@ -1592,8 +1592,8 @@ class Component extends DCLogic {
       if (!vis || this._dead) return;
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
-      wall.style.setProperty('--hx', cx.toFixed(2) + 'deg');
-      wall.style.setProperty('--hy', cy.toFixed(2) + 'deg');
+      hw.style.setProperty('--hx', cx.toFixed(2) + 'deg');
+      hw.style.setProperty('--hy', cy.toFixed(2) + 'deg');
       if (Math.abs(tx - cx) > 0.03 || Math.abs(ty - cy) > 0.03) raf = requestAnimationFrame(step);
     };
     hw.addEventListener('pointermove', (e) => {
@@ -1804,6 +1804,8 @@ class Component extends DCLogic {
         return;
       }
     } catch (err) {}
+    const v2 = document.querySelector('.v2');
+    if (v2) v2.setAttribute('data-ld-on', '');
     const t0 = performance.now();
     const MIN = 1150, MAX = 2200;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
@@ -1848,6 +1850,7 @@ class Component extends DCLogic {
       this._ldOut = setTimeout(() => {
         align(true);
         el.setAttribute('data-ld', 'out');
+        if (v2) v2.removeAttribute('data-ld-on');
         window.addEventListener('scroll', this._ldFollow, { passive: true });
         this._ldDone = setTimeout(() => {
           window.removeEventListener('scroll', this._ldFollow);
@@ -2009,15 +2012,16 @@ class Component extends DCLogic {
       const vw = window.innerWidth, vh = window.innerHeight;
       this._hwLit = setInterval(() => {
         if (hs.hasAttribute('data-paused') || hs.hasAttribute('data-wait') || document.hidden) return;
-        for (let tries = 0; tries < 6; tries++) {
+        let litNow = 0;
+        for (let tries = 0; tries < 10 && litNow < 2; tries++) {
           const t = tiles[Math.floor(Math.random() * tiles.length)];
           const r = t.getBoundingClientRect();
           if (r.right < 0 || r.left > vw || r.bottom < 0 || r.top > vh || t.hasAttribute('data-lit')) continue;
           t.setAttribute('data-lit', '');
-          setTimeout(() => t.removeAttribute('data-lit'), 2600);
-          break;
+          setTimeout(() => t.removeAttribute('data-lit'), 2800);
+          litNow++;
         }
-      }, 650);
+      }, 520);
     }
     try {
       new window.IntersectionObserver((es) => es.forEach((e) => pause(!e.isIntersecting))).observe(hs);
@@ -2389,6 +2393,7 @@ class Component extends DCLogic {
     if (this._ldSkip) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
     if (this._ldAlign) window.removeEventListener('resize', this._ldAlign);
     if (this._ldFollow) window.removeEventListener('scroll', this._ldFollow);
+    try { const v2 = document.querySelector('.v2'); if (v2) v2.removeAttribute('data-ld-on'); } catch (e) {}
     if (this._moScanT) clearTimeout(this._moScanT);
     if (this._wkRestT) clearTimeout(this._wkRestT);
     try {

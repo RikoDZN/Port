@@ -1431,7 +1431,7 @@ a:hover{color:inherit}
 .sec{scroll-margin-top:88px}
 
 /* ============ V4: RESTORED & SUPERCHARGED 3D TUNNEL LOADER, IPHONE DYNAMIC ISLAND NAV, ANIMATED STATS & 3D IMAX PROCESS ============ */
-/* A. Pixel-Locked 3D Tunnel Loader -> Seamless Homepage Handoff (zero blur exit, zero jump, zero black pause) */
+/* A. Kinetic 3D Tunnel Loader -> Fluid Momentum Handoff into Homepage (zero blur, zero static cut) */
 @media (max-height:100000px) and (prefers-reduced-motion: no-preference){
   .ld{
     background:transparent !important;
@@ -1439,14 +1439,22 @@ a:hover{color:inherit}
   }
   .ld-bg{
     position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 68% 48% at 50% var(--ld-y,44%),rgba(255,92,138,0.2) 0%,rgba(155,92,255,0.1) 42%,transparent 76%),#050408;
+    background:radial-gradient(ellipse 70% 50% at 50% var(--ld-y,44%),rgba(255,92,138,0.24) 0%,rgba(155,92,255,0.12) 44%,transparent 76%),#050408;
     opacity:1;
-    transition:opacity 0.68s cubic-bezier(0.16,1,0.3,1);
+    transition:opacity 0.72s cubic-bezier(0.16,1,0.3,1);
   }
   .ld[data-ld="out"] .ld-bg{opacity:0}
+  .ld-burst{
+    position:absolute;left:50%;top:var(--ld-y,44%);width:min(900px,115vw);aspect-ratio:1;pointer-events:none;
+    border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,181,71,0.42) 0%,rgba(255,92,138,0.34) 36%,rgba(155,92,255,0.16) 64%,transparent 100%);
+    transform:translate(-50%,-50%) scale(0.22);opacity:0;
+  }
+  .ld[data-ld="out"] .ld-burst{animation:ldBurst 0.85s cubic-bezier(0.16,1,0.3,1) forwards}
+  @keyframes ldBurst{0%{transform:translate(-50%,-50%) scale(0.28);opacity:0.88}45%{opacity:0.52}100%{transform:translate(-50%,-50%) scale(2.35);opacity:0}}
   .ld-cam{perspective:900px;perspective-origin:50% var(--ld-y,44%)}
-  .ld-dolly{animation:ldDollySnap 1.12s cubic-bezier(0.16,1,0.3,1) both !important}
-  @keyframes ldDollySnap{from{transform:translateZ(-420px)}to{transform:translateZ(0px)}}
+  .ld-dolly{animation:ldDollySnap 1.15s cubic-bezier(0.22,1,0.36,1) both !important}
+  @keyframes ldDollySnap{from{transform:translateZ(-460px)}to{transform:translateZ(0px)}}
   .ld-l,.ld-main{top:var(--ld-y,44%) !important}
   .ld-l,.ld-word{
     font-family:Anybody,sans-serif !important;font-weight:900 !important;font-stretch:150% !important;
@@ -1454,52 +1462,141 @@ a:hover{color:inherit}
     padding:0.04em 0.04em 0.02em;font-kerning:none;
   }
   .ld-main{
-    transform:translate(-50%,-50%) scaleX(var(--ld-sx,1)) translateZ(0px);
+    transform:translate(-50%,-50%) scaleX(var(--ld-sx,1)) scale(1) translateZ(0px);
     animation:ldMainFade 0.55s cubic-bezier(0.16,1,0.3,1) 0.1s backwards;
-    transition:opacity 0.46s cubic-bezier(0.16,1,0.3,1) 0.05s !important;
+    transition:opacity 0.46s cubic-bezier(0.16,1,0.3,1) 0.04s,transform 0.52s cubic-bezier(0.16,1,0.3,1) !important;
   }
   @keyframes ldMainFade{from{opacity:0}to{opacity:1}}
   .ld-tag{opacity:0.78;animation:heroUp 0.75s var(--ease) 0.15s backwards}
-  .ld[data-ld="out"] .ld-3d{transform:rotateX(0deg) rotateY(0deg) translateZ(1900px) !important;transition:transform 0.92s cubic-bezier(0.22,1,0.36,1) !important}
-  .ld[data-ld="out"] .ld-l{filter:none !important;opacity:0 !important;transition:opacity 0.65s ease 0.08s !important}
-  .ld[data-ld="out"] .ld-main{filter:none !important;opacity:0 !important;transition:opacity 0.46s cubic-bezier(0.16,1,0.3,1) 0.05s !important}
-  .ld-word.o{color:rgba(12,10,18,0.88);-webkit-text-stroke:1.5px rgba(244,241,234,0.42);paint-order:stroke fill}
-  .ld-word.f{clip-path:none !important;opacity:calc(0.18 + var(--lp,0) * 0.82) !important}
-  .ld-prog{width:min(220px,60vw);height:2px;margin:10px auto 0;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden}
+  .ld[data-ld="out"] .ld-3d{transform:rotateX(0deg) rotateY(0deg) translateZ(2150px) !important;transition:transform 0.96s cubic-bezier(0.2,0.9,0.22,1) !important}
+  .ld[data-ld="out"] .ld-l{filter:none !important;opacity:0 !important;transition:opacity 0.68s ease 0.08s !important}
+  .ld[data-ld="out"] .ld-main{
+    filter:none !important;opacity:0 !important;
+    transform:translate(-50%,-50%) scaleX(var(--ld-sx,1)) scale(1.055) translateZ(0px) !important;
+    transition:opacity 0.44s cubic-bezier(0.16,1,0.3,1) 0.04s,transform 0.52s cubic-bezier(0.16,1,0.3,1) !important;
+  }
+  .ld-word.o{color:rgba(12,10,18,0.88);-webkit-text-stroke:1.5px rgba(244,241,234,0.46);paint-order:stroke fill}
+  .ld-word.f{clip-path:none !important;opacity:calc(0.22 + var(--lp,0) * 0.78) !important}
+  .ld-prog{width:min(220px,60vw);height:2px;margin:10px auto 0;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden;box-shadow:0 0 18px rgba(255,92,138,0.35)}
   .ld-prog i{display:block;height:100%;background:var(--sun);transform:scaleX(var(--lp,0));transform-origin:left}
+  .v2[data-ld-on] .nav .isl{opacity:0;transform:translate3d(0,-26px,0)}
+  .nav .isl{transition:width 0.58s cubic-bezier(0.34,1.36,0.64,1),border-radius 0.45s ease,box-shadow 0.4s ease,border-color 0.35s ease,opacity 0.75s cubic-bezier(0.16,1,0.3,1) 0.14s,transform 0.85s cubic-bezier(0.16,1,0.3,1) 0.14s !important}
 }
 @media (max-width:760px) and (prefers-reduced-motion: no-preference){
   .ld-l,.ld-word{font-size:13.6vw !important}
 }
 
-/* A2. Luminous Gradient RIKODZN Hero Wordmark + Synchronized Flow-In from Loader */
+/* A2. Living Animated Gradient RIKODZN Wordmark + Dense Glowing 3D Art Wall + Studio Glows */
+.hw-name{
+  position:relative;perspective:1100px;
+  transform:rotateX(calc(var(--hy,0deg) * -1.15)) rotateY(calc(var(--hx,0deg) * 1.2));
+  transition:transform 0.2s linear;
+}
+.hw-name::before{
+  content:"";position:absolute;left:50%;top:50%;width:108%;height:190%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse 60% 52% at 50% 50%,rgba(255,92,138,0.36) 0%,rgba(155,92,255,0.22) 45%,transparent 76%);
+  animation:hwHalo 6.5s ease-in-out infinite alternate;
+}
+@keyframes hwHalo{0%{transform:translate(-50%,-50%) scale(0.94);opacity:0.62}100%{transform:translate(-50%,-50%) scale(1.08);opacity:1}}
 .hw-mk{
-  background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;
+  position:relative;background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;
   color:#F4F1EA !important;text-shadow:none !important;filter:none !important;font-kerning:none;
+  overflow:visible !important;pointer-events:auto;
 }
 .hw-mk span{
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFF2E8 42%,#FFA4C8 78%,#B57CFF 100%) !important;
+  display:block;cursor:default;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF2E8 40%,#FFA4C8 76%,#B57CFF 100%) !important;
   -webkit-background-clip:text !important;background-clip:text !important;
   -webkit-text-fill-color:transparent !important;color:transparent !important;
   text-shadow:none !important;
-  transition:transform 0.7s cubic-bezier(0.16,1,0.3,1) !important;transition-delay:0s !important;
+  scale:1;translate:0 0;
+  transition:transform 0.36s cubic-bezier(0.34,1.56,0.64,1),scale 0.8s cubic-bezier(0.16,1,0.3,1),opacity 0.5s ease !important;
+  transition-delay:0s !important;
+  animation:hwWave 5.4s cubic-bezier(0.4,0,0.2,1) calc(1.1s + var(--k) * 0.1s) infinite;
 }
 .hw-mk span:nth-child(2){
   background:linear-gradient(180deg,#FFE285 0%,#FF8E47 34%,#FF458C 70%,#9B5CFF 100%) !important;
   -webkit-background-clip:text !important;background-clip:text !important;
   -webkit-text-fill-color:transparent !important;color:transparent !important;
 }
-.hw[data-wait] .hw-mk span{transform:none !important}
-.hw-wall{scale:1;transition:opacity 0.95s cubic-bezier(0.16,1,0.3,1) 0s,scale 1.1s cubic-bezier(0.16,1,0.3,1) 0s !important}
-.hw[data-wait] .hw-wall{opacity:0 !important;scale:0.92}
-.hw-in > *{transition:opacity 0.78s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1) !important;transition-delay:calc(0.12s + var(--d,0s)) !important}
+@keyframes hwWave{
+  0%,66%,100%{translate:0 0}
+  74%{translate:0 -9px}
+  84%{translate:0 2px}
+  92%{translate:0 0}
+}
+@media (hover:hover){
+  .hw-mk span:hover{transform:translate3d(0,-13px,0) scale(1.09)}
+  .hw-mk span:hover + span,.hw-mk span:has(+ span:hover){transform:translate3d(0,-6px,0) scale(1.04)}
+}
+.hw[data-wait] .hw-mk span{scale:0.93;translate:0 10px;animation:none !important;transform:none !important}
+.hw:not([data-wait]) .hw-mk span{transition-delay:0s,calc(var(--k) * 42ms),0s !important}
+.hw[data-paused] .hw-mk span,.hw[data-paused] .hw-name::before,.hw[data-paused] .hw-glow{animation-play-state:paused !important}
+
+/* Dense Edge-to-Edge 3D Art Wall + Glowing Tiles + Rich Hero Ambient Glows */
+.hw-wall{
+  inset:-38% -42% -26% !important;gap:clamp(9px,1.15vw,14px) !important;
+  scale:1;
+  transition:opacity 1.05s cubic-bezier(0.16,1,0.3,1) 0s,scale 1.18s cubic-bezier(0.16,1,0.3,1) 0s !important;
+}
+.hw-row:nth-child(6) .hw-track{animation-delay:-19s}
+.hw-row:nth-child(7) .hw-track{animation-delay:-35s}
+.hw-tile{
+  border-radius:14px;
+  box-shadow:0 18px 34px -18px rgba(0,0,0,0.88),0 0 0 1px rgba(255,255,255,0.08);
+  transition:transform 0.45s cubic-bezier(0.16,1,0.3,1),box-shadow 0.6s ease !important;
+}
+.hw-tile::after{
+  background:rgba(7,6,10,0.28) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12) !important;
+  transition:background-color 0.75s ease,box-shadow 0.6s ease !important;
+}
+.hw-tile[data-lit]{
+  transform:scale(1.03);
+  box-shadow:0 0 30px -2px rgba(255,92,138,0.72),0 0 58px -8px rgba(155,92,255,0.52),0 18px 34px -14px rgba(0,0,0,0.92) !important;
+}
+.hw-tile:hover,.hw-tile:focus-visible{
+  transform:scale(1.06) !important;filter:none !important;
+  box-shadow:0 0 36px 0 rgba(255,140,80,0.78),0 0 64px -6px rgba(255,92,138,0.6),0 22px 40px -14px rgba(0,0,0,0.95) !important;
+}
+.hw-tile[data-lit]::after,.hw-tile:hover::after,.hw-tile:focus-visible::after{
+  background:rgba(7,6,10,0) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(255,222,240,0.78) !important;
+}
+.hw-veil{
+  background:
+    radial-gradient(48% 44% at 50% 51%,rgba(6,5,10,0.88) 0%,rgba(6,5,10,0.68) 44%,rgba(6,5,10,0.24) 76%,rgba(6,5,10,0.1) 100%),
+    linear-gradient(90deg,rgba(6,5,10,0.55) 0%,rgba(6,5,10,0) 14%,rgba(6,5,10,0) 86%,rgba(6,5,10,0.55) 100%),
+    linear-gradient(180deg,rgba(6,5,10,0.58) 0%,rgba(6,5,10,0) 14%,rgba(6,5,10,0) 82%,#050408 100%) !important;
+}
+.hw-glow{
+  width:min(1260px,130vw) !important;height:min(660px,78vh) !important;
+  background:radial-gradient(closest-side,rgba(255,140,80,0.22) 0%,rgba(255,92,138,0.3) 34%,rgba(155,92,255,0.2) 64%,transparent 100%) !important;
+  opacity:0.9;scale:1;
+  animation:hwGlowBreath 8s ease-in-out infinite alternate;
+  transition:opacity 1s ease 0.15s,scale 1.2s cubic-bezier(0.16,1,0.3,1) 0.1s !important;
+}
+@keyframes hwGlowBreath{0%{transform:scale(0.95);opacity:0.78}100%{transform:scale(1.07);opacity:0.98}}
+.hw[data-wait] .hw-wall{opacity:0 !important;scale:0.82}
+.hw[data-wait] .hw-glow{opacity:0 !important;scale:0.55}
+.hw-in > *{transition:opacity 0.78s cubic-bezier(0.16,1,0.3,1),transform 0.88s cubic-bezier(0.16,1,0.3,1) !important;transition-delay:calc(0.1s + var(--d,0s)) !important}
 .hw-in > .kick{--d:0s}
-.hw-in > .hw-line{--d:0.06s}
-.hw-in > .hw-cta{--d:0.14s}
-.hw-in > .hw-neg{--d:0.22s}
-.hw[data-wait] .hw-in > .kick{opacity:0;transform:translateY(-14px)}
+.hw-in > .hw-line{--d:0.07s}
+.hw-in > .hw-cta{--d:0.15s}
+.hw-in > .hw-neg{--d:0.23s}
+.hw[data-wait] .hw-in > .kick{opacity:0;transform:translateY(-18px)}
 .hw[data-wait] .hw-in > .hw-name{opacity:1;transform:none}
-.hw-foot,.hw-cue,.hw-glow{transition:opacity 0.85s ease 0.25s !important}
+.hw-foot,.hw-cue{transition:opacity 0.85s ease 0.25s !important}
+.hw-cue{box-shadow:0 0 16px rgba(255,92,138,0.85)}
+@media (max-width:760px){
+  .hw-wall{inset:-42% -110% -26% !important;gap:10px !important}
+  .hw-name{transform:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+  .hw-mk span,.hw-name::before,.hw-glow,.ld-burst{animation:none !important}
+  .hw-name{transform:none !important}
+}
 
 /* B. True iPhone Dynamic Island Navbar (glossy black floating pill, spring morph on scroll!) */
 .nav{position:fixed !important;top:0;left:0;right:0;height:0 !important;z-index:80;pointer-events:none}
@@ -1539,8 +1636,8 @@ a:hover{color:inherit}
   position:relative;display:inline-flex;align-items:center;gap:11px;
   padding:8px 18px 8px 14px;border-radius:999px !important;
   background:rgba(8,7,14,0.88) !important;
-  border:1px solid rgba(255,255,255,0.16) !important;
-  box-shadow:0 10px 30px -10px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.2) !important;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,0.85),0 0 26px -8px rgba(61,255,143,0.36),inset 0 1px 0 rgba(255,255,255,0.18);
   font-size:11px;letter-spacing:0.16em;color:#F5F2EC;overflow:hidden;
 }
 .hw-in .kick::after{
@@ -1565,7 +1662,11 @@ a:hover{color:inherit}
   background:var(--sun) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
 }
 .hw-cta .b{border-radius:999px !important;min-height:50px;padding:0 28px}
-.hw-neg{border-radius:999px !important;background:rgba(8,7,14,0.78) !important}
+.hw-cta .b-a{box-shadow:0 0 32px -4px rgba(255,92,138,0.72),0 0 60px -10px rgba(155,92,255,0.52),0 14px 36px -10px rgba(0,0,0,0.9) !important}
+.hw-cta .b-a:hover{box-shadow:0 0 42px 0 rgba(255,130,85,0.85),0 0 74px -8px rgba(255,92,138,0.68) !important}
+.hw-cta .b-g{box-shadow:0 12px 30px -12px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14)}
+.hw-cta .b-g:hover{border-color:rgba(255,92,138,0.68) !important;box-shadow:0 0 28px -6px rgba(255,92,138,0.48),inset 0 1px 0 rgba(255,255,255,0.22)}
+.hw-neg{border-radius:999px !important;background:rgba(8,7,14,0.78) !important;box-shadow:0 8px 26px -10px rgba(0,0,0,0.85),0 0 24px -10px rgba(155,92,255,0.28)}
 
 /* D. Animated Kinetic Ribbon + Heavily Animated 3D Statistics Section */
 .kin-ribbon{

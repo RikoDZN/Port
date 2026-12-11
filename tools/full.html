@@ -1718,7 +1718,7 @@ a:hover{color:inherit}
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Starting price — open to your budget</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Price open to your budget — just ask</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
@@ -1817,7 +1817,7 @@ a:hover{color:inherit}
 <img class="proc-stage-img" id="procStageImg" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" decoding="async">
 <div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
 <div class="proc-hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-<span class="proc-cam-tag mono" id="procCamTag">CAM 35MM · PASS 01 / 04</span>
+<span class="proc-cam-tag mono" id="procCamTag">CAM · PASS 01 / 04</span>
 </div>
 <div class="proc-vp-foot">
 <p id="procVpNote">Toggle the rule-of-thirds and safe-frame overlay to see how the silhouette and focal points lock in.</p>
@@ -3626,6 +3626,7 @@ class Component extends DCLogic {
       klOn = (stageIdx === 1 && mode === 'keylight');
       shade.style.display = klOn ? 'block' : 'none';
       box.classList.toggle('ps-kl', klOn);
+      if (klOn) { const pvEl = document.getElementById('procView'); if (pvEl) { pvEl.style.setProperty('--prx', '0deg'); pvEl.style.setProperty('--pry', '0deg'); } rect = null; }
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
     };
 
@@ -3635,7 +3636,7 @@ class Component extends DCLogic {
       const pv = document.getElementById('procView');
       const cam = document.getElementById('procCamTag');
       if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
-      if (cam) cam.textContent = 'CAM 35MM · PASS 0' + (idx + 1) + ' / 04';
+      if (cam) cam.textContent = 'CAM · PASS 0' + (idx + 1) + ' / 04';
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
@@ -3647,16 +3648,29 @@ class Component extends DCLogic {
 
     // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
     const pv = document.getElementById('procView');
+    if (pv) {
+      pv.addEventListener('animationend', (e) => { if (e.animationName === 'procFlip') pv.classList.remove('is-swap'); });
+      pv.addEventListener('transitionend', (e) => { if (e.target === pv) rect = null; });
+    }
     if (pv && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-      pv.addEventListener('pointermove', (e) => {
-        if (klOn) { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); return; }
-        const r = pv.getBoundingClientRect();
-        const x = (e.clientX - r.left) / (r.width || 1) - 0.5;
-        const y = (e.clientY - r.top) / (r.height || 1) - 0.5;
+      let tRaf = 0, tx = 0, ty = 0, pvRect = null;
+      const applyTilt = () => {
+        tRaf = 0;
+        if (klOn) return;
+        if (!pvRect) pvRect = pv.getBoundingClientRect();
+        const x = (tx - pvRect.left) / (pvRect.width || 1) - 0.5;
+        const y = (ty - pvRect.top) / (pvRect.height || 1) - 0.5;
         pv.style.setProperty('--prx', (y * -6).toFixed(2) + 'deg');
         pv.style.setProperty('--pry', (x * 6).toFixed(2) + 'deg');
+      };
+      pv.addEventListener('pointerenter', () => { pvRect = null; }, { passive: true });
+      pv.addEventListener('pointermove', (e) => {
+        if (klOn) return;
+        tx = e.clientX; ty = e.clientY;
+        if (!tRaf) tRaf = requestAnimationFrame(applyTilt);
       }, { passive: true });
-      pv.addEventListener('pointerleave', () => { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+      pv.addEventListener('pointerleave', () => { pvRect = null; pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+      window.addEventListener('scroll', () => { pvRect = null; }, { passive: true });
     }
     if (window.IntersectionObserver) {
       let pre = false;

@@ -1699,6 +1699,7 @@ class Component extends DCLogic {
       klOn = (stageIdx === 1 && mode === 'keylight');
       shade.style.display = klOn ? 'block' : 'none';
       box.classList.toggle('ps-kl', klOn);
+      if (klOn) { const pvEl = document.getElementById('procView'); if (pvEl) { pvEl.style.setProperty('--prx', '0deg'); pvEl.style.setProperty('--pry', '0deg'); } rect = null; }
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
     };
 
@@ -1708,7 +1709,7 @@ class Component extends DCLogic {
       const pv = document.getElementById('procView');
       const cam = document.getElementById('procCamTag');
       if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
-      if (cam) cam.textContent = 'CAM 35MM · PASS 0' + (idx + 1) + ' / 04';
+      if (cam) cam.textContent = 'CAM · PASS 0' + (idx + 1) + ' / 04';
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
@@ -1720,16 +1721,29 @@ class Component extends DCLogic {
 
     // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
     const pv = document.getElementById('procView');
+    if (pv) {
+      pv.addEventListener('animationend', (e) => { if (e.animationName === 'procFlip') pv.classList.remove('is-swap'); });
+      pv.addEventListener('transitionend', (e) => { if (e.target === pv) rect = null; });
+    }
     if (pv && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-      pv.addEventListener('pointermove', (e) => {
-        if (klOn) { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); return; }
-        const r = pv.getBoundingClientRect();
-        const x = (e.clientX - r.left) / (r.width || 1) - 0.5;
-        const y = (e.clientY - r.top) / (r.height || 1) - 0.5;
+      let tRaf = 0, tx = 0, ty = 0, pvRect = null;
+      const applyTilt = () => {
+        tRaf = 0;
+        if (klOn) return;
+        if (!pvRect) pvRect = pv.getBoundingClientRect();
+        const x = (tx - pvRect.left) / (pvRect.width || 1) - 0.5;
+        const y = (ty - pvRect.top) / (pvRect.height || 1) - 0.5;
         pv.style.setProperty('--prx', (y * -6).toFixed(2) + 'deg');
         pv.style.setProperty('--pry', (x * 6).toFixed(2) + 'deg');
+      };
+      pv.addEventListener('pointerenter', () => { pvRect = null; }, { passive: true });
+      pv.addEventListener('pointermove', (e) => {
+        if (klOn) return;
+        tx = e.clientX; ty = e.clientY;
+        if (!tRaf) tRaf = requestAnimationFrame(applyTilt);
       }, { passive: true });
-      pv.addEventListener('pointerleave', () => { pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+      pv.addEventListener('pointerleave', () => { pvRect = null; pv.style.setProperty('--prx', '0deg'); pv.style.setProperty('--pry', '0deg'); }, { passive: true });
+      window.addEventListener('scroll', () => { pvRect = null; }, { passive: true });
     }
     if (window.IntersectionObserver) {
       let pre = false;

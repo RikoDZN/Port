@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=500da1f0">
+<link rel="stylesheet" href="site.css?v=1728cd95">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -98,36 +98,33 @@
 <p class="lab mono rv-t scr">Process</p>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><em class="wi" style="--wi: 2">passes</em></span></h2>
 </div>
-<p class="note rv">Click through all four passes — every interactive stage uses my real renders, from framing to Blender lighting and Photoshop finish.</p>
+<p class="note rv">Scrub through all four passes in the 3D studio stage — from Blender rigging &amp; lighting to Crowd Scatter and Photoshop finish.</p>
 </div>
 <div class="wrap">
 <div class="proc-deck" id="procDeck">
-<div class="proc-tabs" role="tablist" aria-label="Production passes">
+<div class="proc-scrub" role="tablist" aria-label="Production passes">
 <button type="button" class="proc-tab" role="tab" aria-selected="true" data-stage="0">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 01</span><span class="mono" style="color:var(--lab)">Blender · Auto-Rig Pro</span></div>
-<h3 class="proc-tab-h">Rig &amp; pose</h3>
-<p class="proc-tab-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly.</p>
+<span class="proc-orb">01</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Rig &amp; pose</strong><span class="proc-tab-sub mono">Blender · Auto-Rig Pro</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="1">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 02</span><span class="mono" style="color:var(--lab)">Blender · EEVEE</span></div>
-<h3 class="proc-tab-h">Light &amp; render</h3>
-<p class="proc-tab-p">Key, rim and bounce lights carve out the characters, rendered in EEVEE so I can dial in the mood fast.</p>
+<span class="proc-orb">02</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Light &amp; render</strong><span class="proc-tab-sub mono">Blender · EEVEE</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="2">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 03</span><span class="mono" style="color:var(--a)">Crowd Scatter add-on</span></div>
-<h3 class="proc-tab-h">Crowds &amp; effects</h3>
-<p class="proc-tab-p">Props, confetti and effects fill the frame. Crowd Scatter, my own Blender add-on, wraps crowds around the hero without clipping.</p>
+<span class="proc-orb">03</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Crowds &amp; FX</strong><span class="proc-tab-sub mono">Crowd Scatter add-on</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="3">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 04</span><span class="mono" style="color:var(--lab)">Photoshop</span></div>
-<h3 class="proc-tab-h">Finish &amp; text</h3>
-<p class="proc-tab-p">Glow, colour and the headline text that sells the click go on last in Photoshop — tested at phone-feed size.</p>
+<span class="proc-orb">04</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Finish &amp; text</strong><span class="proc-tab-sub mono">Photoshop</span></span>
 </button>
+<div class="proc-rail" aria-hidden="true"><i id="procRailBar"></i></div>
 </div>
-<div class="proc-3d">
+<div class="proc-imax">
 <div class="proc-view" id="procView">
 <div class="proc-vp-bar">
-<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition check)</span>
+<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition &amp; safe frame)</span>
 <div class="proc-vp-ctrl" id="procVpCtrl"></div>
 </div>
 <div class="proc-stage-box" id="procStageBox" data-mode="grid">
@@ -136,12 +133,19 @@
 <div class="proc-hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 <span class="proc-cam-tag mono" id="procCamTag">CAM · PASS 01 / 04</span>
 </div>
-<div class="proc-vp-foot">
-<p id="procVpNote">Toggle the rule-of-thirds and safe-frame overlay to see how the silhouette and focal points lock in.</p>
-<a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
+<div class="proc-imax-overlay">
+<div class="proc-imax-copy">
+<h3 id="procImaxH">01 · Rig &amp; pose</h3>
+<p id="procVpNote">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly. Toggle the safe-frame overlay above.</p>
+</div>
+<div class="proc-imax-nav">
+<button type="button" class="proc-nav-btn" id="procPrev">← Prev</button>
+<button type="button" class="proc-nav-btn" id="procNext">Next →</button>
+<a class="b b-a" style="min-height:40px;padding:0 18px;font-size:11.5px;border-radius:999px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
 </div>
-<div class="proc-floor-glow" aria-hidden="true"></div>
+</div>
+<div class="proc-refl-wrap" aria-hidden="true"><img id="procReflImg" src="images/w05-loadouts-lg.webp" alt=""></div>
 </div>
 </div>
 </div>
@@ -221,6 +225,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=1f6577ef"></script>
+<script defer src="site.js?v=b0af072e"></script>
 </body>
 </html>

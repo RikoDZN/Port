@@ -1534,9 +1534,27 @@ class Component extends DCLogic {
   v2Init() {
     this.navActiveInit();
     this.hwParallaxInit();
+    this.statTiltInit();
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
+  }
+  statTiltInit() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    document.querySelectorAll('.stmt .stat').forEach((card) => {
+      let raf = 0, rect = null, px = 0, py = 0;
+      const apply = () => {
+        raf = 0;
+        if (!rect) rect = card.getBoundingClientRect();
+        const x = (px - rect.left) / (rect.width || 1) - 0.5;
+        const y = (py - rect.top) / (rect.height || 1) - 0.5;
+        card.style.setProperty('--srx', (y * -10).toFixed(2) + 'deg');
+        card.style.setProperty('--sry', (x * 10).toFixed(2) + 'deg');
+      };
+      card.addEventListener('pointerenter', () => { rect = null; }, { passive: true });
+      card.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+      card.addEventListener('pointerleave', () => { rect = null; card.style.setProperty('--srx', '0deg'); card.style.setProperty('--sry', '0deg'); }, { passive: true });
+    });
   }
   navActiveInit() {
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -1639,34 +1657,38 @@ class Component extends DCLogic {
     const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     const STAGES = [
       {
+        head: '01 · Rig & pose',
         title: 'Pass 01 · Loadouts (Composition & safe frame)',
         src: 'images/w05-loadouts-lg.webp',
         alt: 'Loadouts thumbnail by RikoDZN',
-        note: 'Toggle the rule-of-thirds and safe-frame overlay to see how silhouettes and focal points lock in.',
+        note: 'Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette reads cleanly. Toggle the safe-frame grid above.',
         modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
         def: 'grid'
       },
       {
+        head: '02 · Light & render',
         title: 'Pass 02 · Entity Hunters (Interactive Key Light)',
         src: 'images/w18-entity-hunters-lg.webp',
         alt: 'Entity Hunters map key art by RikoDZN',
-        note: coarse ? 'Drag sideways or tap the viewport to aim the key light, or tap Render Full.' : 'Move your pointer across the dark viewport to aim the key light, or hit Render Full.',
+        note: coarse ? 'Drag sideways or tap the 3D viewport to aim the Blender key light, or tap Render Full.' : 'Move your pointer across the dark 3D viewport to aim the Blender key light, or hit Render Full.',
         modes: [['keylight', 'Key Light'], ['full', 'Render Full']],
         def: 'keylight'
       },
       {
+        head: '03 · Crowds & FX',
         title: 'Pass 03 · Crowd Render (Crowd Scatter add-on)',
         src: 'images/w03-crowd-lg.webp',
         alt: 'Crowd render by RikoDZN using Crowd Scatter',
-        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero.',
+        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero without clipping.',
         modes: [['hero', 'Hero Focus'], ['crowd', 'Full Crowd Scatter']],
         def: 'hero'
       },
       {
+        head: '04 · Finish & text',
         title: 'Pass 04 · Best 30 Year Old (Mobile feed readability)',
         src: 'images/w04-best30-lg.webp',
         alt: 'Best 30 Year Old thumbnail by RikoDZN',
-        note: 'Shrink the finished Photoshop artwork down to real phone-feed size to see how the headline and glow hold up.',
+        note: 'Glow, colour and headline text go on last in Photoshop — shrink down to phone-feed size above to see how it pops on mobile.',
         modes: [['feed', 'Phone Feed Size'], ['clean', 'Full 16:9 View']],
         def: 'feed'
       }
@@ -1703,21 +1725,33 @@ class Component extends DCLogic {
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
     };
 
+    let curStage = 0;
     const selectStage = (idx) => {
-      const st = STAGES[idx];
-      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      curStage = (idx + STAGES.length) % STAGES.length;
+      const st = STAGES[curStage];
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === curStage ? 'true' : 'false'));
       const pv = document.getElementById('procView');
       const cam = document.getElementById('procCamTag');
+      const rail = document.getElementById('procRailBar');
+      const imaxH = document.getElementById('procImaxH');
+      const refl = document.getElementById('procReflImg');
       if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
-      if (cam) cam.textContent = 'CAM · PASS 0' + (idx + 1) + ' / 04';
+      if (cam) cam.textContent = 'CAM · PASS 0' + (curStage + 1) + ' / 04';
+      if (rail) rail.style.setProperty('--pp', ((curStage + 1) / STAGES.length).toFixed(2));
+      if (imaxH) imaxH.textContent = st.head;
+      if (refl) refl.src = st.src;
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
       note.textContent = st.note;
       ctrl.innerHTML = st.modes.map(([m, lbl]) => '<button type="button" class="proc-vp-btn" data-m="' + m + '" aria-pressed="false">' + lbl + '</button>').join('');
-      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
-      setMode(idx, st.def);
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(curStage, b.dataset.m)));
+      setMode(curStage, st.def);
     };
+    const pPrev = document.getElementById('procPrev');
+    const pNext = document.getElementById('procNext');
+    if (pPrev) pPrev.addEventListener('click', () => selectStage(curStage - 1));
+    if (pNext) pNext.addEventListener('click', () => selectStage(curStage + 1));
 
     // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
     const pv = document.getElementById('procView');
@@ -1758,8 +1792,10 @@ class Component extends DCLogic {
   ldInit() {
     const el = document.querySelector('.ld');
     if (!el || window.getComputedStyle(el).display === 'none') return;
+    // Skip only when returning to Home from another internal page (work/prices/about) so direct loads & reloads show the 3D tunnel.
     try {
-      if (window.sessionStorage && window.sessionStorage.getItem('rk_ld_seen')) {
+      const ref = document.referrer || '';
+      if (ref && ref.indexOf(location.origin) === 0 && /\/(work|prices|about)\.html/i.test(ref)) {
         el.setAttribute('data-ld', 'done');
         const hw = document.querySelector('.hw');
         if (hw) hw.removeAttribute('data-wait');
@@ -1767,7 +1803,7 @@ class Component extends DCLogic {
       }
     } catch (err) {}
     const t0 = performance.now();
-    const MIN = 850, MAX = 1800;
+    const MIN = 1150, MAX = 2200;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
@@ -1776,16 +1812,27 @@ class Component extends DCLogic {
     const finish = () => {
       if (done) return;
       done = true;
-      try { if (window.sessionStorage) window.sessionStorage.setItem('rk_ld_seen', '1'); } catch (err) {}
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
       this._ldOut = setTimeout(() => {
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 950);
-      }, 140);
+        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 1250);
+      }, 150);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
+      try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
     };
     this._ldSkip = () => finish();
+    this._ldPar = (e) => {
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      el.style.setProperty('--px', ((e.clientX / w) - 0.5).toFixed(3));
+      el.style.setProperty('--py', ((e.clientY / h) - 0.5).toFixed(3));
+    };
+    try { window.addEventListener('pointermove', this._ldPar, { passive: true }); } catch (err) {}
+    if (!window.matchMedia || !window.matchMedia('(pointer:fine)').matches) {
+      const t1 = performance.now();
+      const drift = (now) => { if (done || this._dead) return; const k = (now - t1) / 1000; el.style.setProperty('--px', (Math.sin(k * 0.9) * 0.16).toFixed(3)); el.style.setProperty('--py', (Math.cos(k * 0.7) * 0.12).toFixed(3)); requestAnimationFrame(drift); };
+      requestAnimationFrame(drift);
+    }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, this._ldSkip, { passive: true }));
     const tick = (now) => {
       if (done || this._dead) return;
@@ -1793,8 +1840,8 @@ class Component extends DCLogic {
       const loaded = imgs.length ? imgs.filter((i) => i.complete && i.naturalWidth > 0).length / imgs.length : 1;
       const ready = (fontsOk ? 0.35 : 0) + loaded * 0.65;
       const timeP = Math.min(1, el2 / MIN);
-      const target = Math.min(timeP, 0.12 + ready * 0.88, el2 >= MAX ? 1 : 0.999);
-      shown += (target - shown) * 0.18;
+      const target = Math.min(timeP, 0.14 + ready * 0.86, el2 >= MAX ? 1 : 0.999);
+      shown += (target - shown) * 0.16;
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');

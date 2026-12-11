@@ -1452,7 +1452,211 @@ a:hover{color:inherit}
 /* 9. Universal Tactile Click & Scroll Polish (compositor-only!) */
 .b,.fp,.bud-chip,.proc-tab,.proc-vp-btn,.shd-all,.qa summary{transition:transform 0.2s cubic-bezier(0.16,1,0.3,1),border-color 0.25s,background 0.25s,box-shadow 0.25s,opacity 0.25s}
 .b:active,.fp:active,.bud-chip:active,.proc-tab:active,.proc-vp-btn:active,.shd-all:active{transform:scale(0.965)}
-.sec{scroll-margin-top:68px}
+.sec{scroll-margin-top:88px}
+
+/* ============ V4: RESTORED & SUPERCHARGED 3D TUNNEL LOADER, IPHONE DYNAMIC ISLAND NAV, ANIMATED STATS & 3D IMAX PROCESS ============ */
+/* A. Restored & Elevated 3D Tunnel Dolly Loader (zero blur exit, volumetric sunset warp glow, progress bar) */
+@media (max-height:100000px) and (prefers-reduced-motion: no-preference){
+  .ld{
+    background:radial-gradient(ellipse 65% 45% at 50% 50%,rgba(255,92,138,0.16) 0%,rgba(155,92,255,0.08) 42%,#000 78%) !important;
+    transition:opacity 0.65s cubic-bezier(0.16,1,0.3,1) 0.55s !important;
+  }
+  .ld[data-ld="out"]{opacity:0 !important;background-color:transparent !important}
+  .ld[data-ld="out"] .ld-3d{transform:rotateX(0deg) rotateY(0deg) translateZ(2600px) !important;transition:transform 1.15s cubic-bezier(0.7,0,0.22,1) !important}
+  .ld[data-ld="out"] .ld-l,.ld[data-ld="out"] .ld-main{filter:none !important;opacity:0 !important;transition:opacity 0.55s ease 0.4s !important}
+  .ld-word.f{clip-path:none !important;opacity:calc(0.15 + var(--lp,0) * 0.85) !important}
+  .ld-prog{width:min(220px,60vw);height:2px;margin:10px auto 0;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden}
+  .ld-prog i{display:block;height:100%;background:var(--sun);transform:scaleX(var(--lp,0));transform-origin:left}
+}
+
+/* B. True iPhone Dynamic Island Navbar (glossy black floating pill, spring morph on scroll!) */
+.nav{position:fixed !important;top:0;left:0;right:0;height:0 !important;z-index:80;pointer-events:none}
+.isl{
+  pointer-events:auto;
+  position:absolute !important;top:14px !important;left:0;right:0;margin:0 auto !important;
+  width:min(960px,calc(100% - 24px)) !important;max-width:calc(100% - 24px) !important;
+  border-radius:32px !important;overflow:hidden;
+  background:linear-gradient(180deg,rgba(18,16,24,0.96) 0%,rgba(5,4,8,0.98) 100%) !important;
+  border:1px solid rgba(255,255,255,0.16) !important;
+  box-shadow:0 22px 60px -16px rgba(0,0,0,0.95),0 0 0 1px rgba(0,0,0,0.9),inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  padding:0 10px 0 20px !important;
+  transition:width 0.58s cubic-bezier(0.34,1.36,0.64,1),border-radius 0.45s ease,box-shadow 0.4s ease,border-color 0.35s ease !important;
+}
+.isl-row{height:54px !important;padding:0 !important;transition:height 0.45s cubic-bezier(0.34,1.36,0.64,1) !important}
+.isl:hover,.isl:focus-within{border-color:rgba(255,92,138,0.38) !important;box-shadow:0 24px 64px -14px rgba(0,0,0,0.98),0 0 36px -14px rgba(255,92,138,0.35),inset 0 1px 0 rgba(255,255,255,0.22) !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){
+  width:290px !important;border-radius:999px !important;
+  background:#000000 !important;border-color:rgba(255,255,255,0.18) !important;
+  padding:0 18px !important;
+  box-shadow:0 18px 46px -10px rgba(0,0,0,0.98),0 0 24px -10px rgba(255,92,138,0.32),inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-row{height:44px !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.links,.isl-cta,.brand-t){display:none !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-now{display:inline-flex !important;color:#F5F2EC;font-size:10.5px;letter-spacing:0.18em}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-live{display:inline-flex !important}
+.isl-cta{border-radius:999px !important;min-height:38px !important;padding:0 20px !important}
+.links a{border-radius:999px !important;padding:0 13px !important}
+.links a[aria-current="page"]{background:rgba(255,92,138,0.16) !important;color:#FFFFFF !important;box-shadow:inset 0 0 0 1px rgba(255,92,138,0.45)}
+.links a[aria-current="page"]::after{display:none}
+.isl-prog{left:22px !important;right:22px !important;bottom:0;height:2px;border-radius:99px;background:var(--sun)}
+.nav.open .isl{width:min(440px,calc(100% - 24px)) !important;border-radius:28px !important;padding:0 14px !important}
+.isl-link{border-radius:14px !important}
+
+/* C. Ultra-Clean Commissions Open Pill + Restored Classic Hero Text with Shimmering Fraunces Catchphrase */
+.hw-in .kick{
+  position:relative;display:inline-flex;align-items:center;gap:11px;
+  padding:8px 18px 8px 14px;border-radius:999px !important;
+  background:rgba(8,7,14,0.88) !important;
+  border:1px solid rgba(255,255,255,0.16) !important;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14);
+  font-size:11px;letter-spacing:0.16em;color:#F5F2EC;overflow:hidden;
+}
+.hw-in .kick::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.16) 50%,transparent 70%);
+  transform:translate3d(-130%,0,0);animation:kickSheen 5.5s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+@keyframes kickSheen{0%,55%{transform:translate3d(-130%,0,0)}100%{transform:translate3d(130%,0,0)}}
+.hw-in .kick i{position:relative;width:8px;height:8px;border-radius:50%;background:#3DFF8F;box-shadow:0 0 12px #3DFF8F;animation:none}
+.hw-in .kick i::after{
+  content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #3DFF8F;
+  animation:radarPing 2.2s cubic-bezier(0.16,1,0.3,1) infinite;
+}
+@keyframes radarPing{0%{transform:scale(0.8);opacity:0.9}100%{transform:scale(2.5);opacity:0}}
+.hw-line{
+  font-family:Geist,system-ui,sans-serif !important;font-weight:500 !important;font-stretch:100% !important;
+  font-size:clamp(18px,1.9vw,24px) !important;line-height:1.4 !important;color:#E2DCEB !important;
+}
+.hw-line em{
+  font-family:Fraunces,serif !important;font-style:italic !important;font-weight:800 !important;
+  font-size:1.12em;padding-right:0.06em;
+  background:var(--sun) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
+}
+.hw-cta .b{border-radius:999px !important;min-height:50px;padding:0 28px}
+.hw-neg{border-radius:999px !important;background:rgba(8,7,14,0.78) !important}
+
+/* D. Animated Kinetic Ribbon + Heavily Animated 3D Statistics Section */
+.kin-ribbon{
+  position:relative;z-index:3;overflow:hidden;padding:14px 0;
+  border-top:1px solid rgba(255,255,255,0.09);border-bottom:1px solid rgba(255,255,255,0.09);
+  background:linear-gradient(90deg,rgba(255,181,71,0.06),rgba(255,92,138,0.09),rgba(155,92,255,0.07));
+}
+.kin-track{display:flex;width:max-content;gap:36px;animation:kinRun 28s linear infinite}
+.kin-track span{font-family:Anybody,sans-serif;font-weight:800;font-stretch:125%;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,242,236,0.78);display:inline-flex;align-items:center;gap:36px}
+.kin-track span::after{content:"";width:7px;height:7px;background:var(--sun);transform:rotate(45deg);display:inline-block}
+@keyframes kinRun{to{transform:translate3d(-50%,0,0)}}
+
+.stmt-right .stats{perspective:1000px}
+.stat{
+  border-radius:16px !important;
+  background:linear-gradient(165deg,rgba(24,20,38,0.92) 0%,rgba(9,8,15,0.96) 100%) !important;
+  border:1px solid rgba(255,255,255,0.14) !important;
+  transform:perspective(900px) rotateX(var(--srx,0deg)) rotateY(var(--sry,0deg));
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.3s,box-shadow 0.35s !important;
+}
+.v2.mo .stats:not([data-in]) .stat{opacity:0;transform:perspective(900px) translate3d(0,42px,0) rotateX(18deg) scale(0.92)}
+.v2.mo .stats[data-in] .stat{animation:statPopIn 0.85s cubic-bezier(0.16,1,0.3,1) calc(var(--si,0) * 110ms) both,statFloat 5.5s ease-in-out calc(1s + var(--si,0) * 0.45s) infinite alternate}
+@keyframes statPopIn{from{opacity:0;transform:perspective(900px) translate3d(0,44px,0) rotateX(18deg) scale(0.92)}to{opacity:1;transform:none}}
+@keyframes statFloat{from{translate:0 0}to{translate:0 -5px}}
+.stat::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,0.12) 50%,transparent 72%);
+  transform:translate3d(-140%,0,0);
+  animation:statBeam 6.5s cubic-bezier(0.4,0,0.2,1) calc(var(--si,0) * 0.9s) infinite;
+}
+@keyframes statBeam{0%,62%{transform:translate3d(-140%,0,0)}100%{transform:translate3d(140%,0,0)}}
+.stat:hover{border-color:rgba(255,92,138,0.65) !important;box-shadow:0 24px 60px -16px rgba(0,0,0,0.95),0 0 36px -12px rgba(255,92,138,0.45)}
+.stat-gauge{display:block;width:100%;height:3px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,0.09);overflow:hidden}
+.stat-gauge i{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(0.16,1,0.3,1) calc(0.25s + var(--si,0) * 120ms)}
+.stats[data-in] .stat-gauge i,.v2:not(.mo) .stat-gauge i{transform:scaleX(var(--sg,1))}
+.addon-card{position:relative;overflow:hidden;border-radius:16px !important}
+.addon-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,0.14) 50%,transparent 70%);
+  transform:translate3d(-130%,0,0);animation:statBeam 7s ease-in-out 1.2s infinite;
+}
+
+/* E. COMPLETELY REIMAGINED 3D IMAX Cinema Scrubber Process Studio */
+.proc-deck{display:flex !important;flex-direction:column !important;gap:24px !important}
+.proc-scrub{
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  padding:10px;border-radius:20px;background:rgba(12,10,20,0.88);
+  border:1px solid rgba(255,255,255,0.12);box-shadow:0 20px 50px -20px rgba(0,0,0,0.9);
+}
+.proc-rail{
+  position:absolute;left:22px;right:22px;bottom:0;height:2px;background:rgba(255,255,255,0.08);
+  border-radius:99px;overflow:hidden;pointer-events:none;
+}
+.proc-rail i{
+  display:block;height:100%;background:var(--sun);transform-origin:left;
+  transform:scaleX(var(--pp,0.25));transition:transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.proc-tab{
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:14px 16px !important;border-radius:14px !important;border:1px solid transparent !important;
+  background:transparent !important;text-align:left;cursor:pointer;
+  transition:background 0.25s,border-color 0.25s,transform 0.25s cubic-bezier(0.16,1,0.3,1) !important;
+}
+.proc-tab:hover{background:rgba(255,255,255,0.05) !important;transform:translateY(-2px)}
+.proc-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(255,181,71,0.14),rgba(255,92,138,0.16),rgba(155,92,255,0.16)) !important;
+  border-color:rgba(255,92,138,0.55) !important;
+  box-shadow:0 12px 32px -12px rgba(255,92,138,0.45);
+}
+.proc-orb{
+  flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:Anybody,sans-serif;font-weight:900;font-size:13px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);color:#DCD6E4;
+  transition:background 0.25s,color 0.25s,transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.proc-tab[aria-selected="true"] .proc-orb{background:var(--sun);color:#08060C;border-color:transparent;transform:scale(1.08)}
+.proc-tab-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.proc-tab-h{margin:0 !important;font-size:15px !important;line-height:1.1}
+.proc-tab-sub{font-size:10px;color:var(--lab);letter-spacing:0.12em}
+
+.proc-imax{position:relative;perspective:1400px}
+.proc-view{
+  border-radius:20px !important;overflow:hidden;border:1px solid rgba(255,255,255,0.16) !important;
+  background:#06050B;
+  box-shadow:0 44px 100px -24px rgba(0,0,0,0.98),0 0 70px -24px rgba(255,92,138,0.34) !important;
+}
+.proc-stage-box{aspect-ratio:16 / 9;max-height:70vh}
+.proc-imax-overlay{
+  padding:20px 26px;background:linear-gradient(180deg,rgba(11,9,19,0.96) 0%,rgba(6,5,11,0.98) 100%);
+  border-top:1px solid rgba(255,255,255,0.11);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;
+}
+.proc-imax-copy{flex:1 1 380px;min-width:0}
+.proc-imax-copy h3{margin:0 0 6px;font-family:Anybody,sans-serif;font-weight:900;font-stretch:120%;font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;color:#F5F2EC}
+.proc-imax-copy p{margin:0;color:#C4BED0;font-size:14.5px;max-width:60ch}
+.proc-imax-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.proc-nav-btn{
+  min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.05);color:#F5F2EC;font-family:'Geist Mono',monospace;
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+  transition:border-color 0.2s,background 0.2s,transform 0.18s;
+}
+.proc-nav-btn:hover{border-color:#FF5C8A;background:rgba(255,92,138,0.15)}
+.proc-nav-btn:active{transform:scale(0.95)}
+.proc-vp-btn{border-radius:999px !important;padding:7px 14px !important}
+.proc-refl-wrap{
+  height:54px;margin-top:8px;overflow:hidden;border-radius:16px;pointer-events:none;opacity:0.24;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0.8) 0%,transparent 92%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0.8) 0%,transparent 92%);
+}
+.proc-refl-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scaleY(-1);display:block}
+@media (max-width:860px){
+  .proc-scrub{grid-template-columns:repeat(2,1fr);gap:8px;padding:8px}
+  .proc-tab{padding:11px 12px !important;gap:10px}
+  .proc-orb{width:30px;height:30px;font-size:11px}
+  .proc-tab-h{font-size:13px !important}
+  .proc-imax-overlay{padding:16px}
+  .proc-refl-wrap{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .kin-track,.hw-in .kick::after,.hw-in .kick i::after,.stat::after,.addon-card::after{animation:none !important}
+  .v2.mo .stats[data-in] .stat{animation:none !important}
+}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -1463,15 +1667,24 @@ a:hover{color:inherit}
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <!-- LOAD-IN INTRO -->
 <div class="ld" aria-hidden="true">
-<div class="ld-top"></div>
-<div class="ld-bot"></div>
-<div class="ld-ring"></div>
-<div class="ld-laser"></div>
-<div class="ld-core">
-<div class="ld-main"><p class="ld-word o">RIKODZN</p><p class="ld-word f">RIKODZN</p></div>
-<div class="ld-bar"><i></i></div>
-<p class="ld-meta mono"><span>Blender EEVEE · Photoshop</span><span class="ld-n">000</span></p>
+<div class="ld-cam">
+<div class="ld-dolly">
+<div class="ld-3d">
+<p class="ld-l" style="--z: -3000px; --dx: 0%; --dy: 0%; --o: 0.34; --d: 0ms">RIKODZN</p>
+<p class="ld-l" style="--z: -2600px; --dx: 0%; --dy: 0%; --o: 0.38; --d: 45ms">RIKODZN</p>
+<p class="ld-l" style="--z: -2200px; --dx: 0%; --dy: 0%; --o: 0.42; --d: 90ms">RIKODZN</p>
+<p class="ld-l" style="--z: -1800px; --dx: 0%; --dy: 0%; --o: 0.46; --d: 135ms">RIKODZN</p>
+<p class="ld-l" style="--z: -1450px; --dx: 0%; --dy: 0%; --o: 0.5; --d: 180ms">RIKODZN</p>
+<p class="ld-l" style="--z: -1100px; --dx: 0%; --dy: 0%; --o: 0.55; --d: 225ms">RIKODZN</p>
+<p class="ld-l" style="--z: -800px; --dx: 0%; --dy: 0%; --o: 0.6; --d: 270ms">RIKODZN</p>
+<p class="ld-l" style="--z: -520px; --dx: 0%; --dy: 0%; --o: 0.66; --d: 315ms">RIKODZN</p>
+<p class="ld-l" style="--z: -260px; --dx: 0%; --dy: 0%; --o: 0.72; --d: 360ms">RIKODZN</p>
+<div class="ld-main" style="--d: 420ms"><p class="ld-word o">RIKODZN</p><p class="ld-word f">RIKODZN</p></div>
 </div>
+</div>
+</div>
+<p class="ld-tag mono">Fortnite &amp; UEFN key art · Blender EEVEE</p>
+<div class="ld-row mono"><span class="ld-n">000</span><div class="ld-prog"><i></i></div></div>
 </div>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="v2-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#v2-grain)"></rect></svg>
 
@@ -1518,7 +1731,7 @@ a:hover{color:inherit}
 <div class="hw-in">
 <p class="kick mono"><i aria-hidden="true"></i>Commissions open · Fortnite &amp; UEFN</p>
 <h1 class="hw-name" aria-label="RikoDZN"><span class="hw-mk" aria-hidden="true"><span style="--k: 0">R</span><span style="--k: 1">I</span><span style="--k: 2">K</span><span style="--k: 3">O</span><span style="--k: 4">D</span><span style="--k: 5">Z</span><span style="--k: 6">N</span></span></h1>
-<p class="hw-line">Your world, <em>lit</em> like a blockbuster.</p>
+<p class="hw-line">3D key art &amp; thumbnails built to <em>own the feed.</em></p>
 <div class="hw-cta">
 <a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g mag" href="#work" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See the work</a>
@@ -1544,7 +1757,8 @@ a:hover{color:inherit}
 
 <!-- 01 STATEMENT -->
 <section class="sec stmt" aria-label="What I do">
-<div class="wrap">
+<div class="kin-ribbon" aria-hidden="true"><div class="kin-track"><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span></div></div>
+<div class="wrap" style="padding-top:clamp(42px,5vw,72px)">
 <p class="lab mono rv-t scr"><b>(01)</b> The work</p>
 <div class="stmt-grid">
 <div class="stmt-w rv">
@@ -1554,10 +1768,10 @@ a:hover{color:inherit}
 </div>
 <div class="stmt-right">
 <div class="stats rv-g">
-<div class="stat"><span class="stat-v"><span class="cnt" style="--to: 40" data-pre="$" aria-hidden="true"></span><span class="sr">$40</span></span><span class="stat-l mono rv-t">Thumbnails from</span></div>
-<div class="stat"><span class="stat-v"><span class="cnt" style="--to: 125" data-pre="$" aria-hidden="true"></span><span class="sr">$125</span></span><span class="stat-l mono rv-t">Map key art from</span></div>
-<div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Revision rounds included</span></div>
-<div class="stat"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Blender add-ons I built</span></div>
+<div class="stat" style="--si:0;--sg:0.62"><span class="stat-v"><span class="cnt" style="--to: 40" data-pre="$" aria-hidden="true"></span><span class="sr">$40</span></span><span class="stat-l mono rv-t">Thumbnails from</span><span class="stat-gauge" aria-hidden="true"><i></i></span></div>
+<div class="stat" style="--si:1;--sg:0.86"><span class="stat-v"><span class="cnt" style="--to: 125" data-pre="$" aria-hidden="true"></span><span class="sr">$125</span></span><span class="stat-l mono rv-t">Map key art from</span><span class="stat-gauge" aria-hidden="true"><i></i></span></div>
+<div class="stat" style="--si:2;--sg:0.74"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Revision rounds included</span><span class="stat-gauge" aria-hidden="true"><i></i></span></div>
+<div class="stat" style="--si:3;--sg:0.95"><span class="stat-v"><span class="cnt" style="--to: 2" aria-hidden="true"></span><span class="sr">2</span></span><span class="stat-l mono rv-t">Blender add-ons I built</span><span class="stat-gauge" aria-hidden="true"><i></i></span></div>
 </div>
 <a class="addon-card" href="#about">
 <div><span class="mono" style="color:var(--a)">Custom Blender Tools</span><strong>Crowd Scatter &amp; Skin Fusion — built by me</strong></div>
@@ -1781,36 +1995,33 @@ a:hover{color:inherit}
 <p class="lab mono rv-t scr"><b>(05)</b> Process</p>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><em class="wi" style="--wi: 2">passes</em></span></h2>
 </div>
-<p class="note rv">Click through all four passes — every interactive stage uses my real renders, from framing to Blender lighting and Photoshop finish.</p>
+<p class="note rv">Scrub through all four passes in the 3D studio stage — from Blender rigging &amp; lighting to Crowd Scatter and Photoshop finish.</p>
 </div>
 <div class="wrap">
 <div class="proc-deck" id="procDeck">
-<div class="proc-tabs" role="tablist" aria-label="Production passes">
+<div class="proc-scrub" role="tablist" aria-label="Production passes">
 <button type="button" class="proc-tab" role="tab" aria-selected="true" data-stage="0">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 01</span><span class="mono" style="color:var(--lab)">Blender · Auto-Rig Pro</span></div>
-<h3 class="proc-tab-h">Rig &amp; pose</h3>
-<p class="proc-tab-p">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly.</p>
+<span class="proc-orb">01</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Rig &amp; pose</strong><span class="proc-tab-sub mono">Blender · Auto-Rig Pro</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="1">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 02</span><span class="mono" style="color:var(--lab)">Blender · EEVEE</span></div>
-<h3 class="proc-tab-h">Light &amp; render</h3>
-<p class="proc-tab-p">Key, rim and bounce lights carve out the characters, rendered in EEVEE so I can dial in the mood fast.</p>
+<span class="proc-orb">02</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Light &amp; render</strong><span class="proc-tab-sub mono">Blender · EEVEE</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="2">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 03</span><span class="mono" style="color:var(--a)">Crowd Scatter add-on</span></div>
-<h3 class="proc-tab-h">Crowds &amp; effects</h3>
-<p class="proc-tab-p">Props, confetti and effects fill the frame. Crowd Scatter, my own Blender add-on, wraps crowds around the hero without clipping.</p>
+<span class="proc-orb">03</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Crowds &amp; FX</strong><span class="proc-tab-sub mono">Crowd Scatter add-on</span></span>
 </button>
 <button type="button" class="proc-tab" role="tab" aria-selected="false" data-stage="3">
-<div class="proc-tab-top"><span class="proc-tab-n mono">Pass 04</span><span class="mono" style="color:var(--lab)">Photoshop</span></div>
-<h3 class="proc-tab-h">Finish &amp; text</h3>
-<p class="proc-tab-p">Glow, colour and the headline text that sells the click go on last in Photoshop — tested at phone-feed size.</p>
+<span class="proc-orb">04</span>
+<span class="proc-tab-meta"><strong class="proc-tab-h">Finish &amp; text</strong><span class="proc-tab-sub mono">Photoshop</span></span>
 </button>
+<div class="proc-rail" aria-hidden="true"><i id="procRailBar"></i></div>
 </div>
-<div class="proc-3d">
+<div class="proc-imax">
 <div class="proc-view" id="procView">
 <div class="proc-vp-bar">
-<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition check)</span>
+<span class="mono" id="procVpTitle">Pass 01 · Loadouts (Composition &amp; safe frame)</span>
 <div class="proc-vp-ctrl" id="procVpCtrl"></div>
 </div>
 <div class="proc-stage-box" id="procStageBox" data-mode="grid">
@@ -1819,12 +2030,19 @@ a:hover{color:inherit}
 <div class="proc-hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 <span class="proc-cam-tag mono" id="procCamTag">CAM · PASS 01 / 04</span>
 </div>
-<div class="proc-vp-foot">
-<p id="procVpNote">Toggle the rule-of-thirds and safe-frame overlay to see how the silhouette and focal points lock in.</p>
-<a class="b b-a" style="min-height:38px;padding:0 16px;font-size:11.5px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
+<div class="proc-imax-overlay">
+<div class="proc-imax-copy">
+<h3 id="procImaxH">01 · Rig &amp; pose</h3>
+<p id="procVpNote">Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette and framing read cleanly. Toggle the safe-frame overlay above.</p>
+</div>
+<div class="proc-imax-nav">
+<button type="button" class="proc-nav-btn" id="procPrev">← Prev</button>
+<button type="button" class="proc-nav-btn" id="procNext">Next →</button>
+<a class="b b-a" style="min-height:40px;padding:0 18px;font-size:11.5px;border-radius:999px" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a>
 </div>
 </div>
-<div class="proc-floor-glow" aria-hidden="true"></div>
+</div>
+<div class="proc-refl-wrap" aria-hidden="true"><img id="procReflImg" src="images/w05-loadouts-lg.webp" alt=""></div>
 </div>
 </div>
 </div>
@@ -3461,9 +3679,27 @@ class Component extends DCLogic {
   v2Init() {
     this.navActiveInit();
     this.hwParallaxInit();
+    this.statTiltInit();
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
+  }
+  statTiltInit() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    document.querySelectorAll('.stmt .stat').forEach((card) => {
+      let raf = 0, rect = null, px = 0, py = 0;
+      const apply = () => {
+        raf = 0;
+        if (!rect) rect = card.getBoundingClientRect();
+        const x = (px - rect.left) / (rect.width || 1) - 0.5;
+        const y = (py - rect.top) / (rect.height || 1) - 0.5;
+        card.style.setProperty('--srx', (y * -10).toFixed(2) + 'deg');
+        card.style.setProperty('--sry', (x * 10).toFixed(2) + 'deg');
+      };
+      card.addEventListener('pointerenter', () => { rect = null; }, { passive: true });
+      card.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+      card.addEventListener('pointerleave', () => { rect = null; card.style.setProperty('--srx', '0deg'); card.style.setProperty('--sry', '0deg'); }, { passive: true });
+    });
   }
   navActiveInit() {
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -3566,34 +3802,38 @@ class Component extends DCLogic {
     const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     const STAGES = [
       {
+        head: '01 · Rig & pose',
         title: 'Pass 01 · Loadouts (Composition & safe frame)',
         src: 'images/w05-loadouts-lg.webp',
         alt: 'Loadouts thumbnail by RikoDZN',
-        note: 'Toggle the rule-of-thirds and safe-frame overlay to see how silhouettes and focal points lock in.',
+        note: 'Characters are rigged with my own Auto-Rig Pro presets and posed in Blender so the silhouette reads cleanly. Toggle the safe-frame grid above.',
         modes: [['grid', 'Safe Grid On'], ['clean', 'Clean Render']],
         def: 'grid'
       },
       {
+        head: '02 · Light & render',
         title: 'Pass 02 · Entity Hunters (Interactive Key Light)',
         src: 'images/w18-entity-hunters-lg.webp',
         alt: 'Entity Hunters map key art by RikoDZN',
-        note: coarse ? 'Drag sideways or tap the viewport to aim the key light, or tap Render Full.' : 'Move your pointer across the dark viewport to aim the key light, or hit Render Full.',
+        note: coarse ? 'Drag sideways or tap the 3D viewport to aim the Blender key light, or tap Render Full.' : 'Move your pointer across the dark 3D viewport to aim the Blender key light, or hit Render Full.',
         modes: [['keylight', 'Key Light'], ['full', 'Render Full']],
         def: 'keylight'
       },
       {
+        head: '03 · Crowds & FX',
         title: 'Pass 03 · Crowd Render (Crowd Scatter add-on)',
         src: 'images/w03-crowd-lg.webp',
         alt: 'Crowd render by RikoDZN using Crowd Scatter',
-        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero.',
+        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero without clipping.',
         modes: [['hero', 'Hero Focus'], ['crowd', 'Full Crowd Scatter']],
         def: 'hero'
       },
       {
+        head: '04 · Finish & text',
         title: 'Pass 04 · Best 30 Year Old (Mobile feed readability)',
         src: 'images/w04-best30-lg.webp',
         alt: 'Best 30 Year Old thumbnail by RikoDZN',
-        note: 'Shrink the finished Photoshop artwork down to real phone-feed size to see how the headline and glow hold up.',
+        note: 'Glow, colour and headline text go on last in Photoshop — shrink down to phone-feed size above to see how it pops on mobile.',
         modes: [['feed', 'Phone Feed Size'], ['clean', 'Full 16:9 View']],
         def: 'feed'
       }
@@ -3630,21 +3870,33 @@ class Component extends DCLogic {
       ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
     };
 
+    let curStage = 0;
     const selectStage = (idx) => {
-      const st = STAGES[idx];
-      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      curStage = (idx + STAGES.length) % STAGES.length;
+      const st = STAGES[curStage];
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === curStage ? 'true' : 'false'));
       const pv = document.getElementById('procView');
       const cam = document.getElementById('procCamTag');
+      const rail = document.getElementById('procRailBar');
+      const imaxH = document.getElementById('procImaxH');
+      const refl = document.getElementById('procReflImg');
       if (pv) { pv.classList.remove('is-swap'); void pv.offsetWidth; pv.classList.add('is-swap'); }
-      if (cam) cam.textContent = 'CAM · PASS 0' + (idx + 1) + ' / 04';
+      if (cam) cam.textContent = 'CAM · PASS 0' + (curStage + 1) + ' / 04';
+      if (rail) rail.style.setProperty('--pp', ((curStage + 1) / STAGES.length).toFixed(2));
+      if (imaxH) imaxH.textContent = st.head;
+      if (refl) refl.src = st.src;
       title.textContent = st.title;
       img.src = st.src;
       img.alt = st.alt;
       note.textContent = st.note;
       ctrl.innerHTML = st.modes.map(([m, lbl]) => '<button type="button" class="proc-vp-btn" data-m="' + m + '" aria-pressed="false">' + lbl + '</button>').join('');
-      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(idx, b.dataset.m)));
-      setMode(idx, st.def);
+      ctrl.querySelectorAll('.proc-vp-btn').forEach((b) => b.addEventListener('click', () => setMode(curStage, b.dataset.m)));
+      setMode(curStage, st.def);
     };
+    const pPrev = document.getElementById('procPrev');
+    const pNext = document.getElementById('procNext');
+    if (pPrev) pPrev.addEventListener('click', () => selectStage(curStage - 1));
+    if (pNext) pNext.addEventListener('click', () => selectStage(curStage + 1));
 
     // 3D viewport perspective tilt on desktop mouse + preload stage images when in view
     const pv = document.getElementById('procView');
@@ -3685,8 +3937,10 @@ class Component extends DCLogic {
   ldInit() {
     const el = document.querySelector('.ld');
     if (!el || window.getComputedStyle(el).display === 'none') return;
+    // Skip only when returning to Home from another internal page (work/prices/about) so direct loads & reloads show the 3D tunnel.
     try {
-      if (window.sessionStorage && window.sessionStorage.getItem('rk_ld_seen')) {
+      const ref = document.referrer || '';
+      if (ref && ref.indexOf(location.origin) === 0 && /\/(work|prices|about)\.html/i.test(ref)) {
         el.setAttribute('data-ld', 'done');
         const hw = document.querySelector('.hw');
         if (hw) hw.removeAttribute('data-wait');
@@ -3694,7 +3948,7 @@ class Component extends DCLogic {
       }
     } catch (err) {}
     const t0 = performance.now();
-    const MIN = 850, MAX = 1800;
+    const MIN = 1150, MAX = 2200;
     const imgs = [].slice.call(document.querySelectorAll('.hw-first img'));
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; }); } catch (err) { fontsOk = true; }
@@ -3703,16 +3957,27 @@ class Component extends DCLogic {
     const finish = () => {
       if (done) return;
       done = true;
-      try { if (window.sessionStorage) window.sessionStorage.setItem('rk_ld_seen', '1'); } catch (err) {}
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
       this._ldOut = setTimeout(() => {
         el.setAttribute('data-ld', 'out');
-        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 950);
-      }, 140);
+        this._ldDone = setTimeout(() => { el.setAttribute('data-ld', 'done'); }, 1250);
+      }, 150);
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
+      try { window.removeEventListener('pointermove', this._ldPar); } catch (err) {}
     };
     this._ldSkip = () => finish();
+    this._ldPar = (e) => {
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      el.style.setProperty('--px', ((e.clientX / w) - 0.5).toFixed(3));
+      el.style.setProperty('--py', ((e.clientY / h) - 0.5).toFixed(3));
+    };
+    try { window.addEventListener('pointermove', this._ldPar, { passive: true }); } catch (err) {}
+    if (!window.matchMedia || !window.matchMedia('(pointer:fine)').matches) {
+      const t1 = performance.now();
+      const drift = (now) => { if (done || this._dead) return; const k = (now - t1) / 1000; el.style.setProperty('--px', (Math.sin(k * 0.9) * 0.16).toFixed(3)); el.style.setProperty('--py', (Math.cos(k * 0.7) * 0.12).toFixed(3)); requestAnimationFrame(drift); };
+      requestAnimationFrame(drift);
+    }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, this._ldSkip, { passive: true }));
     const tick = (now) => {
       if (done || this._dead) return;
@@ -3720,8 +3985,8 @@ class Component extends DCLogic {
       const loaded = imgs.length ? imgs.filter((i) => i.complete && i.naturalWidth > 0).length / imgs.length : 1;
       const ready = (fontsOk ? 0.35 : 0) + loaded * 0.65;
       const timeP = Math.min(1, el2 / MIN);
-      const target = Math.min(timeP, 0.12 + ready * 0.88, el2 >= MAX ? 1 : 0.999);
-      shown += (target - shown) * 0.18;
+      const target = Math.min(timeP, 0.14 + ready * 0.86, el2 >= MAX ? 1 : 0.999);
+      shown += (target - shown) * 0.16;
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');

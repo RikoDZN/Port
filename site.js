@@ -1453,7 +1453,7 @@ class Component extends DCLogic {
       const mq = window.matchMedia && window.matchMedia('(max-height:100000px) and (prefers-reduced-motion: no-preference)');
       if (mq && mq.matches) this.setState({ zo: true });
     } catch (err) {}
-    this._wkT = setTimeout(() => { this._wkT = 0; if (!this._wkTried) this.wkInit(null); }, 220);
+    // Lazy-init Selected work WebGL inside _wkIO below (avoids blocking initial page load TBT)
     this._onVis = () => {
       const hid = !!document.hidden;
       const c = this._cv;
@@ -1522,10 +1522,49 @@ class Component extends DCLogic {
       if (shd) shd.addEventListener('wheel', this._onShdW, { passive: false });
       const wk = document.getElementById('work');
       if (wk && window.IntersectionObserver) {
-        this._wkIO = new window.IntersectionObserver((ents) => ents.forEach((en) => wkHook(en.isIntersecting)), { rootMargin: '100% 0px 100% 0px' });
+        this._wkIO = new window.IntersectionObserver((ents) => ents.forEach((en) => {
+          wkHook(en.isIntersecting);
+          if (en.isIntersecting && !this._wkTried) this.wkInit(null);
+        }), { rootMargin: '100% 0px 100% 0px' });
         this._wkIO.observe(wk);
-      } else wkHook(true);
+      } else { wkHook(true); if (wk && !this._wkTried) this.wkInit(null); }
+      this.procKeyLightInit();
     } catch (err) { wkHook(true); }
+  }
+  procKeyLightInit() {
+    const fig = document.querySelector('.pstep.s2 .ps-f');
+    const img = fig && fig.querySelector('img');
+    if (!fig || !img || fig.classList.contains('ps-kl')) return;
+    fig.classList.add('ps-kl');
+    img.classList.add('ps-kl-dark');
+    const lit = document.createElement('img');
+    lit.className = 'ps-kl-lit';
+    lit.src = img.getAttribute('src');
+    lit.alt = '';
+    lit.setAttribute('aria-hidden', 'true');
+    const hint = document.createElement('span');
+    hint.className = 'ps-kl-hint mono';
+    hint.textContent = 'Move pointer to aim key light';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ps-kl-btn';
+    btn.textContent = 'Render full';
+    fig.appendChild(lit);
+    fig.appendChild(hint);
+    fig.appendChild(btn);
+    let full = false;
+    fig.addEventListener('pointermove', (e) => {
+      if (full) return;
+      const r = fig.getBoundingClientRect();
+      fig.style.setProperty('--lx', Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1) + '%');
+      fig.style.setProperty('--ly', Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1) + '%');
+    }, { passive: true });
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      full = !full;
+      if (full) { fig.setAttribute('data-lit', ''); btn.textContent = 'Reset light'; hint.textContent = 'EEVEE + Photoshop final'; }
+      else { fig.removeAttribute('data-lit'); btn.textContent = 'Render full'; hint.textContent = 'Move pointer to aim key light'; }
+    });
   }
   ldInit() {
     const el = document.querySelector('.ld');
@@ -1834,17 +1873,26 @@ class Component extends DCLogic {
     const sh = this._shd || (this._shd = { x: 0, tx: 0, tilt: 0, raf: 0, init: false });
     sh.tx = x;
     if (now) sh.x = x;
+    if (!isFinite(sh.tilt)) sh.tilt = 0;
     if (sh.raf) return;
-    const cards = [].slice.call(el.row.querySelectorAll('.shd-s'));
+    // Measure card centres ONCE per motion burst (relative to the applied --sx), then pick the centre card with
+    // plain arithmetic each frame. Measuring every frame after writing --sx forced a sync layout per frame.
+    const applied = parseFloat(el.row.style.getPropertyValue('--sx')) || 0;
+    const base = [].slice.call(el.row.querySelectorAll('.shd-s')).map((c) => {
+      const r = c.getBoundingClientRect();
+      return { c: c, cx: r.left + r.width / 2 - applied };
+    });
     const markCenter = () => {
       const mid = (window.innerWidth || 1000) / 2;
       let best = null, bestD = 1e9;
-      cards.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        const d = Math.abs((r.left + r.width / 2) - mid);
-        if (d < bestD) { bestD = d; best = c; }
-      });
-      cards.forEach((c) => { if (c === best) c.setAttribute('data-center', ''); else c.removeAttribute('data-center'); });
+      for (let i = 0; i < base.length; i++) {
+        const d = Math.abs(base[i].cx + sh.x - mid);
+        if (d < bestD) { bestD = d; best = base[i].c; }
+      }
+      if (best === sh.center) return;
+      if (sh.center) sh.center.removeAttribute('data-center');
+      if (best) best.setAttribute('data-center', '');
+      sh.center = best;
     };
     const tick = () => {
       sh.raf = 0;

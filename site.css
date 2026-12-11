@@ -1112,4 +1112,68 @@ a:hover{color:inherit}
   .shd-floor{top:calc(50% + min(28vh,190px))}
   .stat{padding:20px 16px}
 }
+
+/* ============ PHASE 2: WORK CHAPTERS, STYLIZED SERVICE CARDS, FAQ & INTERACTIVE PROCESS ============ */
+/* Work: zero dead black screens, crisp full-bleed zoom chapters */
+.ch-cut,.ch-bar{display:none !important}
+.ch-frame{border-radius:0 !important;transform:scale(calc(0.92 + var(--cp,1) * 0.08));opacity:calc(0.62 + var(--cp,1) * 0.38)}
+.ch-t{transform:rotate(-1deg);transform-origin:left bottom;text-shadow:0 6px 0 #050408,0 18px 46px rgba(0,0,0,0.8)}
+.ch-th{border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,0.22),0 20px 44px -14px rgba(0,0,0,0.9)}
+.ch-th span{border-radius:2px;background:rgba(5,4,8,0.86)}
+.wk-stage{border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,0.14),0 36px 80px -24px rgba(0,0,0,0.95)}
+.wk-th{border-radius:4px}
+.g{border-radius:6px}
+.g-btn{border-radius:6px}
+
+/* Prices / Services: stylized 3D obsidian monoliths + compositor sheen + bold sunset budget banner */
+.fp{border-radius:4px;background:rgba(15,13,22,0.85);border-color:rgba(255,255,255,0.16)}
+.fp.on,.fp[aria-pressed="true"]{background:#F5F2EC;color:#050408;border-color:#F5F2EC}
+.fp.on span,.fp[aria-pressed="true"] span{color:#050408;opacity:0.7}
+.card{position:relative;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#13101E 0%,#08070F 100%);overflow:hidden;transition:transform 0.45s cubic-bezier(0.16,1,0.3,1),border-color 0.3s,box-shadow 0.35s}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1)}
+.card:hover{transform:translate3d(0,-6px,0);border-color:rgba(255,92,138,0.52);box-shadow:0 28px 64px -20px rgba(0,0,0,0.92),0 0 38px -16px color-mix(in srgb,var(--a) 45%,transparent)}
+.card:hover::after{transform:scaleX(1)}
+.card-img{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.1);background:#0C0A14}
+.card-img img{transition:transform 0.65s cubic-bezier(0.16,1,0.3,1)}
+.card:hover .card-img img{transform:scale(1.045)}
+.card-img::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0.22) 50%,transparent 75%);transform:translate3d(-130%,0,0)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-img::before{transform:translate3d(130%,0,0);transition:transform 0.75s cubic-bezier(0.16,1,0.3,1)}
+}
+.card-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 22%,transparent 65%,rgba(8,7,15,0.72) 100%)}
+.card-save{border-radius:3px;z-index:3}
+.card-price{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xbox{border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#110E1B 0%,#08070F 100%)}
+.bud{border-radius:6px;background:var(--sun);border:0;color:#08060C;box-shadow:0 28px 72px -20px color-mix(in srgb,var(--a) 60%,transparent)}
+.bud::before{display:none}
+.bud-t .lab,.bud-h,.bud-d{color:#08060C}
+.bud-h em{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:#08060C !important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.bud-d{color:rgba(8,6,12,0.86);font-weight:500}
+.bud-act .b-a{background:#08060C;color:#F5F2EC;box-shadow:none}
+.bud-act .b-g{background:rgba(8,6,12,0.14);color:#08060C;border-color:rgba(8,6,12,0.45)}
+.bud-act .b-g:hover{background:rgba(8,6,12,0.24);border-color:#08060C}
+
+/* Animated FAQ (compositor-only answer slide+fade, zero height animation!) */
+.qa{border-radius:6px;border:1px solid rgba(255,255,255,0.11);background:linear-gradient(180deg,#100D19 0%,#08070E 100%);margin-bottom:10px;padding:0 22px;transition:border-color 0.25s}
+.qa[open]{border-color:rgba(255,92,138,0.52);border-left:3px solid var(--a)}
+.qa[open] .qa-a{animation:qaSlide 0.36s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes qaSlide{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.qa summary .qa-x{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),color 0.25s}
+.qa[open] summary .qa-x{transform:rotate(45deg);color:var(--a)}
+
+/* Interactive Process + Key Light on Step 02 + Elevated About & Contact */
+.pstep{border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:linear-gradient(180deg,#110E1A 0%,#08070F 100%);padding:clamp(20px,2.8vw,34px);transition:border-color 0.3s,transform 0.4s cubic-bezier(0.16,1,0.3,1)}
+.pstep:hover,.pstep[data-active]{border-color:rgba(255,92,138,0.5);transform:translate3d(0,-3px,0)}
+.ps-f{border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,0.14)}
+.ps-kl{position:relative;cursor:crosshair;touch-action:pan-y;user-select:none}
+.ps-kl-dark{filter:brightness(0.14) saturate(0.35);transition:filter 0.45s ease}
+.ps-kl-lit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-mask-image:radial-gradient(circle 190px at var(--lx,50%) var(--ly,48%),#000 0%,rgba(0,0,0,0.8) 45%,transparent 100%);mask-image:radial-gradient(circle 190px at var(--lx,50%) var(--ly,48%),#000 0%,rgba(0,0,0,0.8) 45%,transparent 100%)}
+.ps-kl[data-lit] .ps-kl-lit{-webkit-mask-image:none;mask-image:none}
+.ps-kl-btn{position:absolute;right:12px;bottom:12px;z-index:4;padding:6px 12px;border-radius:3px;background:var(--sun);color:#08060C;font-family:'Geist Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:0;cursor:pointer}
+.ps-kl-hint{position:absolute;left:12px;top:12px;z-index:4;padding:5px 10px;border-radius:3px;background:rgba(5,4,8,0.84);border:1px solid rgba(255,255,255,0.16);color:#F5F2EC;font-size:10px;pointer-events:none}
+.ab-art{border-radius:6px;border:1px solid rgba(255,255,255,0.14);box-shadow:0 32px 72px -20px rgba(0,0,0,0.92)}
+.kit li{border-radius:5px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#120F1C 0%,#08070E 100%);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),border-color 0.25s}
+.kit li:hover{transform:translate3d(0,-3px,0);border-color:rgba(255,92,138,0.5)}
+.kit li.me{border-color:rgba(255,92,138,0.42)}
+.qc{border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#120F1C 0%,#08070F 100%)}
 .cnt.cnt-js::after{content:none}

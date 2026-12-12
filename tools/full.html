@@ -2097,7 +2097,7 @@ a:hover{color:inherit}
     transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg) + var(--hp,0) * 14deg)) rotateY(var(--hx,0deg)) translate3d(0,calc(var(--hp,0) * -10%),0) scale(calc(1 + var(--hp,0) * 0.16)) !important;
   }
   .hw-name{
-    transform:perspective(1100px) rotateX(calc(var(--hy,0deg) * -1.15 + var(--hp,0) * 10deg)) rotateY(calc(var(--hx,0deg) * 1.2)) translate3d(0,calc(var(--hp,0) * -42px),0) scale(calc(1 + var(--hp,0) * 0.34)) !important;
+    transform:perspective(1100px) rotateX(calc(var(--hy,0deg) * -1.15 + var(--hp,0) * 8deg)) rotateY(calc(var(--hx,0deg) * 1.2)) translate3d(0,calc(var(--hp,0) * -32px),0) scale(calc(1 + var(--hp,0) * 0.16)) !important;
     opacity:calc(1 - var(--hp,0) * 1.45);
   }
 }
@@ -2106,11 +2106,14 @@ a:hover{color:inherit}
     transform:perspective(900px) rotateX(calc(18deg + var(--hp,0) * 10deg)) translate3d(0,calc(var(--hp,0) * -8%),0) scale(calc(1 + var(--hp,0) * 0.12)) !important;
   }
   .hw-name{
-    transform:translate3d(0,calc(var(--hp,0) * -28px),0) scale(calc(1 + var(--hp,0) * 0.24)) !important;
+    transform:translate3d(0,calc(var(--hp,0) * -22px),0) scale(calc(1 + var(--hp,0) * 0.14)) !important;
     opacity:calc(1 - var(--hp,0) * 1.35);
   }
 }
 @media (prefers-reduced-motion: no-preference){
+  /* Claude: the dive rules above are !important and were beating the loader's wait-state transform:none,
+     so RIKODZN could tilt out of line with the loader word behind it. Higher specificity wins back. */
+  .hw[data-wait] .hw-in > .hw-name{transform:none !important;opacity:1}
   .hw-in > .kick{translate:0 calc(var(--hp,0) * -72px)}
   .hw-in > :is(.hw-line,.hw-cta,.hw-neg){translate:0 calc(var(--hp,0) * 44px)}
 }
@@ -2118,10 +2121,13 @@ a:hover{color:inherit}
 /* 3. Scroll-Scrubbed 3D Choreography across Sections (driven by mdScroll() --sp 0..1) */
 @media (prefers-reduced-motion: no-preference){
   /* Draggable Shard Stage: counter-scrubbing background marquee, 3D pitch unfold & floor draw-in */
-  .shd[data-md] .shd-word.a{translate:calc((var(--sp,0.5) - 0.5) * -150px) 0}
-  .shd[data-md] .shd-word.b{translate:calc((var(--sp,0.5) - 0.5) * 150px) 0}
+  /* Claude: shdW owns `translate` on .shd-word (a running animation beats a plain declaration), so the scrub
+     goes into `transform` next to the existing --sx drag parallax. And .shd-row's transform carries the drag
+     offset translateX(--sx); replacing it without that froze the strip when dragged. */
+  .shd[data-md] .shd-word.a{transform:translateX(calc(var(--sx,0px) * -1.6 - 8% + (var(--sp,0.5) - 0.5) * -150px))}
+  .shd[data-md] .shd-word.b{transform:translateX(calc(var(--sx,0px) * 1.2 - 30% + (var(--sp,0.5) - 0.5) * 150px))}
   .shd[data-md] .shd-row{
-    transform:perspective(1400px) rotateX(calc(max(0,0.44 - var(--sp,0.5)) * 28deg)) scale(calc(1 - max(0,0.44 - var(--sp,0.5)) * 0.15));
+    transform:translateX(var(--sx,0px)) perspective(1400px) rotateX(calc(max(0,0.44 - var(--sp,0.5)) * 28deg)) scale(calc(1 - max(0,0.44 - var(--sp,0.5)) * 0.15));
     transform-origin:50% 60%;
   }
   .shd[data-md] .shd-floor{transform:scaleX(calc(min(1,0.34 + var(--sp,0.5) * 1.65)));transform-origin:center}
@@ -2154,8 +2160,12 @@ a:hover{color:inherit}
     transform:translate3d(0,calc(max(0,0.52 - var(--sp,0.5)) * 56px),0) scale(calc(0.9 + min(1,var(--sp,0.5) * 1.75) * 0.11));
     transform-origin:50% 60%;
   }
-  .v2.mo .q2 .qc:nth-child(1):not([data-in]){transform:perspective(1000px) translate3d(-24px,36px,0) rotateY(9deg) scale(0.95)}
-  .v2.mo .q2 .qc:nth-child(2):not([data-in]){transform:perspective(1000px) translate3d(24px,36px,0) rotateY(-9deg) scale(0.95)}
+  /* Claude: .qc is also .rv, so rvUp (fill: backwards) owned transform from the moment data-in landed and the
+     3D start pose was never seen. Swap the keyframes instead; timing/delay still come from the .rv rule. */
+  .v2.mo .q2 .qc:nth-child(1)[data-in]{animation-name:qcInL}
+  .v2.mo .q2 .qc:nth-child(2)[data-in]{animation-name:qcInR}
+  @keyframes qcInL{from{opacity:0;transform:perspective(1000px) translate3d(-24px,36px,0) rotateY(9deg) scale(0.95)}}
+  @keyframes qcInR{from{opacity:0;transform:perspective(1000px) translate3d(24px,36px,0) rotateY(-9deg) scale(0.95)}}
 
   /* Footer After Effects 3D Letter Unfold End-Card */
   .foot[data-md] .fw{
@@ -2166,9 +2176,15 @@ a:hover{color:inherit}
   .v2.mo .fw:not([data-in]) span[aria-hidden="true"]{
     opacity:0;transform:translate3d(0,72%,0) rotateX(-44deg);
   }
+  /* Claude: the older fwIn animation also animates transform and ran on top of this transition, hiding the
+     unfold. Keep only fwWave (it uses `translate`, no clash) and keep the hover font-stretch/colour easing. */
   .v2.mo .fw[data-in] span[aria-hidden="true"]{
     opacity:1;transform:none;
-    transition:transform 0.95s cubic-bezier(0.16,1,0.3,1) calc(var(--k,0) * 55ms),opacity 0.65s ease calc(var(--k,0) * 55ms);
+    animation:gradFlow 7s ease-in-out infinite,fwWave 7s ease-in-out calc(1.4s + var(--k) * 0.14s) 3;
+    transition:transform 0.95s cubic-bezier(0.16,1,0.3,1) calc(var(--k,0) * 55ms),opacity 0.65s ease calc(var(--k,0) * 55ms),font-stretch 0.5s var(--ease),color 0.3s,-webkit-text-stroke-color 0.3s;
+  }
+  .v2.mo .fw[data-in] span[style*="--k: 1"]{
+    animation:gradFlow 5.5s ease-in-out infinite,fwWave 7s ease-in-out calc(1.4s + var(--k) * 0.14s) 3;
   }
 
   /* Global After Effects 3D Expo Reveal Curves (site-wide: Home, Work, Prices, About) */
@@ -2204,6 +2220,9 @@ a:hover{color:inherit}
     radial-gradient(420px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.4)) 44%,transparent 72%),
     linear-gradient(160deg,rgba(22,18,34,0.96) 0%,rgba(9,8,15,0.98) 100%) !important;
 }
+.proc-tab:not([aria-selected="true"]){
+  background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(255,140,205,var(--ga,0)),transparent 70%) !important;
+}
 .kit li{
   background:
     radial-gradient(320px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),transparent 68%),
@@ -2211,8 +2230,13 @@ a:hover{color:inherit}
 }
 @media (prefers-reduced-motion: reduce){
   .ld-ring-fx,.ld-hair,.cta-arc{animation:none !important;transition:none !important}
-  .hw-name,.hw-wall,.shd-row,.shd-floor,.cta-h,.fw{transform:none !important;opacity:1 !important}
+  .hw-name,.shd-floor,.cta-h,.fw{transform:none !important;opacity:1 !important}
+  .hw-wall{transform:perspective(1500px) rotateX(22deg) !important} /* keep the static 3D wall look, just no dive */
+  .shd-row{transform:translateX(var(--sx,0px)) !important} /* keep drag working with reduced motion */
   .shd-word,.shd-read,.stmt-w,.stmt-right,.kin-track,.hw-in > *{translate:none !important}
+}
+@media (max-width:760px) and (prefers-reduced-motion: reduce){
+  .hw-wall{transform:perspective(900px) rotateX(18deg) !important}
 }
 </style>
 <style>body{margin:0;background:#07060A}</style>
@@ -2673,7 +2697,7 @@ a:hover{color:inherit}
 <!-- FOOTER -->
 <footer class="foot" data-md>
 <div class="wrap">
-<p class="fw rv"><span class="sr">RikoDZN</span><span aria-hidden="true" style="--k: 0">R</span><span aria-hidden="true" style="--k: 1">I</span><span aria-hidden="true" style="--k: 2">K</span><span aria-hidden="true" style="--k: 3">O</span><span aria-hidden="true" style="--k: 4">D</span><span aria-hidden="true" style="--k: 5">Z</span><span aria-hidden="true" style="--k: 6">N</span></p>
+<p class="fw"><span class="sr">RikoDZN</span><span aria-hidden="true" style="--k: 0">R</span><span aria-hidden="true" style="--k: 1">I</span><span aria-hidden="true" style="--k: 2">K</span><span aria-hidden="true" style="--k: 3">O</span><span aria-hidden="true" style="--k: 4">D</span><span aria-hidden="true" style="--k: 5">Z</span><span aria-hidden="true" style="--k: 6">N</span></p>
 <div class="frow">
 <span class="mono rv-t">© 2026 RikoDZN · Key art artist</span>
 <div class="flinks"><a href="#top">Back to top</a><a href="https://getskystudio.com/shop/riko">Sky shop</a><a href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a></div>

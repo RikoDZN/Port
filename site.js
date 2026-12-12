@@ -118,7 +118,10 @@ class Component extends DCLogic {
           const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: (r === 3 && k < ids.length) ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
           return { cls: r % 2 ? 'rev' : '', sp: [78, 60, 88, 66, 82, 62, 74][r] + 's', items: items };
         }),
-        shards: [14, 2, 7, 3, 15, 9, 10, 1, 17, 0, 13].map((i) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, open: op(i) })),
+        shards: [
+          [14, '#FF4D5A'], [2, '#7C5CFF'], [7, '#38BDF8'], [3, '#FFB347'], [15, '#22D3EE'],
+          [9, '#FF3D68'], [10, '#A855F7'], [1, '#F59E0B'], [17, '#FACC15'], [0, '#FB923C'], [13, '#EC4899']
+        ].map(([i, col]) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, col: col, open: op(i) })),
         ch: {
           a: { open: op(14), s0: op(4), s1: op(12), go: tb('map') },
           b: { open: op(2), s0: op(9), s1: op(6), go: tb('thumbs') },
@@ -186,12 +189,20 @@ class Component extends DCLogic {
       islAria: s.islOpen ? 'true' : 'false',
       toggleIsl: () => this.setState({ islOpen: !(this.state && this.state.islOpen) }),
       closeIsl: () => { if (this.state && this.state.islOpen) this.setState({ islOpen: false }); },
-      lb: { src: L.lg, alt: L.alt, id: L.id, name: L.name, cat: L.cat, pos: String(li + 1).padStart(2, '0'), k: s.lbK ? 'ka' : 'kb' },
+      lb: {
+        src: L.lg, alt: L.alt, id: L.id, name: L.name, cat: L.cat,
+        price: /thumb/i.test(L.cat) ? 'From $40 · Negotiable' : (/wall|render/i.test(L.cat) ? 'From $75 · Negotiable' : 'From $125 · Negotiable'),
+        subj: encodeURIComponent('Budget inquiry like: ' + L.name),
+        pos: String(li + 1).padStart(2, '0'), k: s.lbK ? 'ka' : 'kb'
+      },
       lbPrev: () => this.lbGo(-1),
       lbNext: () => this.lbGo(1),
       lbClose: (e) => this.lbClose(e),
       lbBackdrop: (e) => this.lbBackdrop(e),
-      lbKey: (e) => this.lbKey(e)
+      lbKey: (e) => this.lbKey(e),
+      lbZoom: (e) => this.lbZoomToggle(e),
+      lbPan: (e) => this.lbPan(e),
+      lbPanReset: (e) => this.lbPanReset(e)
     };
   }
   cvOrder() {
@@ -1354,6 +1365,7 @@ class Component extends DCLogic {
     const doc = (node && node.ownerDocument) || document;
     const win = doc.defaultView || window;
     const d = doc.querySelector('dialog.lbx');
+    this.lbResetZoom(doc);
     this.setState({ lb: i, lbK: !(this.state && this.state.lbK) });
     if (!d) return;
     let mt = '';
@@ -1412,8 +1424,10 @@ class Component extends DCLogic {
         if (t.closest('.cv-gl')) {
           const c = this._cv;
           m = c && (c.drag || (c.hi < 0 && c.hb)) ? 'drag' : (c && c.hi >= 0 ? 'view' : '');
-        } else if (t.closest('.shd-row')) m = this._shd && this._shd.drag ? 'drag' : 'drag';
-        else if (t.closest('.g-btn, .cv-t')) m = 'view';
+        } else if (t.closest('.shd-s')) m = 'view';
+        else if (t.closest('.shd-row')) m = 'drag';
+        else if (t.closest('.g-btn, .cv-t, .hw-tile, .ch-th, .ch-big')) m = 'view';
+        else if (t.closest('.b-a')) m = 'cta';
         else if (t.closest('a, button, summary')) m = 'link';
         else if (t.closest('.wk-scr')) m = this._wk && this._wk.lens ? 'off' : 'zoom';
       }
@@ -1424,12 +1438,51 @@ class Component extends DCLogic {
     doc.addEventListener('pointermove', k.move, { passive: true });
     doc.addEventListener('pointerout', k.out, { passive: true });
   }
+  lbResetZoom(doc) {
+    const vp = (doc || document).querySelector('.lbx-vp');
+    if (vp) {
+      vp.removeAttribute('data-zoom');
+      vp.style.setProperty('--zx', '50%');
+      vp.style.setProperty('--zy', '50%');
+    }
+    const btn = (doc || document).querySelector('.lbx-zm');
+    if (btn) btn.textContent = 'Zoom 2×';
+  }
+  lbZoomToggle(e) {
+    if (e) e.stopPropagation();
+    const vp = document.querySelector('.lbx-vp');
+    if (!vp) return;
+    const on = vp.hasAttribute('data-zoom');
+    if (on) this.lbResetZoom(document);
+    else {
+      vp.setAttribute('data-zoom', '');
+      const btn = document.querySelector('.lbx-zm');
+      if (btn) btn.textContent = 'Reset 1×';
+    }
+  }
+  lbPan(e) {
+    const vp = e && e.currentTarget;
+    if (!vp || !vp.hasAttribute('data-zoom')) return;
+    const r = vp.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / (r.width || 1)) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / (r.height || 1)) * 100));
+    vp.style.setProperty('--zx', x.toFixed(1) + '%');
+    vp.style.setProperty('--zy', y.toFixed(1) + '%');
+  }
+  lbPanReset(e) {
+    const vp = e && e.currentTarget;
+    if (!vp || !vp.hasAttribute('data-zoom')) return;
+    vp.style.setProperty('--zx', '50%');
+    vp.style.setProperty('--zy', '50%');
+  }
   lbGo(dir) {
+    this.lbResetZoom(document);
     const n = this._p ? this._p.length : 18;
     const i = this.state && typeof this.state.lb === 'number' ? this.state.lb : 0;
     this.setState({ lb: (i + dir + n) % n, lbK: !(this.state && this.state.lbK) });
   }
   lbClose(e) {
+    this.lbResetZoom(document);
     const d = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('dialog') : null;
     if (d && d.open) d.close();
   }
@@ -1541,8 +1594,86 @@ class Component extends DCLogic {
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
+    this.feedPopInit();
+    this.copyInit();
     this.mdSpotInit();
     this.mdScroll();
+    this.wkRailScroll();
+  }
+  showToast(msg) {
+    const t = document.getElementById('rikoToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.setAttribute('data-show', '');
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => t.removeAttribute('data-show'), 2400);
+  }
+  copyText(text, label) {
+    const done = () => this.showToast(label || 'Copied to clipboard!');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        } catch (e) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        done();
+      } catch (e) {}
+    }
+  }
+  copyInit() {
+    document.querySelectorAll('.copy-em').forEach((btn) => {
+      if (btn.dataset.ready) return;
+      btn.dataset.ready = '1';
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-copy') || 'dznriko061@gmail.com';
+        this.copyText(v, 'Copied ' + v);
+      });
+    });
+  }
+  feedPopInit() {
+    const root = document.getElementById('feedPop');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const stage = root.querySelector('.fp-stage');
+    const img = document.getElementById('fpImg');
+    const title = document.getElementById('fpTitle');
+    const sub = document.getElementById('fpSub');
+    const modes = [].slice.call(root.querySelectorAll('.fp-m'));
+    const picks = [].slice.call(root.querySelectorAll('.fp-pk'));
+    modes.forEach((b) => b.addEventListener('click', () => {
+      const m = b.getAttribute('data-mode') || 'feed';
+      modes.forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+      if (stage) stage.setAttribute('data-mode', m);
+    }));
+    picks.forEach((b) => b.addEventListener('click', () => {
+      picks.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      if (img) img.src = b.getAttribute('data-src') || img.src;
+      if (title) title.textContent = b.getAttribute('data-t') || '';
+      if (sub) sub.textContent = b.getAttribute('data-sub') || '';
+    }));
+  }
+  wkRailScroll() {
+    const rail = document.querySelector('.wk-rail');
+    if (!rail) return;
+    const links = [].slice.call(rail.querySelectorAll('a[data-spy]'));
+    const line = (window.innerHeight || 800) * 0.45;
+    let active = links[0];
+    for (let i = 0; i < links.length; i++) {
+      const target = document.getElementById(links[i].getAttribute('data-spy'));
+      if (target && target.getBoundingClientRect().top <= line) active = links[i];
+    }
+    links.forEach((a) => {
+      if (a === active) a.setAttribute('data-on', '');
+      else a.removeAttribute('data-on');
+    });
   }
   svcTiltInit() {
     if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
@@ -1714,11 +1845,16 @@ class Component extends DCLogic {
     if (!wrap || wrap.dataset.ready) return;
     wrap.dataset.ready = '1';
     const chips = [].slice.call(wrap.querySelectorAll('.bud-chip'));
+    const rngs = [].slice.call(wrap.querySelectorAll('.bud-rng'));
     const est = wrap.querySelector('.bud-est');
     const mail = document.querySelector('.bud-mail');
-    const update = () => {
+    const copyBtn = wrap.querySelector('.bud-copy');
+    const getRange = () => {
+      const r = rngs.find((x) => x.getAttribute('aria-pressed') === 'true');
+      return r ? r.getAttribute('data-rng') : 'Flexible / Custom';
+    };
+    const buildSummary = () => {
       const picked = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
-      // Match the real add-on list: portrait is +$75 next to key art; A/B and rush cost more on key art (+$60 / +$40).
       const has = (l) => picked.some((c) => c.dataset.lbl === l);
       const mapArt = has('Map Key Art') || has('Portrait Key Art') || has('Lobby Background');
       const cost = (c) => {
@@ -1729,22 +1865,39 @@ class Component extends DCLogic {
         return parseInt(c.dataset.add, 10) || 0;
       };
       const sum = picked.reduce((a, c) => a + cost(c), 0);
+      const names = picked.map((c) => c.dataset.lbl).join(', ');
+      return { picked, sum, names, range: getRange() };
+    };
+    const update = () => {
+      const { picked, sum, names, range } = buildSummary();
       if (!picked.length) {
         est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
         if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
         return;
       }
-      const names = picked.map((c) => c.dataset.lbl).join(', ');
-      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') — always open to negotiation.';
+      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') · Target: ' + range + ' — always open to negotiation.';
       if (mail) {
         mail.href = 'mailto:dznriko061@gmail.com?subject=' + encodeURIComponent('Budget inquiry: ' + names)
-          + '&body=' + encodeURIComponent('Hi Riko,\n\nI am interested in: ' + names + ' (ballpark from $' + sum + ').\nMy budget is: $\nDeadline / details: ');
+          + '&body=' + encodeURIComponent('Hi Riko,\n\nI am interested in: ' + names + ' (ballpark from $' + sum + ').\nTarget budget: ' + range + '\nDeadline / details: ');
       }
     };
     chips.forEach((c) => c.addEventListener('click', () => {
       c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       update();
     }));
+    rngs.forEach((r) => r.addEventListener('click', () => {
+      rngs.forEach((x) => x.setAttribute('aria-pressed', x === r ? 'true' : 'false'));
+      update();
+    }));
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const { picked, sum, names, range } = buildSummary();
+        const body = picked.length
+          ? 'Hi Riko! Looking to commission: ' + names + ' (ballpark from $' + sum + '). Target budget: ' + range + '. Deadline / details: '
+          : 'Hi Riko! I would like to discuss a Fortnite/UEFN key art or thumbnail commission. Target budget: ' + range + '.';
+        this.copyText(body, 'Brief copied — paste into Sky or Discord!');
+      });
+    }
   }
   procStudioInit() {
     const deck = document.getElementById('procDeck');
@@ -2065,12 +2218,16 @@ class Component extends DCLogic {
     const el = document.querySelector('.cards');
     if (!el || !win.IntersectionObserver) return;
     if (win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < (win.innerHeight || 800) * 1.15) {
+      this.setState({ svcArm: true, svcIn: true });
+      return;
+    }
     this.setState({ svcArm: true });
     this._svcIO = new win.IntersectionObserver((ents) => {
       if (!ents.some((en) => en.isIntersecting)) return;
       if (this._svcIO) { this._svcIO.disconnect(); this._svcIO = null; }
       this.setState({ svcIn: true });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.01 });
     this._svcIO.observe(el);
   }
   pageScroller(from) {
@@ -2280,6 +2437,8 @@ class Component extends DCLogic {
       if (best) best.setAttribute('data-center', '');
       sh.center = best;
       if (best) {
+        const col = best.getAttribute('data-col');
+        if (col) el.sec.style.setProperty('--shd-c', col);
         const rd = el.sec.querySelector('.shd-read');
         if (rd) {
           const nm = best.querySelector('.shd-cap b');
@@ -2458,6 +2617,7 @@ class Component extends DCLogic {
     this._navRaf = requestAnimationFrame(() => {
       this._navRaf = 0;
       try { this.mdScroll(); } catch (err) {}
+      try { this.wkRailScroll(); } catch (err) {}
       this.cvScroll();
       try { this.ziScroll(); } catch (err) {}
       if ((this._zp || 0) < 0.12) { try { this.ziMirror(); } catch (err) {} }
@@ -2490,6 +2650,7 @@ class Component extends DCLogic {
     this._dead = true;
     if (this._cvT) clearTimeout(this._cvT);
     if (this._cvRt) clearTimeout(this._cvRt);
+    if (this._toastT) clearTimeout(this._toastT);
     if (this._svcIO) { this._svcIO.disconnect(); this._svcIO = null; }
     if (this._moIO) { this._moIO.disconnect(); this._moIO = null; }
     if (this._visIO) { this._visIO.disconnect(); this._visIO = null; }

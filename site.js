@@ -135,6 +135,8 @@ class Component extends DCLogic {
       shdMove: (e) => this.shdMove(e),
       shdUp: (e) => this.shdUp(e),
       shdClick: (e) => { if (this._shdMoved) { e.preventDefault(); e.stopPropagation(); this._shdMoved = false; } },
+      shdPrev: () => this.shdStep(-1),
+      shdNext: () => this.shdStep(1),
       ch: this._zx.ch,
       wkHintT: s.wkPin ? 'Hold to zoom' : 'Swipe · Hold to zoom',
       wkSkip: (e) => this.wkSkip(e),
@@ -1535,11 +1537,60 @@ class Component extends DCLogic {
     this.navActiveInit();
     this.hwParallaxInit();
     this.statTiltInit();
+    this.svcTiltInit();
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
     this.mdSpotInit();
     this.mdScroll();
+  }
+  svcTiltInit() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const grid = document.querySelector('.cards');
+    if (!grid || grid.__tiltInit) return;
+    grid.__tiltInit = true;
+    let active = null, raf = 0, rect = null, px = 0, py = 0;
+    const apply = () => {
+      raf = 0;
+      if (!active || this._dead) return;
+      if (!rect) rect = active.getBoundingClientRect();
+      const x = (px - rect.left) / (rect.width || 1) - 0.5;
+      const y = (py - rect.top) / (rect.height || 1) - 0.5;
+      active.style.setProperty('--crx', (y * -7).toFixed(2) + 'deg');
+      active.style.setProperty('--cry', (x * 8).toFixed(2) + 'deg');
+    };
+    this._onSvcTilt = (e) => {
+      const c = e.target && e.target.closest ? e.target.closest('.cards .card') : null;
+      if (c !== active) {
+        if (active) { active.style.setProperty('--crx', '0deg'); active.style.setProperty('--cry', '0deg'); }
+        active = c; rect = null;
+      }
+      if (!active) return;
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    this._onSvcLeave = () => {
+      if (active) { active.style.setProperty('--crx', '0deg'); active.style.setProperty('--cry', '0deg'); active = null; rect = null; }
+    };
+    grid.addEventListener('pointermove', this._onSvcTilt, { passive: true });
+    grid.addEventListener('pointerleave', this._onSvcLeave, { passive: true });
+  }
+  shdStep(dir) {
+    const el = this.shdEl();
+    if (!el) return;
+    const cards = [].slice.call(el.row.querySelectorAll('.shd-s'));
+    if (!cards.length) return;
+    const sh = this._shd || (this._shd = { x: 0, tx: 0, vx: 0, tilt: 0 });
+    let idx = cards.indexOf(sh.center);
+    if (idx < 0) idx = Math.floor(cards.length / 2);
+    const next = Math.max(0, Math.min(cards.length - 1, idx + dir));
+    const applied = parseFloat(el.row.style.getPropertyValue('--sx')) || 0;
+    const r = cards[next].getBoundingClientRect();
+    const mid = (window.innerWidth || 1000) / 2;
+    const targetX = mid - (r.left + r.width / 2 - applied);
+    const L = this.shdLimits();
+    this.shdSet(Math.max(L.min, Math.min(L.max, targetX)));
   }
   mdScroll() {
     if (this._mdRm === undefined) {
@@ -1611,7 +1662,7 @@ class Component extends DCLogic {
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     document.querySelectorAll('.links a').forEach((a) => {
       const h = (a.getAttribute('href') || '').toLowerCase();
-      if ((file === 'work.html' && (h === '#work' || h === 'work.html')) ||
+      if ((file === 'work.html' && (h === '#make' || h === '#work' || h === 'work.html')) ||
           (file === 'prices.html' && (h === '#services' || h === 'prices.html')) ||
           (file === 'about.html' && (h === '#process' || h === 'about.html'))) {
         a.setAttribute('aria-current', 'page');
@@ -2227,10 +2278,13 @@ class Component extends DCLogic {
           const ct = best.querySelector('.shd-cap i');
           const rt = rd.querySelector('.shd-rt');
           const rp = rd.querySelector('.shd-rp');
+          const ix = rd.querySelector('.shd-idx');
           const catTxt = ct ? ct.textContent.trim() : 'Key art';
           const priceTxt = /thumb/i.test(catTxt) ? 'From $40' : (/wall|render/i.test(catTxt) ? 'From $75' : 'From $125');
           if (rt && nm) rt.textContent = nm.textContent.trim();
           if (rp) rp.textContent = catTxt + ' · ' + priceTxt + ' · Negotiable';
+          const pos = base.findIndex((b) => b.c === best);
+          if (ix && pos >= 0) ix.textContent = String(pos + 1).padStart(2, '0') + ' / ' + String(base.length).padStart(2, '0');
           const insp = rd.querySelector('.shd-inspect');
           if (insp) insp.onclick = () => best.click();
         }
@@ -2451,6 +2505,11 @@ class Component extends DCLogic {
         root.removeAttribute('data-ld-on');
         if (this._onSpotMove) root.removeEventListener('pointermove', this._onSpotMove);
         if (this._onSpotLeave) root.removeEventListener('pointerleave', this._onSpotLeave);
+      }
+      const grid = document.querySelector('.cards');
+      if (grid) {
+        if (this._onSvcTilt) grid.removeEventListener('pointermove', this._onSvcTilt);
+        if (this._onSvcLeave) grid.removeEventListener('pointerleave', this._onSvcLeave);
       }
     } catch (e) {}
     if (this._moScanT) clearTimeout(this._moScanT);

@@ -173,7 +173,7 @@ for page, cfg in PAGES.items():
             return m.group(0)
         if tid == 'top':
             return 'href="index.html"'
-        if tid in ('work', 'services', 'process'):
+        if tid in ('make', 'work', 'services', 'process'):
             return f'href="{home}"'
         return f'href="{home}#{tid}"'
 

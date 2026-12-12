@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Fraunces:ital,opsz,wght@1,9..144,700..900&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=e737dd8c">
+<link rel="stylesheet" href="site.css?v=4f532084">
 <style>body{margin:0;background:#07060A}</style>
 </head>
 <body>
@@ -117,11 +117,18 @@
 <div class="shd-glow" aria-hidden="true"></div>
 <div class="shd-floor" aria-hidden="true"><i></i></div>
 <div class="shd-row rv-g" onPointerDown="{{ shdDown }}" onPointerMove="{{ shdMove }}" onPointerUp="{{ shdUp }}" onPointerCancel="{{ shdUp }}" onClickCapture="{{ shdClick }}"><sc-for list="{{ shards }}" as="sh" hint-placeholder-count="11"><button type="button" class="shd-s" aria-label="Open {{ sh.name }}" onClick="{{ sh.open }}"><span class="shd-in"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-rf" aria-hidden="true"><img src="{{ sh.src }}" alt="" loading="lazy" decoding="async"></span><span class="shd-cap" aria-hidden="true"><b>{{ sh.name }}</b><i class="mono">{{ sh.cat }}</i></span></button></sc-for></div>
+<div class="shd-dock">
 <div class="shd-read" aria-live="polite">
+  <div class="shd-step-g">
+    <button type="button" class="shd-step" aria-label="Previous piece" onClick="{{ shdPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <span class="shd-idx mono">01 / 11</span>
+    <button type="button" class="shd-step" aria-label="Next piece" onClick="{{ shdNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+  </div>
   <div class="shd-rm"><strong class="shd-rt">Entity Hunters</strong><span class="shd-rp mono">Map key art · From $125 · Negotiable</span></div>
   <div class="shd-ra"><button type="button" class="b b-g shd-inspect">Inspect</button><a class="b b-a" href="https://getskystudio.com/shop/riko">Order like this ↗</a></div>
 </div>
-<div class="shd-cue" aria-hidden="true"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-m mono">Drag to explore</span><span class="shd-ch"><i></i><i></i><i></i></span><a class="shd-all mono" href="work.html#archive">See them all</a></div>
+<div class="shd-cue" aria-hidden="true"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-sep">·</span><span class="shd-m mono">Drag strip or use arrows</span><a class="shd-all mono" href="work.html#archive">Explore full archive →</a></div>
+</div>
 </section>
 
 <!-- 01 STATEMENT -->
@@ -226,6 +233,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=45e07dea"></script>
+<script defer src="site.js?v=4795aea7"></script>
 </body>
 </html>

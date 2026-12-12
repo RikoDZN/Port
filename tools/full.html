@@ -2066,6 +2066,154 @@ a:hover{color:inherit}
 @media (prefers-reduced-motion: reduce){
   .b-a,.bud,.v2 :is(.h2,.cta-h,.stmt-t,.cv-sub,.bud-h,.hw-line) em,.isl::before,.isl-prog,.shd-floor i,.shd-read::before,.shd-rt,.kin-ribbon,.stat::before,.stat-v .cnt,.stat-gauge i,.addon-card::before,.addon-card strong,.qc::before,.qc h3,.fw span[aria-hidden="true"],.hw-mk,.hw-mk span,.ld-word.f span,.ld-prog i{animation:none !important}
 }
+
+/* ============ V6: APPLE KEYNOTE / AFTER EFFECTS MOTION-DESIGN ENGINE ============ */
+/* 1. Anamorphic Cinema Framing Hairlines & Expanding Lens Ring on Loader */
+@media (max-height:100000px) and (prefers-reduced-motion: no-preference){
+  .ld-hair{
+    position:absolute;left:8vw;right:8vw;height:1px;pointer-events:none;z-index:4;
+    background:linear-gradient(90deg,transparent 0%,rgba(255,181,71,0.55) 22%,rgba(255,92,138,0.85) 50%,rgba(155,92,255,0.55) 78%,transparent 100%);
+    transform-origin:center;transform:scaleX(var(--lp,0));opacity:0.85;
+    box-shadow:0 0 18px rgba(255,92,138,0.55);
+    transition:transform 0.78s cubic-bezier(0.16,1,0.3,1),opacity 0.55s ease;
+  }
+  .ld-hair-t{top:clamp(18px,4vh,42px)}
+  .ld-hair-b{bottom:clamp(18px,4vh,42px)}
+  .ld[data-ld="out"] .ld-hair-t{transform:translate3d(0,-14vh,0) scaleX(1.18);opacity:0}
+  .ld[data-ld="out"] .ld-hair-b{transform:translate3d(0,14vh,0) scaleX(1.18);opacity:0}
+  .ld-ring-fx{
+    position:absolute;left:50%;top:var(--ld-y,44%);width:min(520px,72vw);aspect-ratio:1;pointer-events:none;z-index:2;
+    border-radius:50%;border:1.5px solid rgba(255,140,205,0.68);
+    box-shadow:0 0 36px rgba(255,92,138,0.45),inset 0 0 28px rgba(155,92,255,0.35);
+    transform:translate(-50%,-50%) scale(0.28);opacity:0;
+  }
+  .ld[data-ld="out"] .ld-ring-fx{animation:ldRingWave 0.9s cubic-bezier(0.16,1,0.3,1) forwards}
+  @keyframes ldRingWave{0%{transform:translate(-50%,-50%) scale(0.32);opacity:0.9}55%{opacity:0.42}100%{transform:translate(-50%,-50%) scale(2.85);opacity:0}}
+}
+
+/* 2. Hero Scroll-Through Camera Dive (1:1 synced with --hp on scroll!) */
+@media (min-width:761px) and (prefers-reduced-motion: no-preference){
+  .hw-wall{
+    transform:perspective(1500px) rotateX(calc(22deg + var(--hy,0deg) + var(--hp,0) * 14deg)) rotateY(var(--hx,0deg)) translate3d(0,calc(var(--hp,0) * -10%),0) scale(calc(1 + var(--hp,0) * 0.16)) !important;
+  }
+  .hw-name{
+    transform:perspective(1100px) rotateX(calc(var(--hy,0deg) * -1.15 + var(--hp,0) * 10deg)) rotateY(calc(var(--hx,0deg) * 1.2)) translate3d(0,calc(var(--hp,0) * -42px),0) scale(calc(1 + var(--hp,0) * 0.34)) !important;
+    opacity:calc(1 - var(--hp,0) * 1.45);
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion: no-preference){
+  .hw-wall{
+    transform:perspective(900px) rotateX(calc(18deg + var(--hp,0) * 10deg)) translate3d(0,calc(var(--hp,0) * -8%),0) scale(calc(1 + var(--hp,0) * 0.12)) !important;
+  }
+  .hw-name{
+    transform:translate3d(0,calc(var(--hp,0) * -28px),0) scale(calc(1 + var(--hp,0) * 0.24)) !important;
+    opacity:calc(1 - var(--hp,0) * 1.35);
+  }
+}
+@media (prefers-reduced-motion: no-preference){
+  .hw-in > .kick{translate:0 calc(var(--hp,0) * -72px)}
+  .hw-in > :is(.hw-line,.hw-cta,.hw-neg){translate:0 calc(var(--hp,0) * 44px)}
+}
+
+/* 3. Scroll-Scrubbed 3D Choreography across Sections (driven by mdScroll() --sp 0..1) */
+@media (prefers-reduced-motion: no-preference){
+  /* Draggable Shard Stage: counter-scrubbing background marquee, 3D pitch unfold & floor draw-in */
+  .shd[data-md] .shd-word.a{translate:calc((var(--sp,0.5) - 0.5) * -150px) 0}
+  .shd[data-md] .shd-word.b{translate:calc((var(--sp,0.5) - 0.5) * 150px) 0}
+  .shd[data-md] .shd-row{
+    transform:perspective(1400px) rotateX(calc(max(0,0.44 - var(--sp,0.5)) * 28deg)) scale(calc(1 - max(0,0.44 - var(--sp,0.5)) * 0.15));
+    transform-origin:50% 60%;
+  }
+  .shd[data-md] .shd-floor{transform:scaleX(calc(min(1,0.34 + var(--sp,0.5) * 1.65)));transform-origin:center}
+  .shd[data-md] .shd-read{translate:0 calc((var(--sp,0.5) - 0.5) * -24px)}
+
+  /* Statement & 3D Stats: kinetic scroll-boosted ribbon, differential column parallax & 3D masked lines */
+  .stmt[data-md] .kin-ribbon{--ks:calc((var(--sp,0.5) - 0.5) * -110px)}
+  .stmt[data-md] .kin-track{translate:var(--ks,0px) 0}
+  .stmt[data-md] .stmt-w{translate:0 calc((var(--sp,0.5) - 0.5) * -26px)}
+  .stmt[data-md] .stmt-right{translate:0 calc((var(--sp,0.5) - 0.5) * 24px)}
+  .v2.mo .stmt-w:not([data-in]) .stmt-ln > span{
+    transform:perspective(800px) translate3d(0,115%,0) rotateX(-26deg);opacity:0;
+  }
+
+  /* Contact CTA Finale: Apple-keynote volumetric horizon arc + scroll-zoom headline + 3D angled cards */
+  .cta{overflow:hidden}
+  .cta-arc{
+    position:absolute;left:50%;top:12%;width:min(1260px,140vw);aspect-ratio:2/1;pointer-events:none;z-index:0;
+    border-radius:50%;
+    border-top:2px solid rgba(255,140,205,0.58);
+    background:radial-gradient(ellipse 68% 58% at 50% 0%,rgba(255,92,138,0.24) 0%,rgba(155,92,255,0.14) 44%,transparent 76%);
+    box-shadow:0 -18px 60px -12px rgba(255,92,138,0.45),inset 0 24px 60px -24px rgba(255,181,71,0.3);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.45) 38%,transparent 72%);
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.45) 38%,transparent 72%);
+    transform:translate(-50%,0) scale(calc(0.72 + min(1,var(--sp,0.5) * 1.65) * 0.34));
+    opacity:calc(min(1,0.25 + var(--sp,0.5) * 1.4));
+  }
+  .cta > .wrap{position:relative;z-index:1}
+  .cta[data-md] .cta-h{
+    transform:translate3d(0,calc(max(0,0.52 - var(--sp,0.5)) * 56px),0) scale(calc(0.9 + min(1,var(--sp,0.5) * 1.75) * 0.11));
+    transform-origin:50% 60%;
+  }
+  .v2.mo .q2 .qc:nth-child(1):not([data-in]){transform:perspective(1000px) translate3d(-24px,36px,0) rotateY(9deg) scale(0.95)}
+  .v2.mo .q2 .qc:nth-child(2):not([data-in]){transform:perspective(1000px) translate3d(24px,36px,0) rotateY(-9deg) scale(0.95)}
+
+  /* Footer After Effects 3D Letter Unfold End-Card */
+  .foot[data-md] .fw{
+    perspective:900px;
+    transform:scale(calc(0.92 + min(1,var(--sp,0.5) * 1.7) * 0.08));
+    transform-origin:50% 100%;
+  }
+  .v2.mo .fw:not([data-in]) span[aria-hidden="true"]{
+    opacity:0;transform:translate3d(0,72%,0) rotateX(-44deg);
+  }
+  .v2.mo .fw[data-in] span[aria-hidden="true"]{
+    opacity:1;transform:none;
+    transition:transform 0.95s cubic-bezier(0.16,1,0.3,1) calc(var(--k,0) * 55ms),opacity 0.65s ease calc(var(--k,0) * 55ms);
+  }
+
+  /* Global After Effects 3D Expo Reveal Curves (site-wide: Home, Work, Prices, About) */
+  @keyframes rvW{from{transform:perspective(900px) translate3d(0,115%,0) rotateX(-24deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes rvPop{from{opacity:0;transform:perspective(900px) translate3d(0,34px,0) rotateX(10deg) scale(0.96)}to{opacity:1;transform:none}}
+}
+
+/* 4. Apple / Linear Cursor-Tracking Specular Spotlight on Interactive Cards (all 4 pages!) */
+.stat,.addon-card,.qc,.shd-read,.card,.proc-tab,.kit li{--ga:0}
+.stat[data-spot],.addon-card[data-spot],.qc[data-spot],.shd-read[data-spot],.card[data-spot],.proc-tab[data-spot],.kit li[data-spot]{--ga:0.2}
+.stat{
+  background:
+    radial-gradient(360px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.45)) 42%,transparent 70%),
+    linear-gradient(155deg,rgba(255,92,138,0.11) 0%,rgba(16,13,28,0.95) 42%,rgba(155,92,255,0.12) 100%) !important;
+}
+.addon-card{
+  background:
+    radial-gradient(380px circle at var(--gx,50%) var(--gy,-30%),rgba(255,175,130,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.5)) 44%,transparent 72%),
+    linear-gradient(135deg,rgba(255,181,71,0.1) 0%,rgba(18,14,32,0.95) 38%,rgba(155,92,255,0.16) 100%) !important;
+}
+.qc{
+  background:
+    radial-gradient(420px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.45)) 44%,transparent 72%),
+    linear-gradient(155deg,rgba(255,92,138,0.1) 0%,rgba(15,12,26,0.95) 44%,rgba(155,92,255,0.13) 100%) !important;
+}
+.shd-read{
+  background:
+    radial-gradient(380px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.4)) 44%,transparent 72%),
+    linear-gradient(135deg,rgba(255,92,138,0.11) 0%,rgba(13,10,22,0.94) 38%,rgba(155,92,255,0.12) 100%) !important;
+}
+.card{
+  background:
+    radial-gradient(420px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),rgba(155,92,255,calc(var(--ga,0) * 0.4)) 44%,transparent 72%),
+    linear-gradient(160deg,rgba(22,18,34,0.96) 0%,rgba(9,8,15,0.98) 100%) !important;
+}
+.kit li{
+  background:
+    radial-gradient(320px circle at var(--gx,50%) var(--gy,-30%),rgba(255,155,215,var(--ga,0)),transparent 68%),
+    linear-gradient(180deg,#120F1C 0%,#08070E 100%) !important;
+}
+@media (prefers-reduced-motion: reduce){
+  .ld-ring-fx,.ld-hair,.cta-arc{animation:none !important;transition:none !important}
+  .hw-name,.hw-wall,.shd-row,.shd-floor,.cta-h,.fw{transform:none !important;opacity:1 !important}
+  .shd-word,.shd-read,.stmt-w,.stmt-right,.kin-track,.hw-in > *{translate:none !important}
+}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -2078,6 +2226,9 @@ a:hover{color:inherit}
 <div class="ld" aria-hidden="true">
 <div class="ld-bg"></div>
 <div class="ld-burst"></div>
+<div class="ld-ring-fx"></div>
+<i class="ld-hair ld-hair-t"></i>
+<i class="ld-hair ld-hair-b"></i>
 <div class="ld-cam">
 <div class="ld-dolly">
 <div class="ld-3d">
@@ -2154,7 +2305,7 @@ a:hover{color:inherit}
 </section>
 
 <!-- SHARD STRIP -->
-<section class="shd" aria-label="Highlights">
+<section class="shd" data-md aria-label="Highlights">
 <div class="shd-bg" aria-hidden="true"><p class="shd-word a"><span>Key art · Thumbnails · 3D renders · Wallpapers · </span><span>Key art · Thumbnails · 3D renders · Wallpapers · </span></p><p class="shd-word b"><span>Immersive worlds · Blender EEVEE · Photoshop · </span><span>Immersive worlds · Blender EEVEE · Photoshop · </span></p></div>
 <div class="shd-glow" aria-hidden="true"></div>
 <div class="shd-floor" aria-hidden="true"><i></i></div>
@@ -2167,7 +2318,7 @@ a:hover{color:inherit}
 </section>
 
 <!-- 01 STATEMENT -->
-<section class="sec stmt" aria-label="What I do">
+<section class="sec stmt" data-md aria-label="What I do">
 <div class="kin-ribbon" aria-hidden="true"><div class="kin-track"><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span></div></div>
 <div class="wrap" style="padding-top:clamp(42px,5vw,72px)">
 <p class="lab mono rv-t scr"><b>(01)</b> The work</p>
@@ -2502,7 +2653,8 @@ a:hover{color:inherit}
 </section>
 
 <!-- 08 CALL TO ACTION -->
-<section id="contact" class="sec cta" aria-label="Order">
+<section id="contact" class="sec cta" data-md aria-label="Order">
+<div class="cta-arc" aria-hidden="true"></div>
 <div class="emb" aria-hidden="true"><i style="--x: 4%; --s: 4px; --t: 14s; --dl: -3s; --dx: 22px"></i><i style="--x: 19%; --s: 5px; --t: 16s; --dl: -6s; --dx: 18px"></i><i style="--x: 37%; --s: 4px; --t: 15s; --dl: -1s; --dx: 14px; --o: 0.6"></i><i style="--x: 58%; --s: 5px; --t: 17s; --dl: -12s; --dx: 20px"></i><i style="--x: 76%; --s: 4px; --t: 14s; --dl: -9s; --dx: 16px"></i><i style="--x: 93%; --s: 5px; --t: 16s; --dl: -13s; --dx: -12px"></i></div>
 <div class="wrap">
 <p class="lab mono rv-t scr"><b>(08)</b> Ready when you are</p>
@@ -2519,9 +2671,9 @@ a:hover{color:inherit}
 </section>
 
 <!-- FOOTER -->
-<footer class="foot">
+<footer class="foot" data-md>
 <div class="wrap">
-<p class="fw"><span class="sr">RikoDZN</span><span aria-hidden="true" style="--k: 0">R</span><span aria-hidden="true" style="--k: 1">I</span><span aria-hidden="true" style="--k: 2">K</span><span aria-hidden="true" style="--k: 3">O</span><span aria-hidden="true" style="--k: 4">D</span><span aria-hidden="true" style="--k: 5">Z</span><span aria-hidden="true" style="--k: 6">N</span></p>
+<p class="fw rv"><span class="sr">RikoDZN</span><span aria-hidden="true" style="--k: 0">R</span><span aria-hidden="true" style="--k: 1">I</span><span aria-hidden="true" style="--k: 2">K</span><span aria-hidden="true" style="--k: 3">O</span><span aria-hidden="true" style="--k: 4">D</span><span aria-hidden="true" style="--k: 5">Z</span><span aria-hidden="true" style="--k: 6">N</span></p>
 <div class="frow">
 <span class="mono rv-t">© 2026 RikoDZN · Key art artist</span>
 <div class="flinks"><a href="#top">Back to top</a><a href="https://getskystudio.com/shop/riko">Sky shop</a><a href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a></div>
@@ -4094,6 +4246,57 @@ class Component extends DCLogic {
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
+    this.mdSpotInit();
+    this.mdScroll();
+  }
+  mdScroll() {
+    if (this._mdRm === undefined) {
+      this._mdRm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    if (this._mdRm) return;
+    if (!this._mdEls) this._mdEls = [].slice.call(document.querySelectorAll('[data-md]'));
+    const els = this._mdEls;
+    if (!els.length) return;
+    const vh = window.innerHeight || 800;
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + Math.max(1, r.height))));
+      const pv = p.toFixed(3);
+      if (el.__sp !== pv) { el.__sp = pv; el.style.setProperty('--sp', pv); }
+    }
+  }
+  mdSpotInit() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const root = document.querySelector('.v2');
+    if (!root || root.__spotInit) return;
+    root.__spotInit = true;
+    const sel = '.stat, .addon-card, .qc, .shd-read, .card, .proc-tab, .kit li';
+    let active = null, raf = 0, lastX = 0, lastY = 0;
+    const paint = () => {
+      raf = 0;
+      if (!active || this._dead) return;
+      const r = active.getBoundingClientRect();
+      active.style.setProperty('--gx', (lastX - r.left).toFixed(1) + 'px');
+      active.style.setProperty('--gy', (lastY - r.top).toFixed(1) + 'px');
+    };
+    this._onSpotMove = (e) => {
+      const hit = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (hit !== active) {
+        if (active) active.removeAttribute('data-spot');
+        active = hit;
+        if (active) active.setAttribute('data-spot', '');
+      }
+      if (!active) return;
+      lastX = e.clientX; lastY = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    this._onSpotLeave = () => {
+      if (active) { active.removeAttribute('data-spot'); active = null; }
+    };
+    root.addEventListener('pointermove', this._onSpotMove, { passive: true });
+    root.addEventListener('pointerleave', this._onSpotLeave, { passive: true });
   }
   statTiltInit() {
     if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
@@ -4900,6 +5103,7 @@ class Component extends DCLogic {
     if (this._navRaf) return;
     this._navRaf = requestAnimationFrame(() => {
       this._navRaf = 0;
+      try { this.mdScroll(); } catch (err) {}
       this.cvScroll();
       try { this.ziScroll(); } catch (err) {}
       if ((this._zp || 0) < 0.12) { try { this.ziMirror(); } catch (err) {} }
@@ -4949,7 +5153,14 @@ class Component extends DCLogic {
     if (this._ldSkip) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
     if (this._ldAlign) window.removeEventListener('resize', this._ldAlign);
     if (this._ldFollow) window.removeEventListener('scroll', this._ldFollow);
-    try { const v2 = document.querySelector('.v2'); if (v2) v2.removeAttribute('data-ld-on'); } catch (e) {}
+    try {
+      const root = document.querySelector('.v2');
+      if (root) {
+        root.removeAttribute('data-ld-on');
+        if (this._onSpotMove) root.removeEventListener('pointermove', this._onSpotMove);
+        if (this._onSpotLeave) root.removeEventListener('pointerleave', this._onSpotLeave);
+      }
+    } catch (e) {}
     if (this._moScanT) clearTimeout(this._moScanT);
     if (this._wkRestT) clearTimeout(this._wkRestT);
     try {

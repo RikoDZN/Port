@@ -1538,6 +1538,57 @@ class Component extends DCLogic {
     this.budBuilderInit();
     this.procStudioInit();
     this.aboutTiltInit();
+    this.mdSpotInit();
+    this.mdScroll();
+  }
+  mdScroll() {
+    if (this._mdRm === undefined) {
+      this._mdRm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    if (this._mdRm) return;
+    if (!this._mdEls) this._mdEls = [].slice.call(document.querySelectorAll('[data-md]'));
+    const els = this._mdEls;
+    if (!els.length) return;
+    const vh = window.innerHeight || 800;
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + Math.max(1, r.height))));
+      const pv = p.toFixed(3);
+      if (el.__sp !== pv) { el.__sp = pv; el.style.setProperty('--sp', pv); }
+    }
+  }
+  mdSpotInit() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const root = document.querySelector('.v2');
+    if (!root || root.__spotInit) return;
+    root.__spotInit = true;
+    const sel = '.stat, .addon-card, .qc, .shd-read, .card, .proc-tab, .kit li';
+    let active = null, raf = 0, lastX = 0, lastY = 0;
+    const paint = () => {
+      raf = 0;
+      if (!active || this._dead) return;
+      const r = active.getBoundingClientRect();
+      active.style.setProperty('--gx', (lastX - r.left).toFixed(1) + 'px');
+      active.style.setProperty('--gy', (lastY - r.top).toFixed(1) + 'px');
+    };
+    this._onSpotMove = (e) => {
+      const hit = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (hit !== active) {
+        if (active) active.removeAttribute('data-spot');
+        active = hit;
+        if (active) active.setAttribute('data-spot', '');
+      }
+      if (!active) return;
+      lastX = e.clientX; lastY = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    this._onSpotLeave = () => {
+      if (active) { active.removeAttribute('data-spot'); active = null; }
+    };
+    root.addEventListener('pointermove', this._onSpotMove, { passive: true });
+    root.addEventListener('pointerleave', this._onSpotLeave, { passive: true });
   }
   statTiltInit() {
     if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
@@ -2344,6 +2395,7 @@ class Component extends DCLogic {
     if (this._navRaf) return;
     this._navRaf = requestAnimationFrame(() => {
       this._navRaf = 0;
+      try { this.mdScroll(); } catch (err) {}
       this.cvScroll();
       try { this.ziScroll(); } catch (err) {}
       if ((this._zp || 0) < 0.12) { try { this.ziMirror(); } catch (err) {} }
@@ -2393,7 +2445,14 @@ class Component extends DCLogic {
     if (this._ldSkip) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this._ldSkip));
     if (this._ldAlign) window.removeEventListener('resize', this._ldAlign);
     if (this._ldFollow) window.removeEventListener('scroll', this._ldFollow);
-    try { const v2 = document.querySelector('.v2'); if (v2) v2.removeAttribute('data-ld-on'); } catch (e) {}
+    try {
+      const root = document.querySelector('.v2');
+      if (root) {
+        root.removeAttribute('data-ld-on');
+        if (this._onSpotMove) root.removeEventListener('pointermove', this._onSpotMove);
+        if (this._onSpotLeave) root.removeEventListener('pointerleave', this._onSpotLeave);
+      }
+    } catch (e) {}
     if (this._moScanT) clearTimeout(this._moScanT);
     if (this._wkRestT) clearTimeout(this._wkRestT);
     try {

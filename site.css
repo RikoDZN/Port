@@ -2320,7 +2320,7 @@ a:hover{color:inherit}
     linear-gradient(180deg,rgba(16,13,26,0.96) 0%,rgba(6,5,11,0.98) 100%) padding-box,
     conic-gradient(from var(--ang),rgba(255,179,71,0.55) 0deg,rgba(255,61,139,0.72) 95deg,rgba(168,85,247,0.68) 190deg,rgba(56,189,248,0.52) 275deg,rgba(255,179,71,0.55) 360deg) border-box !important;
   border:1.25px solid transparent !important;
-  animation:spinAng 8s linear infinite;
+  animation:islDrop 1.1s cubic-bezier(0.34,1.36,0.64,1) 0.25s backwards,spinAng 8s linear infinite !important;
 }
 .isl::before{display:none}
 .v2.mo .rv-g[data-in] .stat-v .cnt.cnt-js,.stat-v .cnt{
@@ -2366,7 +2366,6 @@ a:hover{color:inherit}
     radial-gradient(ellipse 58% 48% at 16% 38%,rgba(255,61,139,0.16) 0%,transparent 68%),
     linear-gradient(-45deg,#0C0618,#05040A,#16071C,#09061B,#05040A) !important;
   background-size:100% 100%,100% 100%,280% 280% !important;
-  animation:meshDrift 14s ease-in-out infinite;
 }
 
 /* 3. Redesigned Home Shard Strip Console (COMPLETELY OFF the horizon line & floor reflections!) */
@@ -2375,7 +2374,6 @@ a:hover{color:inherit}
     radial-gradient(ellipse 78% 46% at 50% 42%,rgba(255,61,139,0.18) 0%,rgba(139,92,246,0.15) 45%,transparent 76%),
     linear-gradient(-45deg,#0A0514,#050409,#15071B,#080618,#050409) !important;
   background-size:100% 100%,280% 280% !important;
-  animation:meshDrift 15s ease-in-out infinite;
   padding-bottom:clamp(56px,7vw,96px) !important;
 }
 .shd-floor{top:calc(50% + clamp(72px,11.5vh,126px)) !important}
@@ -2438,7 +2436,6 @@ a:hover{color:inherit}
   position:relative;overflow:hidden;
   background:linear-gradient(-45deg,#0B0516,#05040A,#17071E,#09061D,#05040A) !important;
   background-size:280% 280% !important;
-  animation:meshDrift 16s ease-in-out infinite;
 }
 .svc::before,.svc::after{
   content:"";position:absolute;width:min(760px,90vw);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;
@@ -2535,8 +2532,9 @@ a:hover{color:inherit}
 }
 .card-perks li::before{
   border-radius:50% !important;box-shadow:0 0 10px rgba(255,61,139,0.85);
-  animation:dotPulse 3s ease-in-out infinite;
 }
+/* cardImg (older rule) is more specific and was hiding the drift after reveal; run both. */
+.cards.arm.in .card-img img{animation:cardImg 1.5s var(--ease) calc(var(--i,0) * 90ms) backwards,svcImgDrift 9.5s ease-in-out calc(1.5s + var(--i,0) * -1.4s) infinite alternate}
 .cards .card[style*="--i: 0"] .card-lnk.pri{
   border-radius:999px !important;padding:10px 20px !important;
   background:linear-gradient(115deg,#FFB347 0%,#FF3D8B 36%,#A855F7 72%,#FF3D8B 92%,#FFB347 100%) !important;
@@ -2569,5 +2567,7 @@ a:hover{color:inherit}
   .isl,.stat,.addon-card,.qc,.shd-read,.tabs .fp,.cards .card,.cards .card::after,.card-img img,.card-price,.card-perks li::before,.xbox,.xl-p,.proc-tab,.svc,.svc::before,.svc::after,.shd,.stmt,.lab::before{animation:none !important}
   .cards .card{translate:none !important;transform:none !important}
   .card-img img{scale:1 !important}
+  /* V7 !important gradient rules come later than the V5 reduced-motion block, so stop them again here. */
+  html .isl,html .v2 :is(h1,h2,h3,.stmt-t,.hw-line,.bud-h) em,html .b-a,html .stat-v .cnt,html .v2.mo .rv-g[data-in] .stat-v .cnt.cnt-js,html .shd-rt,html .cards.arm.in .card-img img{animation:none !important}
 }
 .cnt.cnt-js::after{content:none}

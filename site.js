@@ -1582,15 +1582,15 @@ class Component extends DCLogic {
     const cards = [].slice.call(el.row.querySelectorAll('.shd-s'));
     if (!cards.length) return;
     const sh = this._shd || (this._shd = { x: 0, tx: 0, vx: 0, tilt: 0 });
-    let idx = cards.indexOf(sh.center);
-    if (idx < 0) idx = Math.floor(cards.length / 2);
+    // Work from the target position (sh.tx), not sh.center, so fast repeated clicks keep stepping
+    // even before the strip has slid far enough for the centre card to change.
+    const mid = el.sec.clientWidth / 2 - el.row.offsetLeft;
+    const xs = cards.map((c) => mid - (c.offsetLeft + c.offsetWidth / 2));
+    let idx = 0;
+    for (let i = 1; i < xs.length; i++) if (Math.abs(xs[i] - sh.tx) < Math.abs(xs[idx] - sh.tx)) idx = i;
     const next = Math.max(0, Math.min(cards.length - 1, idx + dir));
-    const applied = parseFloat(el.row.style.getPropertyValue('--sx')) || 0;
-    const r = cards[next].getBoundingClientRect();
-    const mid = (window.innerWidth || 1000) / 2;
-    const targetX = mid - (r.left + r.width / 2 - applied);
     const L = this.shdLimits();
-    this.shdSet(Math.max(L.min, Math.min(L.max, targetX)));
+    this.shdSet(Math.max(L.min, Math.min(L.max, xs[next])));
   }
   mdScroll() {
     if (this._mdRm === undefined) {
@@ -2241,6 +2241,14 @@ class Component extends DCLogic {
     if (!el) return { min: 0, max: 0 };
     const vw = el.sec.clientWidth, rw = el.row.scrollWidth;
     const base = el.row.offsetLeft;
+    // Let every card reach the centre (first card centred = max, last card centred = min), so the
+    // readout, Inspect button and N / 11 counter can show all pieces, not just the middle few.
+    const all = el.row.querySelectorAll('.shd-s');
+    const first = all[0], last = all[all.length - 1];
+    if (first && last && first !== last && first.offsetWidth) {
+      const mid = vw / 2 - base;
+      return { min: mid - (last.offsetLeft + last.offsetWidth / 2), max: mid - (first.offsetLeft + first.offsetWidth / 2) };
+    }
     const pad = Math.min(80, vw * 0.06);
     if (rw <= vw) return { min: (vw - rw) / 2 - base, max: (vw - rw) / 2 - base };
     return { min: vw - rw - base - pad, max: -base + pad };

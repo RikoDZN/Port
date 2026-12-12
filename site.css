@@ -2616,11 +2616,11 @@ a:hover{color:inherit}
 @media (max-height:100000px) and (prefers-reduced-motion: no-preference){
   .ld-reel{
     position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:12vh 5vw;
-    align-items:center;pointer-events:none;z-index:1;opacity:0.15;
+    align-items:center;pointer-events:none;z-index:1;opacity:0.09;
     transform:scale(calc(0.92 + var(--lp,0) * 0.1));
     transition:opacity 0.65s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);
-    -webkit-mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),#000 0%,rgba(0,0,0,0.45) 55%,transparent 92%);
-    mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),#000 0%,rgba(0,0,0,0.45) 55%,transparent 92%);
+    -webkit-mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),rgba(0,0,0,0.22) 0%,rgba(0,0,0,0.55) 48%,transparent 92%);
+    mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),rgba(0,0,0,0.22) 0%,rgba(0,0,0,0.55) 48%,transparent 92%);
   }
   .ld-reel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,0.14)}
   .ld[data-ld="out"] .ld-reel{opacity:0;transform:scale(1.16)}
@@ -2689,7 +2689,10 @@ a:hover{color:inherit}
   transition:opacity 0.2s,transform 0.25s cubic-bezier(0.16,1,0.3,1);
 }
 .wk-rail a:hover .wk-rlbl,.wk-rail a[data-on]:focus-visible .wk-rlbl{opacity:1;transform:none}
-@media (max-width:1100px){.wk-rail{display:none}}
+@media (max-width:1219px){.wk-rail{display:none}}
+/* Slimmer rail tucked into the page gutter so it doesn't sit on top of the archive filters, cards or Feed Pop. */
+.wk-rail{right:8px;gap:4px;padding:8px 4px}
+.wk-rail a{padding:4px 5px}
 
 .fp-wrap{margin-top:clamp(56px,7vw,96px)}
 .fp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:24px}
@@ -2748,7 +2751,7 @@ a:hover{color:inherit}
   border:1px solid rgba(255,155,215,0.24);background:#07050D;
   box-shadow:0 30px 80px -20px rgba(0,0,0,0.95),0 0 46px -16px rgba(255,61,139,0.34);
 }
-.lbx-vp[data-zoom]{cursor:zoom-out}
+.lbx-vp[data-zoom]{cursor:zoom-out;touch-action:none}
 .lbx-vp .lbx-img{
   display:block;transform-origin:var(--zx,50%) var(--zy,50%);
   transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);

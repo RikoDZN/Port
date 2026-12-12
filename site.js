@@ -1389,6 +1389,11 @@ class Component extends DCLogic {
     this._lbSw = null;
     if (!s || e.pointerType === 'mouse') return;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    // A drag (pan or swipe) must not also count as a tap that toggles zoom.
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) this._lbDragT = Date.now();
+    // While zoomed in, a drag pans the image instead of changing pieces.
+    const vp = e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.lbx-vp') : null;
+    if (vp && vp.hasAttribute('data-zoom')) return;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - s.t < 800) this.lbGo(dx < 0 ? 1 : -1);
   }
   curInit() {
@@ -1450,11 +1455,18 @@ class Component extends DCLogic {
   }
   lbZoomToggle(e) {
     if (e) e.stopPropagation();
+    if (this._lbDragT && Date.now() - this._lbDragT < 350) return;
     const vp = document.querySelector('.lbx-vp');
     if (!vp) return;
     const on = vp.hasAttribute('data-zoom');
     if (on) this.lbResetZoom(document);
     else {
+      // Zoom in where the image was clicked/tapped (the Zoom button keeps the centre).
+      if (e && e.currentTarget === vp && typeof e.clientX === 'number') {
+        const r = vp.getBoundingClientRect();
+        vp.style.setProperty('--zx', Math.max(0, Math.min(100, ((e.clientX - r.left) / (r.width || 1)) * 100)).toFixed(1) + '%');
+        vp.style.setProperty('--zy', Math.max(0, Math.min(100, ((e.clientY - r.top) / (r.height || 1)) * 100)).toFixed(1) + '%');
+      }
       vp.setAttribute('data-zoom', '');
       const btn = document.querySelector('.lbx-zm');
       if (btn) btn.textContent = 'Reset 1×';
@@ -1471,7 +1483,8 @@ class Component extends DCLogic {
   }
   lbPanReset(e) {
     const vp = e && e.currentTarget;
-    if (!vp || !vp.hasAttribute('data-zoom')) return;
+    // On touch, pointerleave fires every time the finger lifts; keep the pan where it was.
+    if (!vp || !vp.hasAttribute('data-zoom') || (e.pointerType && e.pointerType !== 'mouse')) return;
     vp.style.setProperty('--zx', '50%');
     vp.style.setProperty('--zy', '50%');
   }

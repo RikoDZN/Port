@@ -2640,11 +2640,11 @@ a:hover{color:inherit}
 @media (max-height:100000px) and (prefers-reduced-motion: no-preference){
   .ld-reel{
     position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:12vh 5vw;
-    align-items:center;pointer-events:none;z-index:1;opacity:0.15;
+    align-items:center;pointer-events:none;z-index:1;opacity:0.09;
     transform:scale(calc(0.92 + var(--lp,0) * 0.1));
     transition:opacity 0.65s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);
-    -webkit-mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),#000 0%,rgba(0,0,0,0.45) 55%,transparent 92%);
-    mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),#000 0%,rgba(0,0,0,0.45) 55%,transparent 92%);
+    -webkit-mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),rgba(0,0,0,0.22) 0%,rgba(0,0,0,0.55) 48%,transparent 92%);
+    mask-image:radial-gradient(ellipse 68% 58% at 50% var(--ld-y,44%),rgba(0,0,0,0.22) 0%,rgba(0,0,0,0.55) 48%,transparent 92%);
   }
   .ld-reel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,0.14)}
   .ld[data-ld="out"] .ld-reel{opacity:0;transform:scale(1.16)}
@@ -2713,7 +2713,10 @@ a:hover{color:inherit}
   transition:opacity 0.2s,transform 0.25s cubic-bezier(0.16,1,0.3,1);
 }
 .wk-rail a:hover .wk-rlbl,.wk-rail a[data-on]:focus-visible .wk-rlbl{opacity:1;transform:none}
-@media (max-width:1100px){.wk-rail{display:none}}
+@media (max-width:1219px){.wk-rail{display:none}}
+/* Slimmer rail tucked into the page gutter so it doesn't sit on top of the archive filters, cards or Feed Pop. */
+.wk-rail{right:8px;gap:4px;padding:8px 4px}
+.wk-rail a{padding:4px 5px}
 
 .fp-wrap{margin-top:clamp(56px,7vw,96px)}
 .fp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:24px}
@@ -2772,7 +2775,7 @@ a:hover{color:inherit}
   border:1px solid rgba(255,155,215,0.24);background:#07050D;
   box-shadow:0 30px 80px -20px rgba(0,0,0,0.95),0 0 46px -16px rgba(255,61,139,0.34);
 }
-.lbx-vp[data-zoom]{cursor:zoom-out}
+.lbx-vp[data-zoom]{cursor:zoom-out;touch-action:none}
 .lbx-vp .lbx-img{
   display:block;transform-origin:var(--zx,50%) var(--zy,50%);
   transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);
@@ -3118,10 +3121,10 @@ a:hover{color:inherit}
 <button type="button" class="fp-m" role="tab" aria-selected="false" data-mode="discover">Discover row</button>
 </div>
 <div class="fp-picks" aria-label="Pick artwork">
-<button type="button" class="fp-pk" aria-pressed="true" data-src="images/w05-loadouts-sm.webp" data-t="I Tried Every Mythic Loadout!" data-sub="Thumbnail · From $40 · 480K views">Loadouts</button>
-<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w18-entity-hunters-sm.webp" data-t="ENTITY HUNTERS — Survival Map" data-sub="Map key art · From $125 · 14.2K playing">Entity Hunters</button>
-<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w10-heist-city-sm.webp" data-t="HEIST CITY — Open World" data-sub="Map key art · From $125 · 9.8K playing">Heist City</button>
-<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w12-pirate-shop-sm.webp" data-t="Secret Pirate Shop Found!" data-sub="Thumbnail · From $40 · 312K views">Pirate Shop</button>
+<button type="button" class="fp-pk" aria-pressed="true" data-src="images/w05-loadouts-sm.webp" data-t="I Tried Every Mythic Loadout!" data-sub="Thumbnail · From $40 · Sample title">Loadouts</button>
+<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w18-entity-hunters-sm.webp" data-t="ENTITY HUNTERS" data-sub="Map key art · From $125 · Sample title">Entity Hunters</button>
+<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w10-heist-city-sm.webp" data-t="HEIST CITY" data-sub="Map key art · From $125 · Sample title">Heist City</button>
+<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w12-pirate-shop-sm.webp" data-t="Secret Pirate Shop Found!" data-sub="Thumbnail · From $40 · Sample title">Pirate Shop</button>
 </div>
 </div>
 </div>
@@ -3129,7 +3132,7 @@ a:hover{color:inherit}
 <div class="fp-mock dim" aria-hidden="true"><div class="fp-thumb"></div><div class="fp-meta"><i></i><span><b></b><small></small></span></div></div>
 <div class="fp-mock hero">
 <div class="fp-thumb"><img id="fpImg" src="images/w05-loadouts-sm.webp" alt="RikoDZN key art preview inside feed" loading="lazy" decoding="async"><span class="fp-badge mono">RikoDZN</span></div>
-<div class="fp-meta"><i class="fp-av"></i><span><strong id="fpTitle">I Tried Every Mythic Loadout!</strong><small id="fpSub" class="mono">Thumbnail · From $40 · 480K views</small></span></div>
+<div class="fp-meta"><i class="fp-av"></i><span><strong id="fpTitle">I Tried Every Mythic Loadout!</strong><small id="fpSub" class="mono">Thumbnail · From $40 · Sample title</small></span></div>
 </div>
 <div class="fp-mock dim" aria-hidden="true"><div class="fp-thumb"></div><div class="fp-meta"><i></i><span><b></b><small></small></span></div></div>
 <div class="fp-mock dim fp-m4" aria-hidden="true"><div class="fp-thumb"></div><div class="fp-meta"><i></i><span><b></b><small></small></span></div></div>
@@ -4789,6 +4792,11 @@ class Component extends DCLogic {
     this._lbSw = null;
     if (!s || e.pointerType === 'mouse') return;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    // A drag (pan or swipe) must not also count as a tap that toggles zoom.
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) this._lbDragT = Date.now();
+    // While zoomed in, a drag pans the image instead of changing pieces.
+    const vp = e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.lbx-vp') : null;
+    if (vp && vp.hasAttribute('data-zoom')) return;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - s.t < 800) this.lbGo(dx < 0 ? 1 : -1);
   }
   curInit() {
@@ -4850,11 +4858,18 @@ class Component extends DCLogic {
   }
   lbZoomToggle(e) {
     if (e) e.stopPropagation();
+    if (this._lbDragT && Date.now() - this._lbDragT < 350) return;
     const vp = document.querySelector('.lbx-vp');
     if (!vp) return;
     const on = vp.hasAttribute('data-zoom');
     if (on) this.lbResetZoom(document);
     else {
+      // Zoom in where the image was clicked/tapped (the Zoom button keeps the centre).
+      if (e && e.currentTarget === vp && typeof e.clientX === 'number') {
+        const r = vp.getBoundingClientRect();
+        vp.style.setProperty('--zx', Math.max(0, Math.min(100, ((e.clientX - r.left) / (r.width || 1)) * 100)).toFixed(1) + '%');
+        vp.style.setProperty('--zy', Math.max(0, Math.min(100, ((e.clientY - r.top) / (r.height || 1)) * 100)).toFixed(1) + '%');
+      }
       vp.setAttribute('data-zoom', '');
       const btn = document.querySelector('.lbx-zm');
       if (btn) btn.textContent = 'Reset 1×';
@@ -4871,7 +4886,8 @@ class Component extends DCLogic {
   }
   lbPanReset(e) {
     const vp = e && e.currentTarget;
-    if (!vp || !vp.hasAttribute('data-zoom')) return;
+    // On touch, pointerleave fires every time the finger lifts; keep the pan where it was.
+    if (!vp || !vp.hasAttribute('data-zoom') || (e.pointerType && e.pointerType !== 'mouse')) return;
     vp.style.setProperty('--zx', '50%');
     vp.style.setProperty('--zy', '50%');
   }

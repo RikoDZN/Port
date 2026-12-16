@@ -2882,6 +2882,24 @@ a:hover{color:inherit}
 .cta.cta-s{padding:clamp(72px,8vw,120px) 0 clamp(64px,7vw,104px)}
 .cta-s .cta-h{max-width:1000px;font-size:clamp(34px,5vw,76px);line-height:0.96}
 .cta-s .cta-row{margin-top:clamp(26px,3vw,40px)}
+
+/* Prices: usual delivery times, stated once above the menu. */
+.eta{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.5fr;margin:0 0 22px;border:1px solid rgba(255,255,255,0.13);border-radius:18px;background:linear-gradient(180deg,rgba(22,15,36,0.92),rgba(9,7,17,0.95));overflow:hidden}
+.eta dl{display:contents}
+.eta-h,.eta-c{margin:0;padding:20px 24px}
+.eta-c{border-left:1px solid rgba(255,255,255,0.09)}
+.eta-h b{display:block;font-family:Anybody,sans-serif;font-stretch:118%;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-0.015em;color:var(--ink)}
+.eta-h span{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.eta dt{font-size:13.5px;color:var(--mut)}
+.eta dd{margin:8px 0 0;width:fit-content;font-family:Anybody,sans-serif;font-stretch:120%;font-weight:800;font-size:clamp(22px,2.1vw,30px);line-height:1.05;letter-spacing:-0.02em;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eta-w dd{width:auto;font-family:Geist,system-ui,sans-serif;font-stretch:100%;font-weight:500;font-size:15px;line-height:1.45;letter-spacing:0;background:none;color:var(--ink)}
+@media (max-width:900px){
+  .eta{grid-template-columns:1fr 1fr}
+  .eta-h,.eta-w{grid-column:1 / -1}
+  .eta-h,.eta-c{padding:16px 18px}
+  .eta-c{border-left:0;border-top:1px solid rgba(255,255,255,0.09)}
+  .eta-c + .eta-c:not(.eta-w){border-left:1px solid rgba(255,255,255,0.09)}
+}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -3025,7 +3043,7 @@ a:hover{color:inherit}
 <div class="ch-ui">
 <p class="ch-n mono"><span class="ch-scroll-cue">Scroll through 4 categories ↓</span></p>
 <h2 class="ch-t" id="ch-a">Map<span>key art</span></h2>
-<p class="ch-d">The image players see first in Discover. Landscape and portrait key art, lobby backgrounds and update art for your island.</p>
+<p class="ch-d">The image players see first in Discover. Landscape and portrait key art, lobby backgrounds and update art for your island. Usually delivered in a week.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$125</b></p>
 <div class="ch-act"><a class="b b-a" href="#services" onClick="{{ ch.a.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
@@ -3040,7 +3058,7 @@ a:hover{color:inherit}
 <div class="ch-frame"><img class="ch-img" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View YouTube thumbnails example full size" onClick="{{ ch.b.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-b">YouTube<span>thumbnails</span></h2>
-<p class="ch-d">Thumbnails built to win the click, with A/B versions so you can test which one does.</p>
+<p class="ch-d">Thumbnails built to win the click, with A/B versions so you can test which one does. Usually delivered in 1–2 days.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$40</b></p>
 <div class="ch-act"><a class="b b-a" href="#services" onClick="{{ ch.b.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
@@ -3055,7 +3073,7 @@ a:hover{color:inherit}
 <div class="ch-frame"><img class="ch-img" src="images/w14-eclipse-lg.webp" alt="Eclipse wallpaper by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Wallpapers &amp; renders example full size" onClick="{{ ch.c.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-c">Wallpapers<span>&amp; renders</span></h2>
-<p class="ch-d">High-res wallpapers and 3D renders, starring your own skin or character, for desktop and phone.</p>
+<p class="ch-d">High-res wallpapers and 3D renders, starring your own skin or character, for desktop and phone. Usually delivered in a week.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$75</b></p>
 <div class="ch-act"><a class="b b-a" href="#services" onClick="{{ ch.c.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
@@ -3070,7 +3088,7 @@ a:hover{color:inherit}
 <div class="ch-frame"><img class="ch-img" src="images/w09-party-royale-lg.webp" alt="TQ4 Party Royale key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Launch kits example full size" onClick="{{ ch.d.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-d">Launch<span>kits</span></h2>
-<p class="ch-d">Matching key art, lobby, portrait and update art in one order, for a launch or a whole season.</p>
+<p class="ch-d">Matching key art, lobby, portrait and update art in one order, for a launch or a whole season. Bigger orders take longer, and you get a delivery date before I start.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$175</b></p>
 <div class="ch-act"><a class="b b-a" href="#services" onClick="{{ ch.d.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
@@ -3186,6 +3204,14 @@ a:hover{color:inherit}
 <h2 class="h2 rv-h"><span class="w"><span class="wi">The</span></span> <span class="w"><span class="wi" style="--wi: 1">menu</span></span></h2>
 </div>
 <p class="note rv">Prices start here, but they aren't fixed. Order in a few clicks on my Sky shop, or tell me your budget and we'll work something out.</p>
+</div>
+<div class="eta rv">
+<p class="eta-h"><b>Usual delivery</b><span>Need it sooner? Rush is in the add-ons below.</span></p>
+<dl>
+<div class="eta-c"><dt>Thumbnails</dt><dd>1–2 days</dd></div>
+<div class="eta-c"><dt>Key art &amp; wallpapers</dt><dd>1 week</dd></div>
+<div class="eta-c eta-w"><dt>Bundles &amp; plans</dt><dd>Longer. You get a delivery date before I start.</dd></div>
+</dl>
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
@@ -3337,7 +3363,7 @@ a:hover{color:inherit}
 <p class="note rv">Quick answers to what clients ask most. Anything else, just <a class="tl" href="mailto:dznriko061@gmail.com">email me</a>.</p>
 </div>
 <div class="fq-list rv-g">
-<details class="qa"><summary><span class="qa-q">How fast is turnaround?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Send everything up front and I can often deliver early. Need it sooner? Thumbnail rush is +$20 for 24 hours or +$35 for same day, key art rush is +$40 for 2 days or +$65 for 24 hours, and orders of $250 or more get 24-hour delivery free.</p></details>
+<details class="qa"><summary><span class="qa-q">How fast is turnaround?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Thumbnails usually take 1–2 days. Key art and wallpapers usually take a week. Bundles and plans take longer, and you get a delivery date before I start. Send everything up front and I can often deliver early. Need it sooner? Thumbnail rush is +$20 for 24 hours or +$35 for same day, key art rush is +$40 for 2 days or +$65 for 24 hours, and orders of $250 or more get rush free.</p></details>
 <details class="qa"><summary><span class="qa-q">How many revisions do I get?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">2 rounds of changes are included. A new concept or a new scene is priced as new work.</p></details>
 <details class="qa"><summary><span class="qa-q">What do "New scene" and "Your scene" mean?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New scene means I build it from scratch. Built from your scene means I reuse a scene I already made for you, so it costs less.</p></details>
 <details class="qa"><summary><span class="qa-q">What should I send you?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">The video or island title, the skins or characters you want, any references, and your deadline. More context means a stronger concept.</p></details>

@@ -632,7 +632,7 @@ a:hover{color:inherit}
 .g{margin:0;min-width:0}
 .g.big{grid-column:span 2;grid-row:span 2}
 .g.big.rt{grid-column:3 / span 2}
-.grid[data-f="key"] .g:not([data-c="key"]),.grid[data-f="thumb"] .g:not([data-c="thumb"]),.grid[data-f="render"] .g:not([data-c="render"]){display:none}
+.grid[data-f="key"] .g:not([data-c="key"]),.grid[data-f="lobby"] .g:not([data-c="lobby"]),.grid[data-f="thumb"] .g:not([data-c="thumb"]),.grid[data-f="render"] .g:not([data-c="render"]){display:none}
 .g-btn{position:relative;display:block;width:100%;aspect-ratio:16 / 9;margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#15131C;cursor:zoom-in;box-shadow:0 0 0 1px rgba(255,255,255,0.07);animation:gIn 0.5s var(--ease) backwards}
 .g.big .g-btn{aspect-ratio:auto;height:100%}
 .grid:not([data-f="all"]) .g.big{grid-column:auto;grid-row:auto}

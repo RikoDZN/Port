@@ -656,7 +656,7 @@ a:hover{color:inherit}
 .g{margin:0;min-width:0}
 .g.big{grid-column:span 2;grid-row:span 2}
 .g.big.rt{grid-column:3 / span 2}
-.grid[data-f="key"] .g:not([data-c="key"]),.grid[data-f="thumb"] .g:not([data-c="thumb"]),.grid[data-f="render"] .g:not([data-c="render"]){display:none}
+.grid[data-f="key"] .g:not([data-c="key"]),.grid[data-f="lobby"] .g:not([data-c="lobby"]),.grid[data-f="thumb"] .g:not([data-c="thumb"]),.grid[data-f="render"] .g:not([data-c="render"]){display:none}
 .g-btn{position:relative;display:block;width:100%;aspect-ratio:16 / 9;margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#15131C;cursor:zoom-in;box-shadow:0 0 0 1px rgba(255,255,255,0.07);animation:gIn 0.5s var(--ease) backwards}
 .g.big .g-btn{aspect-ratio:auto;height:100%}
 .grid:not([data-f="all"]) .g.big{grid-column:auto;grid-row:auto}
@@ -2911,7 +2911,7 @@ a:hover{color:inherit}
 <!-- LOAD-IN INTRO -->
 <div class="ld" aria-hidden="true">
 <div class="ld-bg"></div>
-<div class="ld-reel"><img src="images/w18-entity-hunters-sm.webp" alt=""><img src="images/w05-loadouts-sm.webp" alt=""><img src="images/w10-heist-city-sm.webp" alt=""><img src="images/w14-eclipse-sm.webp" alt=""></div>
+<div class="ld-reel"><img src="images/w18-entity-hunters-xs.webp" alt=""><img src="images/w05-loadouts-xs.webp" alt=""><img src="images/w24-aria-drop-xs.webp" alt=""><img src="images/w14-eclipse-xs.webp" alt=""></div>
 <div class="ld-burst"></div>
 <div class="ld-ring-fx"></div>
 <i class="ld-hair ld-hair-t"></i>
@@ -2997,7 +2997,7 @@ a:hover{color:inherit}
   <div class="shd-rm"><strong class="shd-rt">Entity Hunters</strong><span class="shd-rp mono">Map key art · From $125 · Negotiable</span></div>
   <div class="shd-ra"><button type="button" class="b b-g shd-inspect">Inspect</button><a class="b b-a" href="https://getskystudio.com/shop/riko">Order like this ↗</a></div>
 </div>
-<div class="shd-cue"><span class="shd-n mono"><b>18</b> pieces</span><span class="shd-sep">·</span><span class="shd-m mono">Drag strip or use arrows</span><a class="shd-all mono" href="#archive">Explore full archive →</a></div>
+<div class="shd-cue"><span class="shd-n mono"><b>{{ pcount }}</b> pieces</span><span class="shd-sep">·</span><span class="shd-m mono">Drag strip or use arrows</span><a class="shd-all mono" href="#archive">Explore full archive →</a></div>
 </div>
 </section>
 
@@ -3049,7 +3049,7 @@ a:hover{color:inherit}
 <div class="ch-act"><a class="b b-a" href="#services" onClick="{{ ch.a.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
 </div>
-<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.a.s0 }}" aria-label="Open Heist City"><img src="images/w10-heist-city-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Heist City</span></button><button type="button" class="ch-th" onClick="{{ ch.a.s1 }}" aria-label="Open TQ4 Party Royale"><img src="images/w09-party-royale-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">TQ4 Party Royale</span></button></div>
+<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.a.s0 }}" aria-label="Open Bfast Lobby"><img src="images/w26-bfast-lobby-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Bfast Lobby</span></button><button type="button" class="ch-th" onClick="{{ ch.a.s1 }}" aria-label="Open TQ4 Party Royale"><img src="images/w09-party-royale-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">TQ4 Party Royale</span></button></div>
 <div class="ch-bar t" aria-hidden="true"></div><div class="ch-bar b" aria-hidden="true"></div><div class="ch-cut" aria-hidden="true"></div>
 </div>
 </article>
@@ -3185,11 +3185,11 @@ a:hover{color:inherit}
 <div>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Every</span></span> <span class="w"><span class="wi" style="--wi: 1">piece</span></span></h2>
 </div>
-<div class="filt rv-g"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" class="fp {{ f.cls }}" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}<span class="mono">{{ f.n }}</span></button></sc-for></div>
+<div class="filt rv-g"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" class="fp {{ f.cls }}" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}<span class="mono">{{ f.n }}</span></button></sc-for></div>
 </div>
 <div class="grid-w" onMouseMove="{{ spot }}" onMouseLeave="{{ unspot }}">
 <div class="grid" data-f="{{ filt }}">
-<sc-for list="{{ archive }}" as="x" hint-placeholder-count="18"><figure class="g rv-i {{ x.size }}" data-c="{{ x.c }}"><button type="button" class="g-btn" onClick="{{ x.open }}" aria-label="{{ x.label }}"><img src="{{ x.src }}" alt="{{ x.alt }}" loading="lazy" decoding="async"><span class="g-cap"><span class="g-id mono">{{ x.id }}</span><span class="g-name">{{ x.name }}</span><span class="g-cat mono">{{ x.cat }}</span></span></button></figure></sc-for>
+<sc-for list="{{ archive }}" as="x" hint-placeholder-count="30"><figure class="g rv-i {{ x.size }}" data-c="{{ x.c }}"><button type="button" class="g-btn" onClick="{{ x.open }}" aria-label="{{ x.label }}"><img src="{{ x.src }}" alt="{{ x.alt }}" loading="lazy" decoding="async"><span class="g-cap"><span class="g-id mono">{{ x.id }}</span><span class="g-name">{{ x.name }}</span><span class="g-cat mono">{{ x.cat }}</span></span></button></figure></sc-for>
 </div>
 <div class="spot" aria-hidden="true"></div>
 </div>
@@ -3416,7 +3416,7 @@ a:hover{color:inherit}
 <a class="b b-g lbx-neg" href="mailto:dznriko061@gmail.com?subject={{ lb.subj }}">Name your budget</a>
 <a class="b b-a lbx-order" href="https://getskystudio.com/shop/riko">Order like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <button type="button" class="lbx-b" aria-label="Previous piece" onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<span class="lbx-pos mono">{{ lb.pos }} / 18</span>
+<span class="lbx-pos mono">{{ lb.pos }} / {{ lb.total }}</span>
 <button type="button" class="lbx-b" aria-label="Next piece" onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 <button type="button" class="lbx-b" aria-label="Close viewer" onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
@@ -3467,8 +3467,20 @@ class Component extends DCLogic {
       { id: '#015', name: 'Entity Hunters', cat: 'Map key art', c: 'key', sm: 'images/w18-entity-hunters-sm.webp', lg: 'images/w18-entity-hunters-lg.webp', alt: 'Map key art: survivors with a flashlight in a red-lit alley surrounded by shadowy creatures, with the title Entity Hunters Early Access' },
       { id: '#016', name: 'Sea Queen', cat: 'Wallpaper', c: 'render', sm: 'images/w13-sea-queen-sm.webp', lg: 'images/w13-sea-queen-lg.webp', alt: 'Wallpaper: a sea queen with glowing yellow eyes holding a trident, rising from the ocean under a full moon' },
       { id: '#017', name: 'Pirate Shop Access · Gold', cat: 'Thumbnail', c: 'thumb', sm: 'images/w06-pirate-gold-sm.webp', lg: 'images/w06-pirate-gold-lg.webp', alt: 'YouTube thumbnail: a silhouetted character standing in dark water in front of a glowing golden compass, with the text You found pirate shop access' },
-      { id: '#018', name: 'Duck Squad', cat: 'Key art', c: 'key', sm: 'images/w07-duck-sm.webp', lg: 'images/w07-duck-lg.webp', alt: 'Key art: a duck-headed character in sunglasses running across a meadow with a crowd of small floating companions' }
-    ];
+      { id: '#018', name: 'Duck Squad', cat: 'Key art', c: 'key', sm: 'images/w07-duck-sm.webp', lg: 'images/w07-duck-lg.webp', alt: 'Key art: a duck-headed character in sunglasses running across a meadow with a crowd of small floating companions' },
+      { id: '#019', name: '2 Hours of Fortnite to Sleep To', cat: 'Thumbnail', c: 'thumb', sm: 'images/w19-sleep-beach-sm.webp', lg: 'images/w19-sleep-beach-lg.webp', alt: 'YouTube thumbnail: a character asleep on a beach towel at sunset with a small purple dinosaur pet, beside a glowing gold treasure chest' },
+      { id: '#020', name: 'Frozen Jonesy', cat: '3D render', c: 'render', sm: 'images/w20-frozen-jonesy-sm.webp', lg: 'images/w20-frozen-jonesy-lg.webp', alt: '3D render: a close-up of a blond character lying on cracked ice, his face bruised and dusted with frost' },
+      { id: '#021', name: 'Hide & Seek · Night', cat: 'Thumbnail', c: 'thumb', sm: 'images/w21-hide-seek-night-sm.webp', lg: 'images/w21-hide-seek-night-lg.webp', alt: 'YouTube thumbnail: a character hiding in tall grass at night while four seekers search with a flashlight under the northern lights' },
+      { id: '#022', name: 'Hide & Seek · Bedroom', cat: 'Thumbnail', c: 'thumb', sm: 'images/w22-hide-seek-bedroom-sm.webp', lg: 'images/w22-hide-seek-bedroom-lg.webp', alt: 'YouTube thumbnail: a character hiding under a bed with a finger to his lips while a seeker walks past' },
+      { id: '#023', name: 'Relic Cat', cat: 'Thumbnail', c: 'thumb', sm: 'images/w23-relic-cat-sm.webp', lg: 'images/w23-relic-cat-lg.webp', alt: 'YouTube thumbnail: a creator holding a finger to his lips beside a golden statue in a library, with an arrow labelled Me' },
+      { id: '#024', name: 'Aria Droppin’ In', cat: 'Wallpaper', c: 'render', sm: 'images/w24-aria-drop-sm.webp', lg: 'images/w24-aria-drop-lg.webp', alt: 'Wallpaper: a red-haired character skydiving through streaks of blue, pink and orange light' },
+      { id: '#025', name: 'We Are in the Endgame', cat: 'Wallpaper', c: 'render', sm: 'images/w25-endgame-sm.webp', lg: 'images/w25-endgame-lg.webp', alt: 'Wallpaper: a blue-haired character standing in shallow water, looking up at a glowing golden compass emblem' },
+      { id: '#026', name: 'Bfast Lobby', cat: 'Lobby background', c: 'lobby', sm: 'images/w26-bfast-lobby-sm.webp', lg: 'images/w26-bfast-lobby-lg.webp', alt: 'Lobby background: two characters running up launch ramps on green hills at sunset, framed by trees' },
+      { id: '#027', name: 'Pillars Lobby', cat: 'Lobby background', c: 'lobby', sm: 'images/w27-pillars-lobby-sm.webp', lg: 'images/w27-pillars-lobby-lg.webp', alt: 'Lobby background: four cartoon characters standing on colourful pillars above the clouds' },
+      { id: '#028', name: 'Shad Lobby', cat: 'Lobby background', c: 'lobby', sm: 'images/w28-shad-lobby-sm.webp', lg: 'images/w28-shad-lobby-lg.webp', alt: 'Lobby background: a practice map at night with a character on a ramp, reset buttons and a weapon wall on a green grid floor' },
+      { id: '#029', name: 'Uait Lobby', cat: 'Lobby background', c: 'lobby', sm: 'images/w29-uait-lobby-sm.webp', lg: 'images/w29-uait-lobby-lg.webp', alt: 'Lobby background: colourful star boxes floating over a grassy field under a bright blue sky' },
+      { id: '#030', name: 'Frenzy 1v1 Lobby', cat: 'Lobby background', c: 'lobby', sm: 'images/w30-frenzy-lobby-sm.webp', lg: 'images/w30-frenzy-lobby-lg.webp', alt: 'Lobby background: a neon 1v1 map with stairs in front of glowing music, crosshair and game-speed panels' }
+    ].map((p) => Object.assign({ xs: p.sm.replace('-sm.webp', '-xs.webp') }, p));
   }
   services() {
     const list = [
@@ -3513,13 +3525,13 @@ class Component extends DCLogic {
       this._fx = {
         cv: this.cvOrder().map((idx, k) => ({ src: P[idx].sm, open: open(idx), load: (e) => this.cvImg(k, e) })),
         wk: this.wkList().map((idx, k) => ({ k: k, idx: idx, name: P[idx].name, src: (typeof window !== 'undefined' && window.innerWidth <= 760 ? P[idx].sm : P[idx].lg), sm: P[idx].sm, label: 'Show ' + P[idx].name, load: (e) => this.wkImg(k, e, 'lg'), smLoad: (e) => this.wkImg(k, e, 'sm'), go: () => this.wkGo(k) })),
-        arch: [4, 0, 1, 2, 3, 14, 7, 12, 17, 10, 15, 5, 6, 8, 9, 11, 13, 16].map((idx) => ({ id: P[idx].id, name: P[idx].name, cat: P[idx].cat, c: P[idx].c, src: P[idx].sm, alt: P[idx].alt, size: idx === 4 ? 'big' : (idx === 14 ? 'big rt' : ''), label: 'View ' + P[idx].name + ' full size', open: open(idx) })),
+        arch: [23, 0, 1, 28, 21, 14, 7, 2, 19, 26, 18, 12, 10, 15, 22, 25, 3, 17, 20, 27, 4, 5, 6, 29, 8, 24, 9, 11, 13, 16].map((idx) => ({ id: P[idx].id, name: P[idx].name, cat: P[idx].cat, c: P[idx].c, src: P[idx].sm, alt: P[idx].alt, size: ({ 23: 'big', 14: 'big rt', 18: 'big', 25: 'big rt', 4: 'big', 24: 'big rt' })[idx] || '', label: 'View ' + P[idx].name + ' full size', open: open(idx) })),
         svc: this.services()
       };
     }
     const F = this._fx;
     const filt = s.filt || 'all';
-    const filters = [['all', 'All'], ['key', 'Key art'], ['thumb', 'Thumbnails'], ['render', 'Renders & wallpapers']].map((f) => ({
+    const filters = [['all', 'All'], ['key', 'Key art'], ['lobby', 'Lobbies'], ['thumb', 'Thumbnails'], ['render', 'Renders & wallpapers']].map((f) => ({
       label: f[1],
       n: String(f[0] === 'all' ? P.length : P.filter((p) => p.c === f[0]).length).padStart(2, '0'),
       cls: filt === f[0] ? 'on' : '',
@@ -3548,17 +3560,17 @@ class Component extends DCLogic {
       const tb = (t) => () => this.setState({ tab: t });
       this._zx = {
         hw: [0, 1, 2, 3, 4, 5, 6].map((r) => {
-          const order = [15, 14, 4, 2, 9, 7, 0, 12, 3, 10, 17, 11, 1, 13, 6, 8, 16, 5];
-          const ids = order.map((_, k) => order[(k * 7 + r * 5) % order.length]).slice(0, 10);
-          const items = ids.concat(ids).map((id, k) => ({ src: P[id].sm, open: op(id), label: 'View ' + P[id].name + ' full size', tab: (r === 3 && k < ids.length) ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
+          const order = [15, 23, 14, 25, 2, 18, 9, 28, 7, 0, 24, 12, 26, 3, 21, 10, 29, 17, 19, 11, 27, 1, 22, 13, 6, 20, 8, 16, 4, 5];
+          const ids = order.map((_, k) => order[(k * 7 + r) % order.length]).slice(0, 10);
+          const items = ids.concat(ids).map((id, k) => ({ src: P[id].xs, open: op(id), label: 'View ' + P[id].name + ' full size', tab: (r === 3 && k < ids.length) ? '0' : '-1', cls: r === 3 && k === 0 ? 'hw-first' : '' }));
           return { cls: r % 2 ? 'rev' : '', sp: [78, 60, 88, 66, 82, 62, 74][r] + 's', items: items };
         }),
         shards: [
-          [14, '#FF4D5A'], [2, '#7C5CFF'], [7, '#38BDF8'], [3, '#FFB347'], [15, '#22D3EE'],
-          [9, '#FF3D68'], [10, '#A855F7'], [1, '#F59E0B'], [17, '#FACC15'], [0, '#FB923C'], [13, '#EC4899']
+          [14, '#FF4D5A'], [2, '#7C5CFF'], [7, '#38BDF8'], [18, '#FFB347'], [15, '#22D3EE'],
+          [9, '#FF3D68'], [10, '#A855F7'], [1, '#F59E0B'], [23, '#FF3D8B'], [0, '#FB923C'], [25, '#FACC15']
         ].map(([i, col]) => ({ name: P[i].name, cat: P[i].cat, src: P[i].sm, col: col, open: op(i) })),
         ch: {
-          a: { open: op(14), s0: op(4), s1: op(12), go: tb('map') },
+          a: { open: op(14), s0: op(25), s1: op(12), go: tb('map') },
           b: { open: op(2), s0: op(9), s1: op(6), go: tb('thumbs') },
           c: { open: op(0), s0: op(15), s1: op(10), go: tb('walls') },
           d: { open: op(12), s0: op(7), s1: op(17), go: tb('bundles') }
@@ -3621,14 +3633,15 @@ class Component extends DCLogic {
       showBF: Date.now() < new Date(2026, 11, 1).getTime(),
       navCls: (s.mini ? 'mini' : '') + (s.islOpen ? ' open' : ''),
       secLabel: s.sec || 'Intro',
+      pcount: String(P.length),
       islAria: s.islOpen ? 'true' : 'false',
       toggleIsl: () => this.setState({ islOpen: !(this.state && this.state.islOpen) }),
       closeIsl: () => { if (this.state && this.state.islOpen) this.setState({ islOpen: false }); },
       lb: {
         src: L.lg, alt: L.alt, id: L.id, name: L.name, cat: L.cat,
-        price: /thumb/i.test(L.cat) ? 'From $40 · Negotiable' : (/wall|render/i.test(L.cat) ? 'From $75 · Negotiable' : 'From $125 · Negotiable'),
+        price: /thumb/i.test(L.cat) ? 'From $40 · Negotiable' : (/wall|render|lobby/i.test(L.cat) ? 'From $75 · Negotiable' : 'From $125 · Negotiable'),
         subj: encodeURIComponent('Budget inquiry like: ' + L.name),
-        pos: String(li + 1).padStart(2, '0'), k: s.lbK ? 'ka' : 'kb'
+        pos: String(li + 1).padStart(2, '0'), total: String(P.length), k: s.lbK ? 'ka' : 'kb'
       },
       lbPrev: () => this.lbGo(-1),
       lbNext: () => this.lbGo(1),
@@ -5895,7 +5908,7 @@ class Component extends DCLogic {
           const rp = rd.querySelector('.shd-rp');
           const ix = rd.querySelector('.shd-idx');
           const catTxt = ct ? ct.textContent.trim() : 'Key art';
-          const priceTxt = /thumb/i.test(catTxt) ? 'From $40' : (/wall|render/i.test(catTxt) ? 'From $75' : 'From $125');
+          const priceTxt = /thumb/i.test(catTxt) ? 'From $40' : (/wall|render|lobby/i.test(catTxt) ? 'From $75' : 'From $125');
           if (rt && nm) rt.textContent = nm.textContent.trim();
           if (rp) rp.textContent = catTxt + ' · ' + priceTxt + ' · Negotiable';
           const pos = base.findIndex((b) => b.c === best);

@@ -15,6 +15,7 @@ const CARDS = [
   // it carries another game's logo, so it stays in the gallery only.
   { out: 'images/menu-key-art.webp', type: 'hero16x9', img: 'images/w18-entity-hunters-sm.webp', badge: '1920 × 1080 · DISCOVER', glow: '#FF4D5A' },
   { out: 'images/menu-portrait.webp', type: 'portrait', img: 'images/w07-duck-sm.webp', bg: 'images/w09-party-royale-sm.webp', badge: '1440 × 1920 · PORTRAIT', glow: '#00D4FF' },
+  { out: 'images/77e983-menu-lobby.webp', type: 'hero16x9', img: 'images/w26-bfast-lobby-sm.webp', badge: 'LOBBY BACKGROUND', glow: '#FFB547' },
   { out: 'images/menu-update-art.webp', type: 'hero16x9', img: 'images/w11-winter-zipline-sm.webp', badge: 'UPDATE · NEW SEASON', glow: '#5CA9FF' },
   { out: 'images/menu-banner.webp', type: 'banner', img: 'images/w09-party-royale-sm.webp', pos: '50% 14%', badge: 'WIDE DISCOVER BANNER', glow: '#C06CFF' },
   { out: 'images/menu-refresh.webp', type: 'hero16x9', img: 'images/w15-ruined-sm.webp', badge: 'YOUR SCENE · REFRESH', glow: '#B35CFF' },

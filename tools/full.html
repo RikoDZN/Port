@@ -2851,6 +2851,37 @@ a:hover{color:inherit}
   .fp-stage,.ab-art,.kit li.me,.filt .fp,.card-lnk.pri,.toast,.ld-orb-ring,.ld-sweep{animation:none !important}
   .v2.mo .lab.rv-t[data-in]{animation:none !important}
 }
+
+/* ===== V9 clean-up (Dec 16): fewer labels, one accent per page, short endings on Work/About, Order always visible ===== */
+
+/* Nav: when the island shrinks on Home it keeps the name and the Order button instead of a section label. */
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){width:300px !important;padding:0 8px 0 18px !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.isl-cta,.brand-t){display:inline-flex !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.isl-now,.isl-live){display:none !important}
+@media (max-width:980px){.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){width:min(360px,calc(100% - 24px)) !important}}
+
+/* Hero tagline: wraps in even lines on phones instead of leaving one word alone. */
+.hw-line{text-wrap:balance}
+
+/* Home statement: one sentence that wraps on its own at every width (was three forced lines). */
+.stmt-t{text-wrap:balance}
+.stmt-ln{overflow:visible}
+.v2.mo .stmt-w:not([data-in]) .stmt-ln > span{transform:translate3d(0,28px,0) !important;opacity:0}
+
+/* Home: less empty space between the strip and the statement. */
+.sec.stmt{padding-top:0}
+.shd{padding-bottom:clamp(40px,4.5vw,64px) !important}
+
+/* Small labels that stay are a touch larger so they read on phones. */
+.stat-l,.card-work,.card-note,.kit-r,.g-cat,.wk-hint,.hw-neg{font-size:11.5px}
+
+/* Prices: list titles are real headings now (were tiny pill labels). */
+.xbox-h{margin:0 0 12px;font-family:Anybody,sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(20px,1.7vw,24px);line-height:1.1;letter-spacing:-0.015em;color:var(--ink)}
+
+/* Work and About end with a short closing line; Home and Prices keep the full block. */
+.cta.cta-s{padding:clamp(72px,8vw,120px) 0 clamp(64px,7vw,104px)}
+.cta-s .cta-h{max-width:1000px;font-size:clamp(34px,5vw,76px);line-height:0.96}
+.cta-s .cta-row{margin-top:clamp(26px,3vw,40px)}
 </style>
 <style>body{margin:0;background:#07060A}</style>
 </head>
@@ -2893,11 +2924,9 @@ a:hover{color:inherit}
 </div>
 <div class="links">
 <a href="#make">Work</a>
-<a href="#archive">Archive</a>
-<a href="#services">Services</a>
+<a href="#services">Prices</a>
 <a href="#process">Process</a>
 <a href="#about">About</a>
-<a href="#faq">FAQ</a>
 </div>
 <div class="isl-end">
 <span class="isl-live mono" aria-hidden="true"><i></i>Open</span>
@@ -2907,11 +2936,9 @@ a:hover{color:inherit}
 </div>
 <div class="isl-menu">
 <a class="isl-link" href="#make" onClick="{{ closeIsl }}">Work</a>
-<a class="isl-link" href="#archive" onClick="{{ closeIsl }}">Archive</a>
-<a class="isl-link" href="#services" onClick="{{ closeIsl }}">Services</a>
+<a class="isl-link" href="#services" onClick="{{ closeIsl }}">Prices</a>
 <a class="isl-link" href="#process" onClick="{{ closeIsl }}">Process</a>
 <a class="isl-link" href="#about" onClick="{{ closeIsl }}">About</a>
-<a class="isl-link" href="#faq" onClick="{{ closeIsl }}">FAQ</a>
 </div>
 <span class="isl-prog" aria-hidden="true"></span>
 </nav>
@@ -2933,7 +2960,6 @@ a:hover{color:inherit}
 </div>
 <p class="hw-neg mono">Thumbnails from $40 · Map key art from $125 · Open to negotiation</p>
 </div>
-<p class="hw-foot mono" aria-hidden="true"><span>18 pieces</span><span>Map key art</span><span>Thumbnails</span><span>3D renders</span><span>Wallpapers</span></p>
 <i class="hw-cue" aria-hidden="true"></i>
 </section>
 
@@ -2961,10 +2987,9 @@ a:hover{color:inherit}
 <section class="sec stmt" data-md aria-label="What I do">
 <div class="kin-ribbon" aria-hidden="true"><div class="kin-track"><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span><span>Blender EEVEE</span><span>Map Key Art</span><span>YouTube Thumbnails</span><span>Custom Rigs</span><span>Photoshop Finish</span><span>Crowd Scatter</span><span>Skin Fusion</span></div></div>
 <div class="wrap" style="padding-top:clamp(42px,5vw,72px)">
-<p class="lab mono rv-t scr"><b>(01)</b> The work</p>
 <div class="stmt-grid">
 <div class="stmt-w rv">
-<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light &amp; render Fortnite and UEFN</span></span><span class="stmt-ln"><span style="--li:1">characters into <em>key art</em> that gets the click,</span></span><span class="stmt-ln"><span style="--li:2">for creators, map makers and studios.</span></span></p>
+<p class="stmt-t"><span class="stmt-ln"><span style="--li:0">I pose, light &amp; render Fortnite and UEFN characters into key art that gets the click, for creators, map makers and studios.</span></span></p>
 <p class="stmt-note mono">Advertised prices are starting points — tell me your budget, there's always room to negotiate.</p>
 <div class="stmt-act"><a class="b b-a" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
@@ -2998,7 +3023,7 @@ a:hover{color:inherit}
 <div class="ch-stage">
 <div class="ch-frame"><img class="ch-img" src="images/w18-entity-hunters-lg.webp" alt="Entity Hunters map key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Map key art example full size" onClick="{{ ch.a.open }}"></button></div>
 <div class="ch-ui">
-<p class="ch-n mono scr">Chapter <b>01</b> <span class="ch-scroll-cue">Scroll through 4 categories ↓</span></p>
+<p class="ch-n mono"><span class="ch-scroll-cue">Scroll through 4 categories ↓</span></p>
 <h2 class="ch-t" id="ch-a">Map<span>key art</span></h2>
 <p class="ch-d">The image players see first in Discover. Landscape and portrait key art, lobby backgrounds and update art for your island.</p>
 <div class="ch-row">
@@ -3014,7 +3039,6 @@ a:hover{color:inherit}
 <div class="ch-stage">
 <div class="ch-frame"><img class="ch-img" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View YouTube thumbnails example full size" onClick="{{ ch.b.open }}"></button></div>
 <div class="ch-ui">
-<p class="ch-n mono scr">Chapter <b>02</b></p>
 <h2 class="ch-t" id="ch-b">YouTube<span>thumbnails</span></h2>
 <p class="ch-d">Thumbnails built to win the click, with A/B versions so you can test which one does.</p>
 <div class="ch-row">
@@ -3030,7 +3054,6 @@ a:hover{color:inherit}
 <div class="ch-stage">
 <div class="ch-frame"><img class="ch-img" src="images/w14-eclipse-lg.webp" alt="Eclipse wallpaper by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Wallpapers &amp; renders example full size" onClick="{{ ch.c.open }}"></button></div>
 <div class="ch-ui">
-<p class="ch-n mono scr">Chapter <b>03</b></p>
 <h2 class="ch-t" id="ch-c">Wallpapers<span>&amp; renders</span></h2>
 <p class="ch-d">High-res wallpapers and 3D renders, starring your own skin or character, for desktop and phone.</p>
 <div class="ch-row">
@@ -3046,7 +3069,6 @@ a:hover{color:inherit}
 <div class="ch-stage">
 <div class="ch-frame"><img class="ch-img" src="images/w09-party-royale-lg.webp" alt="TQ4 Party Royale key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Launch kits example full size" onClick="{{ ch.d.open }}"></button></div>
 <div class="ch-ui">
-<p class="ch-n mono scr">Chapter <b>04</b></p>
 <h2 class="ch-t" id="ch-d">Launch<span>kits</span></h2>
 <p class="ch-d">Matching key art, lobby, portrait and update art in one order, for a launch or a whole season.</p>
 <div class="ch-row">
@@ -3070,8 +3092,7 @@ a:hover{color:inherit}
 <section id="work" class="sec wk {{ wkCls }}" aria-label="Selected work">
 <div class="wrap head">
 <div>
-<p class="lab mono rv-t scr"><b>(02)</b> Now showing</p>
-<h2 class="h2 rv-h"><span class="w"><span class="wi">Selected</span></span> <span class="w"><em class="wi" style="--wi: 1">work</em></span></h2>
+<h2 class="h2 rv-h"><span class="w"><span class="wi">Selected</span></span> <span class="w"><span class="wi" style="--wi: 1">work</span></span></h2>
 </div>
 <p class="note rv">Browse the key art, hold anywhere on a piece to zoom into the detail, or click to see it full size.</p>
 </div>
@@ -3112,8 +3133,7 @@ a:hover{color:inherit}
 <div class="wrap fp-wrap" id="feedPop">
 <div class="fp-head">
 <div>
-<p class="lab mono">Feed pop test</p>
-<h3 class="fp-h">See how it steals the <em>click.</em></h3>
+<h3 class="fp-h">See how it steals the click.</h3>
 </div>
 <div class="fp-ctrl">
 <div class="fp-modes" role="tablist" aria-label="Preview layout">
@@ -3124,7 +3144,7 @@ a:hover{color:inherit}
 <button type="button" class="fp-pk" aria-pressed="true" data-src="images/w05-loadouts-sm.webp" data-t="I Tried Every Mythic Loadout!" data-sub="Thumbnail · From $40 · Sample title">Loadouts</button>
 <button type="button" class="fp-pk" aria-pressed="false" data-src="images/w18-entity-hunters-sm.webp" data-t="ENTITY HUNTERS" data-sub="Map key art · From $125 · Sample title">Entity Hunters</button>
 <button type="button" class="fp-pk" aria-pressed="false" data-src="images/w10-heist-city-sm.webp" data-t="HEIST CITY" data-sub="Map key art · From $125 · Sample title">Heist City</button>
-<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w12-pirate-shop-sm.webp" data-t="Secret Pirate Shop Found!" data-sub="Thumbnail · From $40 · Sample title">Pirate Shop</button>
+<button type="button" class="fp-pk" aria-pressed="false" data-src="images/w01-pirate-day-sm.webp" data-t="Secret Pirate Shop Found!" data-sub="Thumbnail · From $40 · Sample title">Pirate Shop</button>
 </div>
 </div>
 </div>
@@ -3145,8 +3165,7 @@ a:hover{color:inherit}
 <div class="wrap">
 <div class="head">
 <div>
-<p class="lab mono rv-t scr"><b>(03)</b> Archive</p>
-<h2 class="h2 rv-h"><span class="w"><span class="wi">Every</span></span> <span class="w"><em class="wi" style="--wi: 1">piece</em></span></h2>
+<h2 class="h2 rv-h"><span class="w"><span class="wi">Every</span></span> <span class="w"><span class="wi" style="--wi: 1">piece</span></span></h2>
 </div>
 <div class="filt rv-g"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" class="fp {{ f.cls }}" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}<span class="mono">{{ f.n }}</span></button></sc-for></div>
 </div>
@@ -3164,18 +3183,17 @@ a:hover{color:inherit}
 <div class="wrap">
 <div class="head">
 <div>
-<p class="lab mono rv-t scr"><b>(04)</b> Services</p>
-<h2 class="h2 rv-h"><span class="w"><span class="wi">The</span></span> <span class="w"><em class="wi" style="--wi: 1">menu</em></span></h2>
+<h2 class="h2 rv-h"><span class="w"><span class="wi">The</span></span> <span class="w"><span class="wi" style="--wi: 1">menu</span></span></h2>
 </div>
 <p class="note rv">Prices start here, but they aren't fixed. Order in a few clicks on my Sky shop, or tell me your budget and we'll work something out.</p>
 </div>
 <div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
-<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Price open to your budget — just ask</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Negotiate budget</a></div></div></article></sc-for>
+<sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Price open to your budget — just ask</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Name your budget</a></div></div></article></sc-for>
 </div>
 <div class="xtra">
 <div class="xbox rv">
-<p class="lab mono rv-t scr">Add-ons &amp; rush</p>
+<h3 class="xbox-h">Add-ons &amp; rush</h3>
 <ul class="xl rv-g">
 <li><span class="xl-n">A/B thumbnail</span><span class="xl-d">A second, different thumbnail design to test which gets more clicks.</span><span class="xl-p">+$25</span></li>
 <li><span class="xl-n">A/B key art</span><span class="xl-d">A second, different key art design to test.</span><span class="xl-p">+$60</span></li>
@@ -3186,7 +3204,7 @@ a:hover{color:inherit}
 </ul>
 </div>
 <div class="xbox rv" style="--d: 120ms">
-<p class="lab mono rv-t scr" style="--d: 120ms">Deals</p>
+<h3 class="xbox-h">Deals</h3>
 <ul class="xl rv-g">
 <li><span class="xl-n">First thumbnail</span><span class="xl-d">A free A/B version on your first thumbnail order.</span><span class="xl-p">Free</span></li>
 <li><span class="xl-n">First map order</span><span class="xl-d">A free alternate version on your first key art.</span><span class="xl-p">Free</span></li>
@@ -3199,13 +3217,11 @@ a:hover{color:inherit}
 </div>
 <aside class="bud rv" aria-label="Working with your budget">
 <div class="bud-t">
-<p class="lab mono rv-t scr">Tight budget?</p>
-<h3 class="bud-h">Tell me your budget. <em>Let&#39;s talk.</em></h3>
+<h3 class="bud-h">Tell me your budget. Let&#39;s talk.</h3>
 <p class="bud-d">Every price on this page is a starting point, not a wall. Tell me what you need and what you can spend, and we&#39;ll negotiate something that works for both of us.</p>
 </div>
 <div class="bud-act">
-<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Send me your budget</a>
-<a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Message me on Sky</a>
+<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Name your budget</a>
 </div>
 <div class="bud-build" aria-label="Quick ballpark budget builder">
 <p class="mono" style="margin:0;color:rgba(8,6,12,0.78)">Quick ballpark builder — tap what you need:</p>
@@ -3228,14 +3244,10 @@ a:hover{color:inherit}
 </div>
 <div class="bud-foot-row">
 <p class="bud-est">Pick items above to build a ballpark — every price stays negotiable.</p>
-<button type="button" class="b b-a bud-copy">Copy brief for Sky / Discord</button>
+<button type="button" class="b b-a bud-copy">Copy brief</button>
 </div>
 </div>
 </aside>
-<div class="svc-cta rv">
-<a class="b b-a mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<p class="note">New clients pay 50% upfront. Bigger projects are quoted in chat first, and every price is open to talk.</p>
-</div>
 </div>
 </section>
 
@@ -3243,8 +3255,7 @@ a:hover{color:inherit}
 <section id="process" class="sec proc" aria-label="Process">
 <div class="wrap head">
 <div>
-<p class="lab mono rv-t scr"><b>(05)</b> Process</p>
-<h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><em class="wi" style="--wi: 2">passes</em></span></h2>
+<h2 class="h2 rv-h"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi" style="--wi: 1">in</span></span> <span class="w"><span class="wi" style="--wi: 2">passes</span></span></h2>
 </div>
 <p class="note rv">Scrub through all four passes in the 3D studio stage — from Blender rigging &amp; lighting to Crowd Scatter and Photoshop finish.</p>
 </div>
@@ -3279,7 +3290,6 @@ a:hover{color:inherit}
 <img class="proc-stage-img" id="procStageImg" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" decoding="async">
 <div class="proc-grid-ov" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="safe"></i></div>
 <div class="proc-hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-<span class="proc-cam-tag mono" id="procCamTag">CAM · PASS 01 / 04</span>
 </div>
 <div class="proc-imax-overlay">
 <div class="proc-imax-copy">
@@ -3304,7 +3314,6 @@ a:hover{color:inherit}
 <div class="wrap ab">
 <figure class="ab-art rv-i"><img src="images/w13-sea-queen-lg.webp" alt="Wallpaper: a sea queen with glowing yellow eyes holding a trident, rising from the ocean under a full moon" loading="lazy" decoding="async"><figcaption class="mono">Sea Queen · wallpaper</figcaption></figure>
 <div class="ab-copy">
-<p class="lab mono rv-t scr"><b>(06)</b> About</p>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Hi,</span></span> <span class="w"><span class="wi" style="--wi: 1">I'm</span></span> <span class="w"><em class="wi" style="--wi: 2">Riko.</em></span></h2>
 <p class="ab-lead rv" style="--d: 200ms">I'm a freelance key art artist. I make thumbnails, UEFN key art, lobby backgrounds and 3D renders built to win the click, the play and the follow.</p>
 <p class="ab-p rv" style="--d: 300ms">Scenes are built in Blender: rigging, posing, lighting and the final render in EEVEE. Text, glow and colour are finished in Photoshop. I also build my own tools: Crowd Scatter fills a scene with crowds that wrap around the hero, and Skin Fusion merges parts of different characters into one rigged, poseable custom character.</p>
@@ -3324,19 +3333,17 @@ a:hover{color:inherit}
 <section id="faq" class="sec faq" aria-label="Questions">
 <div class="wrap fq">
 <div class="fq-head">
-<p class="lab mono rv-t scr"><b>(07)</b> FAQ</p>
-<h2 class="h2 rv-h"><span class="w"><span class="wi">Before</span></span> <span class="w"><span class="wi" style="--wi: 1">you</span></span> <span class="w"><em class="wi" style="--wi: 2">order</em></span></h2>
+<h2 class="h2 rv-h"><span class="w"><span class="wi">Before</span></span> <span class="w"><span class="wi" style="--wi: 1">you</span></span> <span class="w"><span class="wi" style="--wi: 2">order</span></span></h2>
 <p class="note rv">Quick answers to what clients ask most. Anything else, just <a class="tl" href="mailto:dznriko061@gmail.com">email me</a>.</p>
 </div>
 <div class="fq-list rv-g">
-<details class="qa"><summary><span class="qa-n mono">01</span><span class="qa-q">How fast is turnaround?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Send everything up front and I can often deliver early. Need it sooner? Thumbnail rush is +$20 for 24 hours or +$35 for same day, key art rush is +$40 for 2 days or +$65 for 24 hours, and orders of $250 or more get 24-hour delivery free.</p></details>
-<details class="qa"><summary><span class="qa-n mono">02</span><span class="qa-q">How many revisions do I get?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">2 rounds of changes are included. A new concept or a new scene is priced as new work.</p></details>
-<details class="qa"><summary><span class="qa-n mono">03</span><span class="qa-q">What do "New scene" and "Your scene" mean?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New scene means I build it from scratch. Built from your scene means I reuse a scene I already made for you, so it costs less.</p></details>
-<details class="qa"><summary><span class="qa-n mono">04</span><span class="qa-q">What should I send you?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">The video or island title, the skins or characters you want, any references, and your deadline. More context means a stronger concept.</p></details>
-<details class="qa"><summary><span class="qa-n mono">05</span><span class="qa-q">Can you make a custom character?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes. With Skin Fusion, my own Blender add-on, I can combine parts of different characters into one custom character that's fully rigged and ready to pose.</p></details>
-<details class="qa"><summary><span class="qa-n mono">06</span><span class="qa-q">How does payment work?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New clients pay 50% upfront. Order from my Sky shop, or message me for a custom quote.</p></details>
-<details class="qa"><summary><span class="qa-n mono">07</span><span class="qa-q">Can you work with my budget?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes, always. My prices are starting points, not fixed. Tell me your budget and what you need, and we&#39;ll negotiate something that works for both of us. Just <a class="tl" href="mailto:dznriko061@gmail.com?subject=My%20budget">email me</a> or message me on Sky.</p></details>
-<div class="faq-foot"><p>Still have a question or want a custom quote?</p><a class="b b-a" style="min-height:42px;padding:0 20px;font-size:12px" href="mailto:dznriko061@gmail.com?subject=Custom%20question">Email me directly ↗</a></div>
+<details class="qa"><summary><span class="qa-q">How fast is turnaround?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Send everything up front and I can often deliver early. Need it sooner? Thumbnail rush is +$20 for 24 hours or +$35 for same day, key art rush is +$40 for 2 days or +$65 for 24 hours, and orders of $250 or more get 24-hour delivery free.</p></details>
+<details class="qa"><summary><span class="qa-q">How many revisions do I get?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">2 rounds of changes are included. A new concept or a new scene is priced as new work.</p></details>
+<details class="qa"><summary><span class="qa-q">What do "New scene" and "Your scene" mean?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New scene means I build it from scratch. Built from your scene means I reuse a scene I already made for you, so it costs less.</p></details>
+<details class="qa"><summary><span class="qa-q">What should I send you?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">The video or island title, the skins or characters you want, any references, and your deadline. More context means a stronger concept.</p></details>
+<details class="qa"><summary><span class="qa-q">Can you make a custom character?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes. With Skin Fusion, my own Blender add-on, I can combine parts of different characters into one custom character that's fully rigged and ready to pose.</p></details>
+<details class="qa"><summary><span class="qa-q">How does payment work?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">New clients pay 50% upfront. Order from my Sky shop, or message me for a custom quote.</p></details>
+<details class="qa"><summary><span class="qa-q">Can you work with my budget?</span><span class="qa-x" aria-hidden="true"></span></summary><p class="qa-a">Yes, always. My prices are starting points, not fixed. Tell me your budget and what you need, and we&#39;ll negotiate something that works for both of us. Just <a class="tl" href="mailto:dznriko061@gmail.com?subject=My%20budget">email me</a> or message me on Sky.</p></details>
 </div>
 </div>
 </section>
@@ -3346,15 +3353,14 @@ a:hover{color:inherit}
 <div class="cta-arc" aria-hidden="true"></div>
 <div class="emb" aria-hidden="true"><i style="--x: 4%; --s: 4px; --t: 14s; --dl: -3s; --dx: 22px"></i><i style="--x: 19%; --s: 5px; --t: 16s; --dl: -6s; --dx: 18px"></i><i style="--x: 37%; --s: 4px; --t: 15s; --dl: -1s; --dx: 14px; --o: 0.6"></i><i style="--x: 58%; --s: 5px; --t: 17s; --dl: -12s; --dx: 20px"></i><i style="--x: 76%; --s: 4px; --t: 14s; --dl: -9s; --dx: 16px"></i><i style="--x: 93%; --s: 5px; --t: 16s; --dl: -13s; --dx: -12px"></i></div>
 <div class="wrap">
-<p class="lab mono rv-t scr"><b>(08)</b> Ready when you are</p>
 <h2 class="cta-h rv-h"><span class="w"><span class="wi">Give</span></span> <span class="w"><span class="wi" style="--wi: 1">your</span></span> <span class="w"><span class="wi" style="--wi: 2">map</span></span> <span class="w"><span class="wi" style="--wi: 3">the</span></span> <span class="w"><span class="wi" style="--wi: 4">art</span></span> <span class="w"><span class="wi" style="--wi: 5">it</span></span> <span class="w"><em class="wi" style="--wi: 6">deserves.</em></span></h2>
 <div class="cta-row rv-g">
 <a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 <a class="b b-g b-xl mag" href="#services" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See prices</a>
 </div>
 <div class="q2">
-<article class="qc rv"><p class="lab mono rv-t scr">Creators</p><h3>Solo queue</h3><p class="qc-d">Thumbnails from $40, map key art from $125. Pick an item or a plan in my Sky shop and order in a few clicks. On a budget? Tell me and we&#39;ll work it out.</p><a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Open the shop</a></article>
-<article class="qc rv" style="--d: 120ms"><p class="lab mono rv-t scr">Studios &amp; map teams</p><h3>Squad queue</h3><p class="qc-d">Island kits from $239, the Season Pack and the monthly plan. Bigger projects are quoted in chat before I start.</p><div class="qc-acts"><a class="b b-g mag" href="mailto:dznriko061@gmail.com" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg>dznriko061@gmail.com</a><button type="button" class="b b-g copy-em" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy</button></div></article>
+<article class="qc rv"><h3>Solo queue</h3><p class="qc-d">For creators. Thumbnails from $40, map key art from $125. Pick an item or a plan in my Sky shop and order in a few clicks. On a budget? Tell me and we&#39;ll work it out.</p><a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky</a></article>
+<article class="qc rv" style="--d: 120ms"><h3>Squad queue</h3><p class="qc-d">For studios and map teams. Island kits from $239, the Season Pack and the monthly plan. Bigger projects are quoted in chat before I start.</p><div class="qc-acts"><a class="b b-g mag" href="mailto:dznriko061@gmail.com" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg>dznriko061@gmail.com</a><button type="button" class="b b-g copy-em" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy</button></div></article>
 </div>
 </div>
 </section>
@@ -5311,7 +5317,7 @@ class Component extends DCLogic {
         const body = picked.length
           ? 'Hi Riko! Looking to commission: ' + names + ' (ballpark from $' + sum + '). Target budget: ' + range + '. Deadline / details: '
           : 'Hi Riko! I would like to discuss a Fortnite/UEFN key art or thumbnail commission. Target budget: ' + range + '.';
-        this.copyText(body, 'Brief copied — paste into Sky or Discord!');
+        this.copyText(body, 'Brief copied. Paste it into Sky chat or an email.');
       });
     }
   }

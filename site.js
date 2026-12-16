@@ -1908,7 +1908,7 @@ class Component extends DCLogic {
         const body = picked.length
           ? 'Hi Riko! Looking to commission: ' + names + ' (ballpark from $' + sum + '). Target budget: ' + range + '. Deadline / details: '
           : 'Hi Riko! I would like to discuss a Fortnite/UEFN key art or thumbnail commission. Target budget: ' + range + '.';
-        this.copyText(body, 'Brief copied — paste into Sky or Discord!');
+        this.copyText(body, 'Brief copied. Paste it into Sky chat or an email.');
       });
     }
   }

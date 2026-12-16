@@ -2827,4 +2827,35 @@ a:hover{color:inherit}
   .fp-stage,.ab-art,.kit li.me,.filt .fp,.card-lnk.pri,.toast,.ld-orb-ring,.ld-sweep{animation:none !important}
   .v2.mo .lab.rv-t[data-in]{animation:none !important}
 }
+
+/* ===== V9 clean-up (Dec 16): fewer labels, one accent per page, short endings on Work/About, Order always visible ===== */
+
+/* Nav: when the island shrinks on Home it keeps the name and the Order button instead of a section label. */
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){width:300px !important;padding:0 8px 0 18px !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.isl-cta,.brand-t){display:inline-flex !important}
+.nav.mini:not(.open) .isl:not(:hover):not(:focus-within) :is(.isl-now,.isl-live){display:none !important}
+@media (max-width:980px){.nav.mini:not(.open) .isl:not(:hover):not(:focus-within){width:min(360px,calc(100% - 24px)) !important}}
+
+/* Hero tagline: wraps in even lines on phones instead of leaving one word alone. */
+.hw-line{text-wrap:balance}
+
+/* Home statement: one sentence that wraps on its own at every width (was three forced lines). */
+.stmt-t{text-wrap:balance}
+.stmt-ln{overflow:visible}
+.v2.mo .stmt-w:not([data-in]) .stmt-ln > span{transform:translate3d(0,28px,0) !important;opacity:0}
+
+/* Home: less empty space between the strip and the statement. */
+.sec.stmt{padding-top:0}
+.shd{padding-bottom:clamp(40px,4.5vw,64px) !important}
+
+/* Small labels that stay are a touch larger so they read on phones. */
+.stat-l,.card-work,.card-note,.kit-r,.g-cat,.wk-hint,.hw-neg{font-size:11.5px}
+
+/* Prices: list titles are real headings now (were tiny pill labels). */
+.xbox-h{margin:0 0 12px;font-family:Anybody,sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(20px,1.7vw,24px);line-height:1.1;letter-spacing:-0.015em;color:var(--ink)}
+
+/* Work and About end with a short closing line; Home and Prices keep the full block. */
+.cta.cta-s{padding:clamp(72px,8vw,120px) 0 clamp(64px,7vw,104px)}
+.cta-s .cta-h{max-width:1000px;font-size:clamp(34px,5vw,76px);line-height:0.96}
+.cta-s .cta-row{margin-top:clamp(26px,3vw,40px)}
 .cnt.cnt-js::after{content:none}

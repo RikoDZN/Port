@@ -124,18 +124,25 @@ PAGES = {
     },
     'work.html': {
         'keep': ['make', 'tapes', 'work', 'archive', 'contact'],
+        'short_end': 'Want art like this?',
         'title': 'Work',
         'url': BASE_URL + 'work.html',
         'description': 'Portfolio of Fortnite and UEFN key art, thumbnails, lobby art and 3D renders by RikoDZN — posed, lit and rendered in Blender (EEVEE) and finished in Photoshop.',
     },
     'prices.html': {
         'keep': ['services', 'faq', 'contact'],
+        # "See prices" would point at this same page, so the second button here is the budget email.
+        'swap': [(
+            '<a class="b b-g b-xl mag" href="#services" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See prices</a>',
+            '<a class="b b-g b-xl mag" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Name your budget</a>',
+        )],
         'title': 'Prices',
         'url': BASE_URL + 'prices.html',
         'description': 'Pricing for Fortnite and UEFN thumbnails (from $40), map key art (from $125), packs and add-ons by RikoDZN. Starting prices are negotiable — share your budget.',
     },
     'about.html': {
         'keep': ['process', 'about', 'contact'],
+        'short_end': 'Ready to start a piece?',
         'title': 'About',
         'url': BASE_URL + 'about.html',
         'description': 'How RikoDZN creates Fortnite and UEFN key art in Blender (EEVEE) and Photoshop, plus project process and contact details.',
@@ -146,6 +153,25 @@ HOME_OF = {
     'services': 'prices.html', 'faq': 'prices.html', 'process': 'about.html', 'about': 'about.html',
     'contact': None,
 }
+
+
+def short_end(t, heading):
+    """Home and Prices keep the full closing block. Other pages get a short one:
+    a one-line heading and the two buttons, without the Solo/Squad cards."""
+    a, b = block(t, MARK['contact'])
+    sec = t[a:b]
+    qa, qb = block(sec, '<div class="q2">')
+    sec = sec[:qa] + sec[qb:]
+    ha, hb = block(sec, '<h2 class="cta-h')
+    words = ' '.join(
+        f'<span class="w"><span class="wi" style="--wi: {k}">{w}</span></span>' for k, w in enumerate(heading.split())
+    )
+    sec = sec[:ha] + f'<h2 class="cta-h rv-h">{words}</h2>' + sec[hb:]
+    if sec.count('class="sec cta"') != 1:
+        raise ValueError('short_end: closing section class not found')
+    sec = sec.replace('class="sec cta"', 'class="sec cta cta-s"')
+    return t[:a] + sec + t[b:]
+
 
 page_ids = {}
 page_html = {}
@@ -161,6 +187,12 @@ for page, cfg in PAGES.items():
     spans = sorted((block(t, MARK[k]) for k in drop), reverse=True)
     for a, b in spans:
         t = t[:a] + t[b:]
+    for old, new in cfg.get('swap', []):
+        if t.count(old) != 1:
+            raise ValueError(f'{page}: swap target expected once, found {t.count(old)}: {old[:60]}')
+        t = t.replace(old, new)
+    if cfg.get('short_end'):
+        t = short_end(t, cfg['short_end'])
     present = set(re.findall(r'id="([a-z0-9-]+)"', t))
     page_ids[page] = present
 

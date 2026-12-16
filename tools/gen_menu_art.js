@@ -11,11 +11,12 @@ const BASE = 'http://127.0.0.1:8000';
 const ROOT = path.resolve(__dirname, '..');
 
 const CARDS = [
-  // MAP ART (rotated pieces so neighbors never repeat)
+  // MAP ART (rotated pieces so neighbors never repeat). Heist City is kept off the Prices cards on purpose:
+  // it carries another game's logo, so it stays in the gallery only.
   { out: 'images/menu-key-art.webp', type: 'hero16x9', img: 'images/w18-entity-hunters-sm.webp', badge: '1920 × 1080 · DISCOVER', glow: '#FF4D5A' },
   { out: 'images/menu-portrait.webp', type: 'portrait', img: 'images/w07-duck-sm.webp', bg: 'images/w09-party-royale-sm.webp', badge: '1440 × 1920 · PORTRAIT', glow: '#00D4FF' },
   { out: 'images/menu-update-art.webp', type: 'hero16x9', img: 'images/w11-winter-zipline-sm.webp', badge: 'UPDATE · NEW SEASON', glow: '#5CA9FF' },
-  { out: 'images/menu-banner.webp', type: 'banner', img: 'images/w10-heist-city-sm.webp', badge: 'WIDE DISCOVER BANNER', glow: '#C06CFF' },
+  { out: 'images/menu-banner.webp', type: 'banner', img: 'images/w09-party-royale-sm.webp', pos: '50% 14%', badge: 'WIDE DISCOVER BANNER', glow: '#C06CFF' },
   { out: 'images/menu-refresh.webp', type: 'hero16x9', img: 'images/w15-ruined-sm.webp', badge: 'YOUR SCENE · REFRESH', glow: '#B35CFF' },
 
   // THUMBNAILS
@@ -26,10 +27,10 @@ const CARDS = [
 
   // BUNDLES
   { out: 'images/379c20-menu-keyart-lobby.webp', type: 'kit', imgs: ['images/w09-party-royale-sm.webp', 'images/w14-eclipse-sm.webp', 'images/w11-winter-zipline-sm.webp'], badge: 'KEY ART + LOBBY', glow: '#FFB547' },
-  { out: 'images/menu-asset-pack.webp', type: 'kit', imgs: ['images/w10-heist-city-sm.webp', 'images/w07-duck-sm.webp', 'images/w18-entity-hunters-sm.webp'], badge: '4-FILE ISLAND PACK', glow: '#FF5C8A' },
+  { out: 'images/menu-asset-pack.webp', type: 'kit', imgs: ['images/w11-winter-zipline-sm.webp', 'images/w07-duck-sm.webp', 'images/w18-entity-hunters-sm.webp'], badge: '4-FILE ISLAND PACK', glow: '#FF5C8A' },
   { out: 'images/menu-discover-pack.webp', type: 'ab', imgs: ['images/w13-sea-queen-sm.webp', 'images/w03-crowd-sm.webp'], badge: 'KEY ART + BANNER', glow: '#5CA9FF' },
   { out: 'images/8c51fe-menu-launch-kit.webp', type: 'kit', imgs: ['images/w18-entity-hunters-sm.webp', 'images/w14-eclipse-sm.webp', 'images/w13-sea-queen-sm.webp'], badge: 'LAUNCH KIT · FREE 2-DAY RUSH', glow: '#FF5C8A' },
-  { out: 'images/9846cc-menu-ab-pack.webp', type: 'ab', imgs: ['images/w11-winter-zipline-sm.webp', 'images/w10-heist-city-sm.webp'], badge: '2× KEY ART A/B + FREE PORTRAITS', glow: '#9B5CFF' },
+  { out: 'images/9846cc-menu-ab-pack.webp', type: 'ab', imgs: ['images/w11-winter-zipline-sm.webp', 'images/w14-eclipse-sm.webp'], badge: '2× KEY ART A/B + FREE PORTRAITS', glow: '#9B5CFF' },
   { out: 'images/cef550-menu-full-kit.webp', type: 'fan3', imgs: ['images/w09-party-royale-sm.webp', 'images/w18-entity-hunters-sm.webp', 'images/w07-duck-sm.webp'], badge: '8 MATCHING PIECES', glow: '#FFB547' },
 
   // WALLPAPERS
@@ -37,13 +38,13 @@ const CARDS = [
   { out: 'images/menu-wall-character.webp', type: 'hero16x9', img: 'images/w14-eclipse-sm.webp', badge: 'CUSTOM CHARACTER', glow: '#C06CFF' },
   { out: 'images/menu-wall-duo.webp', type: 'devices', imgs: ['images/w13-sea-queen-sm.webp', 'images/w14-eclipse-sm.webp'], badge: 'DESKTOP + 9:16 MOBILE', glow: '#FF5C8A' },
   { out: 'images/menu-wall-set.webp', type: 'devices', imgs: ['images/w11-winter-zipline-sm.webp', 'images/w07-duck-sm.webp'], badge: 'PC · PHONE · LOCK SCREEN', glow: '#5CA9FF' },
-  { out: 'images/menu-wall-pack.webp', type: 'fan3', imgs: ['images/w13-sea-queen-sm.webp', 'images/w10-heist-city-sm.webp', 'images/w15-ruined-sm.webp'], badge: '3-COLOR COMMUNITY PACK', glow: '#9B5CFF' },
+  { out: 'images/menu-wall-pack.webp', type: 'fan3', imgs: ['images/w13-sea-queen-sm.webp', 'images/w14-eclipse-sm.webp', 'images/w15-ruined-sm.webp'], badge: '3-COLOR COMMUNITY PACK', glow: '#9B5CFF' },
 
   // PLANS
   { out: 'images/menu-creator-pack.webp', type: 'fan3', imgs: ['images/w01-pirate-day-sm.webp', 'images/w05-loadouts-sm.webp', 'images/w16-clutch-iq-sm.webp'], badge: '4 THUMBS + 1 A/B', glow: '#FFB547' },
   { out: 'images/menu-monthly.webp', type: 'monthly', imgs: ['images/w04-best30-sm.webp', 'images/w12-new-items-sm.webp', 'images/w08-hide-seek-sm.webp', 'images/w02-treasure-secret-sm.webp'], badge: 'EVERY MONTH · PRIORITY', glow: '#FF5C8A' },
   { out: 'images/menu-update-pass.webp', type: 'fan3', imgs: ['images/w15-ruined-sm.webp', 'images/w11-winter-zipline-sm.webp', 'images/w17-showtime-sm.webp'], badge: '3× PREPAID UPDATES', glow: '#9B5CFF' },
-  { out: 'images/a7cbd6-menu-season.webp', type: 'monthly', imgs: ['images/w18-entity-hunters-sm.webp', 'images/w09-party-royale-sm.webp', 'images/w10-heist-city-sm.webp', 'images/w07-duck-sm.webp'], badge: '16-PIECE FULL SEASON', glow: '#FFB547' },
+  { out: 'images/a7cbd6-menu-season.webp', type: 'monthly', imgs: ['images/w18-entity-hunters-sm.webp', 'images/w09-party-royale-sm.webp', 'images/w14-eclipse-sm.webp', 'images/w07-duck-sm.webp'], badge: '16-PIECE FULL SEASON', glow: '#FFB547' },
 
   // CLEAN LOBBY SAMPLE (saved outside repo so Riko can compare before replacing 77e983-menu-lobby.webp)
   { out: '../Port-design/menu-samples/lobby-clean.webp', type: 'lobby', img: 'images/w11-winter-zipline-sm.webp', badge: 'CLEAN LOBBY FRAME SAMPLE', glow: '#5CA9FF' }
@@ -60,8 +61,8 @@ function cardHTML(c) {
       <div class="refl hero-refl"><img src="${BASE}/${c.img}"></div>`;
   } else if (c.type === 'banner') {
     body = `
-      <div class="slab banner-slab"><img src="${BASE}/${c.img}"></div>
-      <div class="refl banner-refl"><img src="${BASE}/${c.img}"></div>`;
+      <div class="slab banner-slab"><img src="${BASE}/${c.img}" style="object-position:${c.pos || '50% 50%'}"></div>
+      <div class="refl banner-refl"><img src="${BASE}/${c.img}" style="object-position:${c.pos || '50% 50%'}"></div>`;
   } else if (c.type === 'portrait') {
     body = `
       <div class="slab bg-wide"><img src="${BASE}/${c.bg}"></div>

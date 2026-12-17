@@ -757,6 +757,7 @@
 :where(html[data-theme="gold"]) .skip{background:var(--ink);color:var(--bg);text-decoration:none}
 :where(html[data-theme="gold"]) #content{outline:none}
 :where(html[data-theme="gold"]) .pgbar{background:var(--sun)}
+:where(html[data-theme="gold"]) .toast-ck::before,:where(html[data-theme="gold"]) .toast-ck::after{background:#7CF5B0}
 @media print{:root:where([data-theme="gold"]),:where(html[data-theme="gold"]) body,:where(html[data-theme="gold"]) .v2{background:#FFFFFF !important}
 :where(html[data-theme="gold"]) .v2 *,:where(html[data-theme="gold"]) .v2 *::before,:where(html[data-theme="gold"]) .v2 *::after{color:#161512 !important;-webkit-text-fill-color:#161512 !important;background:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;border-color:#D2CFC8 !important}}
 :where(html[data-theme="gold"]) .ch-scroll-cue{color:var(--ink)}

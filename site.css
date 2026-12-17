@@ -2986,6 +2986,23 @@ button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;l
 .pgbar{position:fixed;left:0;top:0;z-index:150;display:block;width:100%;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;visibility:hidden}
 @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.pgbar{visibility:visible;animation:pgbar linear both;animation-timeline:scroll(root block)}}}
 @keyframes pgbar{to{transform:scaleX(1)}}
+
+/* === V15 (Dec 17, Claude): three small transitions. (1) The look switch opens as a circle from the button (View
+   Transitions; plain swap where unsupported or with reduced motion). The th-wipe class on <html> turns the page-change
+   animation off for that moment. (2) "Copied" toasts draw a checkmark: two bars, scaleX only. (3) The loader's pass
+   names decode letter by letter (in ldInit). === */
+html.th-wipe::view-transition-old(root),html.th-wipe::view-transition-new(root){animation:none !important;mix-blend-mode:normal}
+html.th-wipe::view-transition-old(root){z-index:1}
+html.th-wipe::view-transition-new(root){z-index:2}
+.toast-ck{position:relative;display:inline-block;width:14px;height:12px;margin-right:10px;vertical-align:-1px}
+.toast-ck::before,.toast-ck::after{content:"";position:absolute;height:2px;border-radius:2px;background:#7CF5B0;transform-origin:0 50%}
+.toast-ck::before{left:1px;top:6px;width:6px;transform:rotate(45deg) scaleX(0)}
+.toast-ck::after{left:4.6px;top:10px;width:11px;transform:rotate(-50deg) scaleX(0)}
+.toast[data-show] .toast-ck::before{animation:ckA 0.14s ease-out 0.12s forwards}
+.toast[data-show] .toast-ck::after{animation:ckB 0.2s ease-out 0.26s forwards}
+@keyframes ckA{to{transform:rotate(45deg) scaleX(1)}}
+@keyframes ckB{to{transform:rotate(-50deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.toast-ck::before{transform:rotate(45deg) !important;animation:none !important}.toast-ck::after{transform:rotate(-50deg) !important;animation:none !important}}
 @media print{
   @page{margin:14mm}
   html,body,.v2{background:#fff !important}

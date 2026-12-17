@@ -1628,16 +1628,18 @@ class Component extends DCLogic {
     this.mdScroll();
     this.wkRailScroll();
   }
-  showToast(msg) {
+  showToast(msg, ok) {
     const t = document.getElementById('rikoToast');
     if (!t) return;
-    t.textContent = msg;
+    t.textContent = '';
+    if (ok) { const ck = document.createElement('i'); ck.className = 'toast-ck'; ck.setAttribute('aria-hidden', 'true'); t.appendChild(ck); }
+    t.appendChild(document.createTextNode(msg));
     t.setAttribute('data-show', '');
     if (this._toastT) clearTimeout(this._toastT);
     this._toastT = setTimeout(() => t.removeAttribute('data-show'), 2400);
   }
   copyText(text, label) {
-    const done = () => this.showToast(label || 'Copied to clipboard!');
+    const done = () => this.showToast(label || 'Copied to clipboard!', true);
     const fail = () => this.showToast(text.length < 60 ? "Couldn't copy. It's: " + text : "Couldn't copy. Select the text and copy it by hand.");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => {
@@ -1817,19 +1819,43 @@ class Component extends DCLogic {
       const cur = root.getAttribute('data-theme') || 'dark';
       const next = cur === 'dark' ? 'light' : cur === 'light' ? 'gold' : 'dark';
       const say = () => { try { window.dispatchEvent(new Event('rk-theme')); } catch (err) {} };
-      ['light', 'gold'].forEach((k) => {
-        let l = document.getElementById('themeCss-' + k);
-        if (k === next && !l) {
-          l = document.createElement('link');
-          l.id = 'themeCss-' + k; l.rel = 'stylesheet'; l.href = (window.__themeCss || {})[k] || (k + '.css');
-          l.onload = say;
-          document.head.appendChild(l);
-        }
-        if (l) l.disabled = k !== next;
+      // Applies the look; resolves once its stylesheet is in and the page has had a moment to repaint.
+      const apply = () => new Promise((res) => {
+        let wait = false;
+        const ok = () => { say(); setTimeout(res, 110); };
+        ['light', 'gold'].forEach((k) => {
+          let l = document.getElementById('themeCss-' + k);
+          if (k === next && !l) {
+            l = document.createElement('link');
+            l.id = 'themeCss-' + k; l.rel = 'stylesheet'; l.href = (window.__themeCss || {})[k] || (k + '.css');
+            wait = true;
+            l.onload = ok; l.onerror = ok; setTimeout(ok, 1500);
+            document.head.appendChild(l);
+          }
+          if (l) l.disabled = k !== next;
+        });
+        if (next === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+        try { localStorage.setItem('rk-theme', next); } catch (err) {}
+        if (!wait) ok();
       });
-      if (next === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
-      try { localStorage.setItem('rk-theme', next); } catch (err) {}
-      say();
+      const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!document.startViewTransition || calm || root.classList.contains('th-wipe')) { apply(); return; }
+      // The new look opens as a circle from the button that was pressed.
+      const r = b.getBoundingClientRect();
+      const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+      const R = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+      root.classList.add('th-wipe');
+      let vt = null;
+      try { vt = document.startViewTransition(() => apply()); } catch (err) { root.classList.remove('th-wipe'); apply(); return; }
+      vt.ready.then(() => {
+        root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 640, easing: 'cubic-bezier(0.3,0.6,0.2,1)', pseudoElement: '::view-transition-new(root)' });
+        // Never leave the page held by a transition: cut it off shortly after the wipe should be over.
+        setTimeout(() => { try { vt.skipTransition(); } catch (err) {} end(); }, 1000);
+      }).catch(() => {});
+      const end = () => root.classList.remove('th-wipe');
+      vt.finished.then(end, end);
+      setTimeout(end, 3600);
     });
   }
   copyInit() {
@@ -2335,6 +2361,8 @@ class Component extends DCLogic {
       requestAnimationFrame(drift);
     }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, this._ldSkip, { passive: true }));
+    let psT = PASS[0], psAt = -1e6;
+    const GLY = 'ABCDEFGHKLMNPRSTVXYZ0123456789#/+';
     const tick = (now) => {
       if (done || this._dead) return;
       const el2 = now - t0;
@@ -2346,7 +2374,14 @@ class Component extends DCLogic {
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');
-      if (ps) { const pt = PASS[Math.min(3, Math.floor(shown * 4))]; if (ps.textContent !== pt) ps.textContent = pt; }
+      if (ps) {
+        const pt = PASS[Math.max(0, Math.min(3, Math.floor(shown * 4) || 0))];
+        if (pt !== psT) { psT = pt; psAt = now; }
+        const k = Math.floor((now - psAt) / 20);  // one more letter settles every 20ms
+        let out = pt;
+        if (k < pt.length) { out = pt.slice(0, k); for (let i = k; i < pt.length; i++) out += pt[i] === ' ' ? ' ' : GLY[(Math.random() * GLY.length) | 0]; }
+        if (ps.textContent !== out) ps.textContent = out;
+      }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

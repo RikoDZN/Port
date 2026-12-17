@@ -1622,6 +1622,7 @@ class Component extends DCLogic {
     this.aboutTiltInit();
     this.feedPopInit();
     this.copyInit();
+    this.glInit();
     this.mdSpotInit();
     this.mdScroll();
     this.wkRailScroll();
@@ -1654,13 +1655,156 @@ class Component extends DCLogic {
       } catch (e) {}
     }
   }
+  glInit() {
+    /* Living light: hand-written WebGL. Each canvas.glow-cv draws only while on screen, 30fps max, ~0.32MP max. */
+    const cvs = [].slice.call(document.querySelectorAll('canvas.glow-cv'));
+    if (!cvs.length) return;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const FS = [
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+      'precision highp float;',
+      '#else',
+      'precision mediump float;',
+      '#endif',
+      'uniform vec2 uR;uniform float uS,uT,uP,uM,uY;uniform vec3 uA;',
+      'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
+      'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s/.875;}',
+      'void main(){',
+      '  vec2 P=vec2(gl_FragCoord.x,uR.y*uS-gl_FragCoord.y)/uS;',
+      '  vec3 amber=vec3(1.,.71,.28),vio=vec3(.61,.36,1.),col=vec3(0.);',
+      '  if(uM<.5){',
+      '    float R=clamp(uR.x*.85,340.,1150.);',
+      '    vec2 q=P-vec2(uR.x*.5,uY+(1.-uP)*64.+R);',
+      '    float d=length(q)-R,ang=atan(q.x,-q.y),a0=.2*sin(uT*.11);',
+      '    float u=(ang-a0)*1.9,wc=exp(-u*u),dd=max(d,0.);',
+      '    float rays=fbm(vec2(ang*11.+7.,dd*.006-uT*.05));',
+      '    float halo=exp(-dd/22.)*.9+exp(-dd/120.)*(.2+.8*rays)*.75+exp(-dd/420.)*.14;',
+      '    vec3 c=mix(amber,uA,smoothstep(0.,48.,dd));c=mix(c,vio,smoothstep(40.,260.,dd));',
+      '    float sky=smoothstep(-1.5,.5,d);',
+      '    col=c*halo*(.2+.8*wc)*sky;',
+      '    col+=mix(uA,vio,.5)*exp(d/34.)*.2*(.3+.7*wc)*(1.-sky);',
+      '    col+=mix(vec3(1.,.9,.78),uA,smoothstep(0.,.8,abs(ang-a0)))*exp(-abs(d)/max(1.5,1.1/uS))*(.3+.7*wc)*.85;',
+      '    col*=(.3+.7*uP)*(.94+.06*sin(uT*.6))*smoothstep(0.,min(uY*.85,96.),P.y);',
+      '  }else{',
+      '    vec2 v=P-vec2(uR.x*uY,-110.);',
+      '    float dist=length(v),an=atan(v.x,v.y);',
+      '    float beam=smoothstep(.25,.85,fbm(vec2(an*4.5+3.,uT*.04)))*.8+fbm(vec2(an*13.-uT*.03,dist*.003))*.25;',
+      '    vec3 c=mix(uA,vio,smoothstep(160.,900.,dist));',
+      '    col=c*exp(-dist/(uR.x*.4+200.))*(.3+.7*beam)*.42+mix(amber,uA,.45)*exp(-dist/150.)*.3;',
+      '  }',
+      '  col*=1.-smoothstep(uR.y*.66,uR.y,P.y);',
+      '  float l=max(col.r,max(col.g,col.b));',
+      '  col+=(h(gl_FragCoord.xy+fract(uT*7.)*91.7)-.5)*(.07*l+.004);',
+      '  col=clamp(col,0.,1.);',
+      '  gl_FragColor=vec4(col,max(col.r,max(col.g,col.b)));',
+      '}'
+    ].join('\n');
+    const hex = (v) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec((v || '').trim());
+      if (!m) return [1, 0.36, 0.54];
+      const x = parseInt(m[1], 16);
+      return [(x >> 16 & 255) / 255, (x >> 8 & 255) / 255, (x & 255) / 255];
+    };
+    cvs.forEach((cv) => {
+      if (cv.__gl) return;
+      cv.__gl = 1;
+      try {
+        const host = cv.parentElement;
+        const opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true };
+        const gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts);
+        if (!gl) return;
+        const mk = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+        const vs = mk(gl.VERTEX_SHADER, VS), fs = mk(gl.FRAGMENT_SHADER, FS);
+        if (!vs || !fs) return;
+        const pr = gl.createProgram();
+        gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, 'p');
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const U = {};
+        ['uR', 'uS', 'uT', 'uP', 'uM', 'uY', 'uA'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+        const rays = cv.getAttribute('data-gl') === 'rays';
+        const acc = hex(getComputedStyle(host).getPropertyValue('--a'));
+        gl.uniform1f(U.uM, rays ? 1 : 0); gl.uniform3f(U.uA, acc[0], acc[1], acc[2]);
+        let cw = 0, ch = 0, hh = 0, y0 = 100, vis = false, raf = 0, last = 0, dead = false, shown = false;
+        let budget = 320000, prev = 0, since = 0, seen = 0, slow = 0, sy = -1, rc = rays || rm ? 1 : 0;
+        const fit = () => {
+          cw = cv.clientWidth; ch = cv.clientHeight; hh = host.offsetHeight;
+          if (!cw || !ch) return;
+          const sc = Math.min(1, window.devicePixelRatio || 1, 900 / cw, Math.sqrt(budget / (cw * ch)));
+          const W = Math.max(2, Math.round(cw * sc)), H = Math.max(2, Math.round(ch * sc));
+          if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+          gl.viewport(0, 0, W, H);
+          if (rays) { y0 = parseFloat(cv.getAttribute('data-gx')) || 0.5; return; }
+          const hd = host.querySelector('.cta-h');
+          let top = 0, e = hd;
+          while (e && e !== host) { top += e.offsetTop; e = e.offsetParent; }
+          y0 = Math.max(34, (hd ? top : ch * 0.2) - (cw < 700 ? 30 : 46));
+        };
+        const paint = (now) => {
+          if (!cw || !ch) return;
+          let rise = 1;
+          if (!rays && host.__sp !== undefined) { const vh = window.innerHeight || 800; rise = Math.min(1, Math.max(0, parseFloat(host.__sp) * (vh + hh) / (vh * 0.82) - 0.06)); rise = rise * rise * (3 - 2 * rise); }
+          rc += (rise - rc) * (shown ? 0.12 : 0.02); rise = rc;
+          gl.uniform2f(U.uR, cw, ch); gl.uniform1f(U.uS, cv.width / cw);
+          gl.uniform1f(U.uT, rm ? 12 : (now / 1000) % 900);
+          gl.uniform1f(U.uP, rise); gl.uniform1f(U.uY, y0);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          if (!shown) { shown = true; cv.setAttribute('data-on', ''); host.setAttribute('data-glon', ''); }
+        };
+        const off = () => { dead = true; cv.removeAttribute('data-on'); host.removeAttribute('data-glon'); };
+        /* Rules of this loop: (1) never draw while the page is scrolling, so scrolling costs nothing extra;
+           (2) governor: if the page runs under 30fps for about a second while the light is animating, draw it smaller
+           once, and if that is not enough switch it off (the CSS glow takes over). Smooth beats pretty. */
+        const tick = (now) => {
+          raf = 0;
+          if (dead || !vis || document.hidden) { prev = 0; return; }
+          if (!cv.isConnected) { dead = true; return; }
+          const y = window.pageYOffset, moving = sy >= 0 && Math.abs(y - sy) > 1;
+          sy = y;
+          if (moving && shown) { prev = 0; seen = 0; slow = 0; since = now; raf = requestAnimationFrame(tick); return; }
+          if (prev && now - since > 700) {
+            seen++; if (now - prev > 34) slow++;
+            if (seen >= 36) {
+              if (slow >= 25) { if (budget > 200000) { budget = 140000; fit(); since = now; } else { off(); return; } }
+              seen = 0; slow = 0;
+            }
+          }
+          prev = now;
+          if (now - last >= 31) { last = now; paint(now); }
+          raf = requestAnimationFrame(tick);
+        };
+        const kick = () => {
+          if (dead || !vis || document.hidden) return;
+          if (rm) { paint(0); return; }
+          if (!raf) { prev = 0; seen = 0; slow = 0; since = performance.now(); raf = requestAnimationFrame(tick); }
+        };
+        const refit = () => { if (dead) return; fit(); if (vis && (shown || rm)) paint(performance.now()); };
+        cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); off(); });
+        fit();
+        if ('ResizeObserver' in window) new ResizeObserver(refit).observe(cv); else window.addEventListener('resize', refit);
+        window.addEventListener('load', refit);
+        document.addEventListener('visibilitychange', kick);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; kick(); }).observe(cv);
+          const pre = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; pre.disconnect(); if (!shown && !dead) paint(performance.now()); }, { rootMargin: '300px 0px' });
+          pre.observe(cv);
+        } else { vis = true; kick(); }
+      } catch (err) {}
+    });
+  }
   copyInit() {
     document.querySelectorAll('.copy-em').forEach((btn) => {
       if (btn.dataset.ready) return;
       btn.dataset.ready = '1';
       btn.addEventListener('click', () => {
         const v = btn.getAttribute('data-copy') || 'dznriko061@gmail.com';
-        this.copyText(v, 'Copied ' + v);
+        this.copyText(v, btn.getAttribute('data-msg') || 'Copied ' + v);
       });
     });
   }

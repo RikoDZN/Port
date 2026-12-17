@@ -2922,6 +2922,21 @@ a:hover{color:inherit}
 .qa summary{hanging-punctuation:first}
 @media (max-width:360px){.brand-t{font-size:14px;letter-spacing:0.03em}.isl-cta{padding:0 14px !important}}
 @media (max-width:350px){.hw-cta{flex-direction:column !important;align-items:stretch !important}.hw-cta .b{width:100%}}
+
+/* === V11 living light + socials (Dec 17, Claude). canvas.glow-cv is a hand-written WebGL glow (glInit in the script):
+   one small fragment shader, drawn at 30fps max and ~0.32 megapixels max, only while it is on screen and the tab is
+   visible. It never draws while the page is scrolling (the last frame just rides along), and it switches itself
+   off if the page drops under 30fps while it is showing (see the governor in glInit). No WebGL (or software-only WebGL) = the canvas stays invisible and the CSS glow below it is what you see.
+   State is kept in data-on / data-glon attributes, not classes: the template runtime resets class on every re-render. === */
+.glow-cv{position:absolute;left:0;top:0;display:block;width:100%;height:min(100%,680px);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.glow-cv[data-on]{opacity:1}
+.cta[data-glon]::before,.cta[data-glon] .cta-arc{opacity:0 !important;visibility:hidden;animation:none !important;transition:opacity 0.5s ease,visibility 0s 0.5s}
+.svc > .wrap,.proc > .wrap{position:relative}
+@media (prefers-reduced-motion:reduce){.glow-cv{transition:none}}
+.ab-soc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 0}
+.ab-soc-l{margin-right:6px;font-size:14px;color:var(--mut)}
+.flinks .fl-copy{align-self:center}
+
 .ch-scroll-cue{color:var(--ink)}
 
 /* 15. Full screens in svh (small viewport), so phone browser bars never cover the bottom */

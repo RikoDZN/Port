@@ -5300,7 +5300,9 @@ class Component extends DCLogic {
       '    vec2 q=P-vec2(uR.x*.5,uY+(1.-uP)*64.+R);',
       '    float d=length(q)-R,ang=atan(q.x,-q.y),a0=.2*sin(uT*.11);',
       '    float u=(ang-a0)*1.9,wc=exp(-u*u),dd=max(d,0.);',
-      '    float rays=fbm(vec2(ang*11.+7.,dd*.006-uT*.05));',
+      '    vec2 wp=vec2(ang*11.+7.,dd*.006-uT*.05);',
+      '    float wq=fbm(wp*.6+vec2(0.,uT*.03));',  // domain warp: the noise bends its own coordinates, so the corona curls like smoke
+      '    float rays=fbm(wp+vec2(wq*1.7,wq*.9));',
       '    float halo=exp(-dd/22.)*.9+exp(-dd/120.)*(.2+.8*rays)*.75+exp(-dd/420.)*.14;',
       '    vec3 c=mix(amber,uA,smoothstep(0.,48.,dd));c=mix(c,vio,smoothstep(40.,260.,dd));',
       '    float sky=smoothstep(-1.5,.5,d);',

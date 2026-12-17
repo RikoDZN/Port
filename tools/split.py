@@ -177,7 +177,7 @@ PAGES = {
         'short_end': 'Want art like this?',
         'title': 'Work',
         'url': BASE_URL + 'work.html',
-        'description': 'Portfolio of Fortnite and UEFN key art, thumbnails, lobby art and 3D renders by RikoDZN — posed, lit and rendered in Blender (EEVEE) and finished in Photoshop.',
+        'description': 'Portfolio of Fortnite and UEFN key art, thumbnails, lobby art and 3D renders by RikoDZN, posed, lit and rendered in Blender (EEVEE) and finished in Photoshop.',
     },
     'prices.html': {
         'keep': ['services', 'faq', 'contact'],
@@ -188,7 +188,7 @@ PAGES = {
         )],
         'title': 'Prices',
         'url': BASE_URL + 'prices.html',
-        'description': 'Pricing for Fortnite and UEFN thumbnails (from $40), map key art (from $125), packs and add-ons by RikoDZN. Starting prices are negotiable — share your budget.',
+        'description': 'Pricing for Fortnite and UEFN thumbnails (from $40), map key art (from $125), packs and add-ons by RikoDZN. Starting prices are negotiable, so share your budget.',
     },
     'about.html': {
         'keep': ['process', 'about', 'contact'],
@@ -320,30 +320,30 @@ not_found_html = """<!doctype html>
 <title>Page Not Found · RikoDZN</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07060A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D9FF3F'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/Port/images/icon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&amp;family=Geist:wght@400;600&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&amp;family=Archivo:wdth,wght@75..100,400..700&amp;display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#07060A;color:#F4F1EA;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:32px 20px;text-align:center;background:radial-gradient(60vw 60vw at 50% 0%,rgba(255,92,138,.16),transparent 70%),radial-gradient(50vw 50vw at 80% 100%,rgba(155,92,255,.14),transparent 70%),#07060A}
+html,body{margin:0;min-height:100%;background:#07060A;color:#F3F0FA;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:32px 20px;text-align:center;background:#07060A}
 main{max-width:560px;width:100%}
-.brand{font-family:Anybody,sans-serif;font-weight:900;font-stretch:125%;letter-spacing:.08em;font-size:clamp(18px,3vw,24px);margin:0 0 28px;color:#F4F1EA;text-decoration:none;display:inline-block}
+.brand{font-family:Anybody,sans-serif;font-weight:900;font-stretch:125%;letter-spacing:.08em;font-size:clamp(18px,3vw,24px);margin:0 0 28px;color:#F3F0FA;text-decoration:none;display:inline-block}
 .code{font-family:Anybody,sans-serif;font-weight:900;font-stretch:130%;font-size:clamp(76px,18vw,136px);line-height:.92;margin:0;background:linear-gradient(100deg,#FFB547 0%,#FF5C8A 48%,#9B5CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lab{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#918D9E;margin:18px 0 8px}
+.lab{font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#918D9E;margin:18px 0 8px}
 p.msg{margin:0 auto 28px;max-width:38ch;color:#ABA7B5;font-size:16px;line-height:1.6}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,border-color .2s}
 .b:hover{transform:translateY(-1px)}
 .b-a{background:linear-gradient(100deg,#FFB547 0%,#FF5C8A 48%,#9B5CFF 100%);color:#0B0710}
-.b-g{background:rgba(26,24,33,.82);color:#F4F1EA;border:1px solid rgba(255,255,255,.18)}
-.b-g:hover{border-color:#F4F1EA}
+.b-g{background:rgba(26,24,33,.82);color:#F3F0FA;border:1px solid rgba(255,255,255,.18)}
+.b-g:hover{border-color:#F3F0FA}
 nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:24px}
 nav a{color:#ABA7B5;text-decoration:none;font-size:14px}
-nav a:hover{color:#F4F1EA}
-.mail{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#918D9E;text-decoration:none}
-.mail:hover{color:#F4F1EA}
+nav a:hover{color:#F3F0FA}
+.mail{font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-size:12px;color:#918D9E;text-decoration:none}
+.mail:hover{color:#F3F0FA}
 </style>
 </head>
 <body>
@@ -366,8 +366,67 @@ nav a:hover{color:#F4F1EA}
 </body>
 </html>
 """
+not_found_html = add_csp(not_found_html)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(not_found_html)
 print(f'404.html     written ({len(not_found_html) / 1024:.1f} KB)')
+
+# privacy.html: what the site collects (nothing) and which outside services see a visit. Facts only; keep it true.
+privacy_html = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · RikoDZN</title>
+<meta name="description" content="What the RikoDZN portfolio site collects (nothing) and which outside services see a visit.">
+<meta name="theme-color" content="#07060A">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&amp;family=Archivo:wdth,wght@75..100,400..700&amp;display=swap">
+<script>try{var t=localStorage.getItem("rk-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<style>
+:root{--bg:#07060A;--ink:#F3F0FA;--ink2:#DCD7E8;--mut:#ABA7B5;--line:rgba(255,255,255,.12);--a:#FF5C8A}
+:root[data-theme="light"]{--bg:#F4F2F9;--ink:#16121F;--ink2:#2E2840;--mut:#5C566B;--line:rgba(22,18,31,.14);--a:#C2185B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink2);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(18px,4vw,32px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(40px,8vw,88px)}
+.brand{font-family:Anybody,sans-serif;font-weight:900;font-stretch:125%;letter-spacing:.06em;font-size:20px;color:var(--ink);text-decoration:none}
+.top a.back{color:var(--mut);font-size:15px}
+h1{margin:0 0 10px;font-family:Anybody,sans-serif;font-weight:900;font-stretch:120%;font-size:clamp(44px,9vw,76px);line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.upd{margin:0 0 44px;color:var(--mut);font-size:15px}
+h2{margin:38px 0 8px;font-size:19px;font-weight:700;color:var(--ink)}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--ink);text-decoration-color:var(--a);text-underline-offset:3px}
+a:hover{color:var(--a)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="brand" href="index.html">RIKODZN</a><a class="back" href="index.html">Back to the site</a></div>
+<h1>Privacy</h1>
+<p class="upd">Updated <time datetime="__YM__">__MONTH__</time></p>
+<p>The short version: this site doesn't collect anything about you. There are no accounts, forms, cookies, analytics or ads.</p>
+<h2>Your look setting</h2>
+<p>If you switch between dark, light and black and gold, your choice is saved in your own browser so the site remembers it next time. It stays on your device. Clearing this site's data in your browser removes it.</p>
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages. GitHub logs the IP address of every visitor to a GitHub Pages site for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<h2>Fonts</h2>
+<p>The fonts load from Google Fonts, so Google receives your IP address and browser details when a page opens. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<h2>Ordering and messages</h2>
+<p>Orders and payments happen on <a href="https://getskystudio.com/shop/riko">Sky</a>, under Sky's own terms and privacy policy. If you message me on X or Discord, or email me, that service carries the message under its own policy, and I see what you send. I only use it to talk with you about your art.</p>
+<h2>Questions</h2>
+<p>Email me at <a href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a>.</p>
+<footer>RikoDZN · Key art artist</footer>
+</main>
+</body>
+</html>
+"""
+privacy_html = privacy_html.replace('__YM__', _now.strftime('%Y-%m')).replace('__MONTH__', _now.strftime('%B %Y'))
+privacy_html = add_csp(privacy_html)
+open(os.path.join(OUT, 'privacy.html'), 'w', encoding='utf-8').write(privacy_html)
+print(f'privacy.html written ({len(privacy_html) / 1024:.1f} KB)')
 
 # Cross-page anchor sanity checks: no dangling #anchors or broken page#anchors.
 errors = []

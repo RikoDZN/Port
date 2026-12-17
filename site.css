@@ -2,11 +2,11 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#07060A}
 a{color:inherit}
 a:hover{color:inherit}
-.v2{--sun:linear-gradient(100deg,#FFB547 0%,var(--a) 46%,#9B5CFF 100%);--sun-t:linear-gradient(100deg,#FFC46B 0%,var(--a) 30%,#B07CFF 50%,var(--a) 70%,#FFC46B 100%);--bg:#07060A;--ink:#F3F0FA;--mut:#ABA7B5;--lab:#918D9E;--line:rgba(255,255,255,0.1);--glass:rgba(255,255,255,0.04);--ease:cubic-bezier(0.2,0.8,0.2,1);--mx:0;--my:0;position:relative;isolation:isolate;min-height:100vh;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.v2{--sun:linear-gradient(100deg,#FFB547 0%,var(--a) 46%,#9B5CFF 100%);--sun-t:linear-gradient(100deg,#FFC46B 0%,var(--a) 30%,#B07CFF 50%,var(--a) 70%,#FFC46B 100%);--bg:#07060A;--ink:#F3F0FA;--mut:#ABA7B5;--lab:#918D9E;--line:rgba(255,255,255,0.1);--glass:rgba(255,255,255,0.04);--ease:cubic-bezier(0.2,0.8,0.2,1);--mx:0;--my:0;position:relative;isolation:isolate;min-height:100vh;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .v2 *,.v2 *::before,.v2 *::after{box-sizing:border-box}
 .v2 ::selection{background:var(--a);color:var(--on-sun)}
 .wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
-.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase}
+.mono{font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:11.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase}
 .disp{font-family:Anybody,sans-serif}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
@@ -24,7 +24,7 @@ a:hover{color:inherit}
 @keyframes grainJit{0%{transform:translate(0,0)}12%{transform:translate(-3%,2%)}25%{transform:translate(2%,-3%)}37%{transform:translate(-2%,-1%)}50%{transform:translate(3%,3%)}62%{transform:translate(-3%,-3%)}75%{transform:translate(1%,2%)}87%{transform:translate(-1%,3%)}}
 
 /* ---------- buttons + type ---------- */
-.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-family:Geist,sans-serif;font-weight:600;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:background 0.3s,color 0.3s,border-color 0.3s,box-shadow 0.3s,translate 0.35s var(--ease)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-family:Archivo,sans-serif;font-weight:600;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:background 0.3s,color 0.3s,border-color 0.3s,box-shadow 0.3s,translate 0.35s var(--ease)}
 .b svg{width:18px;height:18px;flex:none}
 .b-a{background:var(--sun);background-size:140% 100%;background-position:0 0;color:var(--on-sun);box-shadow:0 12px 40px -14px color-mix(in srgb,var(--a) 75%,transparent);transition:background-position 0.5s var(--ease),box-shadow 0.3s,translate 0.35s var(--ease)}
 .b-a:hover{color:var(--on-sun);background-position:100% 0;box-shadow:0 16px 54px -10px var(--a),0 10px 70px -20px #9B5CFF}
@@ -839,7 +839,7 @@ a:hover{color:inherit}
 .cur{position:fixed;left:0;top:0;z-index:75;display:none;pointer-events:none;will-change:transform}
 @media (hover:hover) and (pointer:fine){.cur{display:block}}
 .cur i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--a) 70%,transparent);transition:transform 0.35s var(--ease),opacity 0.3s,background 0.3s}
-.cur b{position:absolute;left:16px;top:16px;padding:8px 12px;border-radius:999px;background:var(--a);color:var(--on-sun);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:scale(0.5);transform-origin:0 0;transition:opacity 0.25s,transform 0.4s var(--ease)}
+.cur b{position:absolute;left:16px;top:16px;padding:8px 12px;border-radius:999px;background:var(--a);color:var(--on-sun);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:scale(0.5);transform-origin:0 0;transition:opacity 0.25s,transform 0.4s var(--ease)}
 .cur[data-m="view"] b,.cur[data-m="drag"] b{opacity:1;transform:none}
 .cur[data-m="view"] b::before{content:"View"}
 .cur[data-m="drag"] b::before{content:"Drag"}
@@ -1159,7 +1159,7 @@ a:hover{color:inherit}
 .s2 .ps-f{animation-name:pfIn,klVis;animation-timeline:--proc,--proc;animation-range:contain 25% contain 50%,contain 0% contain 100%}
 }}
 @keyframes klVis{0%,24.9%{visibility:hidden}25%,54%{visibility:visible}54.1%,100%{visibility:hidden}}
-.ps-kl-btn{position:absolute;right:12px;bottom:12px;z-index:4;padding:6px 12px;border-radius:3px;background:var(--sun);color:var(--on-sun);font-family:'Geist Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:0;cursor:pointer}
+.ps-kl-btn{position:absolute;right:12px;bottom:12px;z-index:4;padding:6px 12px;border-radius:3px;background:var(--sun);color:var(--on-sun);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:0;cursor:pointer}
 .ps-kl-hint{position:absolute;left:12px;top:12px;z-index:4;padding:5px 10px;border-radius:3px;background:rgba(5,4,8,0.84);border:1px solid rgba(255,255,255,0.16);color:var(--ink);font-size:10px;pointer-events:none}
 .ab-art{border-radius:6px;border:1px solid rgba(255,255,255,0.14);box-shadow:0 32px 72px -20px rgb(var(--sh) / 0.92)}
 .kit li{border-radius:5px;border:1px solid rgba(255,255,255,0.12);background:linear-gradient(180deg,#120F1C 0%,#08070E 100%);transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),border-color 0.25s}
@@ -1218,14 +1218,14 @@ a:hover{color:inherit}
   .cards .card[style*="--i: 0"] .card-price{font-size:clamp(28px,2.5vw,38px)}
 }
 .card-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09)}
-.card-lnk{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:color 0.2s}
+.card-lnk{font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:color 0.2s}
 .card-lnk:hover{color:#FF5C8A}
 .card-lnk.pri{color:#FFB547;font-weight:600}
 .bud-build{width:100%;margin-top:18px;padding-top:18px;border-top:1px solid rgba(8,6,12,0.22);display:flex;flex-direction:column;gap:12px}
 .bud-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bud-chip{
   padding:8px 14px;border-radius:4px;border:1.5px solid rgba(8,6,12,0.45);
-  background:rgba(8,6,12,0.1);color:var(--on-sun);font-family:'Geist Mono',monospace;
+  background:rgba(8,6,12,0.1);color:var(--on-sun);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;
   font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
   transition:background 0.2s,color 0.2s,border-color 0.2s;
 }
@@ -1259,7 +1259,7 @@ a:hover{color:inherit}
 .proc-vp-ctrl{display:flex;gap:8px;flex-wrap:wrap}
 .proc-vp-btn{
   padding:6px 12px;border-radius:3px;border:1px solid rgba(255,255,255,0.22);
-  background:rgba(255,255,255,0.04);color:var(--ink);font-family:'Geist Mono',monospace;
+  background:rgba(255,255,255,0.04);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;
   font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
 }
 .proc-vp-btn[aria-pressed="true"]{background:var(--sun);color:var(--on-sun);border-color:transparent;font-weight:700}
@@ -1318,7 +1318,7 @@ a:hover{color:inherit}
 .nav.mini:not(.open) .isl:not(:hover):not(:focus-within) .isl-now{display:none !important}
 .brand-t .bi{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 .links{gap:6px}
-.links a{border-radius:4px;font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,241,234,0.72);padding:0 12px;transition:color 0.2s,background 0.2s,transform 0.15s}
+.links a{border-radius:4px;font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,241,234,0.72);padding:0 12px;transition:color 0.2s,background 0.2s,transform 0.15s}
 .links a:hover,.links a[aria-current="page"]{color:#FFFFFF;background:rgba(255,255,255,0.06)}
 .links a[aria-current="page"]::after{transform:scaleX(1);background:var(--sun)}
 .links a:active{transform:scale(0.95)}
@@ -1650,7 +1650,7 @@ a:hover{color:inherit}
 }
 @keyframes radarPing{0%{transform:scale(0.8);opacity:0.9}100%{transform:scale(2.5);opacity:0}}
 .hw-line{
-  font-family:Geist,system-ui,sans-serif !important;font-weight:500 !important;font-stretch:100% !important;
+  font-family:Archivo,system-ui,sans-serif !important;font-weight:500 !important;font-stretch:100% !important;
   font-size:clamp(18px,1.9vw,24px) !important;line-height:1.4 !important;color:var(--ink-2) !important;
 }
 .hw-line em{
@@ -1762,7 +1762,7 @@ a:hover{color:inherit}
 .proc-imax-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .proc-nav-btn{
   min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);
-  background:rgba(255,255,255,0.05);color:var(--ink);font-family:'Geist Mono',monospace;
+  background:rgba(255,255,255,0.05);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;
   font-size:11px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
   transition:border-color 0.2s,background 0.2s,transform 0.18s;
 }
@@ -2701,7 +2701,7 @@ a:hover{color:inherit}
 .fp-modes,.fp-picks{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:14px;background:rgba(12,9,22,0.9);border:1px solid rgba(255,150,215,0.2)}
 .fp-m,.fp-pk{
   min-height:36px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;
-  background:rgba(255,255,255,0.04);color:var(--ink-2);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  background:rgba(255,255,255,0.04);color:var(--ink-2);font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
   transition:background 0.2s,color 0.2s,transform 0.2s;
 }
 .fp-m[aria-selected="true"],.fp-pk[aria-pressed="true"]{
@@ -2771,7 +2771,7 @@ a:hover{color:inherit}
 .bud-rng{
   min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;
   background:rgba(8,6,12,0.12);border:1px solid rgba(8,6,12,0.34);color:var(--on-sun);
-  font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  font-family:Archivo,system-ui,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums slashed-zero;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
   transition:transform 0.2s,background 0.2s,color 0.2s;
 }
 .bud-rng:hover{background:rgba(8,6,12,0.22);transform:translateY(-1px)}
@@ -2868,7 +2868,7 @@ a:hover{color:inherit}
 .eta-h span{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .eta dt{font-size:13.5px;color:var(--mut)}
 .eta dd{margin:8px 0 0;width:fit-content;font-family:Anybody,sans-serif;font-stretch:120%;font-weight:800;font-size:clamp(22px,2.1vw,30px);line-height:1.05;letter-spacing:-0.02em;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eta-w dd{width:auto;font-family:Geist,system-ui,sans-serif;font-stretch:100%;font-weight:500;font-size:15px;line-height:1.45;letter-spacing:0;background:none;color:var(--ink)}
+.eta-w dd{width:auto;font-family:Archivo,system-ui,sans-serif;font-stretch:100%;font-weight:500;font-size:15px;line-height:1.45;letter-spacing:0;background:none;color:var(--ink)}
 @media (max-width:900px){
   .eta{grid-template-columns:1fr 1fr}
   .eta-h,.eta-w{grid-column:1 / -1}
@@ -2980,7 +2980,7 @@ button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;l
 
 /* === V14 (Dec 17, Claude): skip link, scroll progress line, print.
    .pgbar is driven by a CSS scroll timeline (no JS, compositor only); browsers without it simply do not show it. === */
-.skip{position:fixed;left:14px;top:12px;z-index:400;padding:12px 18px;border-radius:5px;background:var(--ink);color:var(--bg);font:700 14px/1 Geist,system-ui,sans-serif;text-decoration:none;transform:translateY(-220%);transition:transform 0.16s ease}
+.skip{position:fixed;left:14px;top:12px;z-index:400;padding:12px 18px;border-radius:5px;background:var(--ink);color:var(--bg);font:700 14px/1 Archivo,system-ui,sans-serif;text-decoration:none;transform:translateY(-220%);transition:transform 0.16s ease}
 .skip:focus{transform:none}
 #content{position:absolute;left:0;top:0;width:1px;height:1px;outline:none}
 .pgbar{position:fixed;left:0;top:0;z-index:150;display:block;width:100%;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;visibility:hidden}
@@ -3003,6 +3003,45 @@ html.th-wipe::view-transition-new(root){z-index:2}
 @keyframes ckA{to{transform:rotate(45deg) scaleX(1)}}
 @keyframes ckB{to{transform:rotate(-50deg) scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.toast-ck::before{transform:rotate(45deg) !important;animation:none !important}.toast-ck::after{transform:rotate(-50deg) !important;animation:none !important}}
+
+/* === V16 "made, not generated" (Dec 17, Claude), from a "30 signs a site looks AI-made" list Riko sent.
+   - Type: Archivo replaces Geist + Geist Mono. Labels that were mono are Archivo at 85% width with tabular figures.
+   - Gradient type only for the brand moments: wordmarks, the brand I, and the one accent phrase per page. Prices,
+     stats, delivery times, headings and chapter titles are solid ink.
+   - No decorative loops: gradient flow, rotating borders, floating cards, auto sheens and embers are stopped by
+     emptying their keyframes here (the last @keyframes of a name wins). Signature motion stays.
+   - No coloured left stripes, no glow on bullets, no generic card shadows, tighter corners by size.
+   - Flat page background (no orbs, no grid). Quiet placeholders under images while they load. === */
+@keyframes gradFlow{}
+@keyframes spinAng{}
+@keyframes statFloat{}
+@keyframes abFloat{}
+@keyframes hlFloat{}
+@keyframes glint{}
+@keyframes sheen{}
+@keyframes cardSheen{}
+@keyframes svcLevitate{}
+@keyframes svcImgDrift{}
+@keyframes glowPulse{}
+.emb,.bud::before{display:none !important}
+.v2{background:var(--bg) !important}
+html .v2.mo .rv-g[data-in] .stat-v .cnt.cnt-js,.v2 :is(.shd-rt,.shd-n b,.stat-v,.stat-v .cnt,.addon-card strong,.qc h3,.ch-t span,.eta-c dd,.card-price,.xl-p){background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:var(--ink) !important}
+.v2 :is(.card,.xbox,.qa,.qc,.pstep,.stat,.addon-card,.eta,.shd-read,.proc-scrub){box-shadow:none !important}
+.v2 :is(.card,.xbox,.qa,.qa summary,.qc,.pstep,.stat,.addon-card,.eta,.shd-read,.proc-view,.proc-scrub){border-radius:10px !important}
+.v2 :is(.wk-stage,.ab-art,.ps-f,.lbx){border-radius:14px !important}
+.proc-tab[aria-selected="true"]{border-left-width:1px !important}
+.v2 li::before{box-shadow:none !important;border-radius:1px !important}
+.v2 :is(.g-btn,.card-img){background-color:#14121B}
+.v2 :is(.g-btn,.card-img) img{background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))}
+.th-tog svg{width:16px;height:16px}
+/* No typing caret (it read as a terminal), and plain surfaces: one solid fill and a hairline instead of
+   multicolour gradient borders on cards, stats, queue boxes and the nav pill. */
+@keyframes rvCaret{}
+.v2 .rv-t::after{display:none !important}
+.v2 :is(.stat,.addon-card,.qc,.cards .card,.xbox,.qa,.eta,.pstep){background:#0D0B13 !important;border:1px solid var(--line) !important}
+.v2 .qa[open]{border-color:color-mix(in srgb,var(--a) 55%,transparent) !important}
+.v2 .cards .card.feat,.v2 .cards .card:first-child{border-color:color-mix(in srgb,var(--a) 45%,transparent) !important}
+.v2 .isl{background:#0B0A10 !important;border:1px solid rgba(255,255,255,0.12) !important}
 @media print{
   @page{margin:14mm}
   html,body,.v2{background:#fff !important}

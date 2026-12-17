@@ -758,6 +758,17 @@
 :where(html[data-theme="gold"]) #content{outline:none}
 :where(html[data-theme="gold"]) .pgbar{background:var(--sun)}
 :where(html[data-theme="gold"]) .toast-ck::before,:where(html[data-theme="gold"]) .toast-ck::after{background:#7CF5B0}
+:where(html[data-theme="gold"]) .v2{background:var(--bg) !important}
+:root:where([data-theme="gold"]) .v2.mo .rv-g[data-in] .stat-v .cnt.cnt-js,:where(html[data-theme="gold"]) .v2 :is(.shd-rt,.shd-n b,.stat-v,.stat-v .cnt,.addon-card strong,.qc h3,.ch-t span,.eta-c dd,.card-price,.xl-p){background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:var(--ink) !important}
+:where(html[data-theme="gold"]) .v2 :is(.card,.xbox,.qa,.qc,.pstep,.stat,.addon-card,.eta,.shd-read,.proc-scrub){box-shadow:none !important}
+:where(html[data-theme="gold"]) .proc-tab[aria-selected="true"]{border-left-width:1px !important}
+:where(html[data-theme="gold"]) .v2 li::before{box-shadow:none !important}
+:where(html[data-theme="gold"]) .v2 :is(.g-btn,.card-img){background-color:#141311}
+:where(html[data-theme="gold"]) .v2 :is(.g-btn,.card-img) img{background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))}
+:where(html[data-theme="gold"]) .v2 :is(.stat,.addon-card,.qc,.cards .card,.xbox,.qa,.eta,.pstep){background:#0D0D0B !important;border:1px solid var(--line) !important}
+:where(html[data-theme="gold"]) .v2 .qa[open]{border-color:color-mix(in srgb,var(--a) 55%,transparent) !important}
+:where(html[data-theme="gold"]) .v2 .cards .card.feat,:where(html[data-theme="gold"]) .v2 .cards .card:first-child{border-color:color-mix(in srgb,var(--a) 45%,transparent) !important}
+:where(html[data-theme="gold"]) .v2 .isl{background:#0C0B0A !important;border:1px solid rgba(255,255,255,0.12) !important}
 @media print{:root:where([data-theme="gold"]),:where(html[data-theme="gold"]) body,:where(html[data-theme="gold"]) .v2{background:#FFFFFF !important}
 :where(html[data-theme="gold"]) .v2 *,:where(html[data-theme="gold"]) .v2 *::before,:where(html[data-theme="gold"]) .v2 *::after{color:#161512 !important;-webkit-text-fill-color:#161512 !important;background:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;border-color:#D2CFC8 !important}}
 :where(html[data-theme="gold"]) .ch-scroll-cue{color:var(--ink)}

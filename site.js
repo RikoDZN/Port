@@ -78,7 +78,7 @@ class Component extends DCLogic {
     const seen = {};
     return list.map((x) => {
       seen[x.t] = (seen[x.t] || 0) + 1;
-      return { t: x.t, ti: seen[x.t] - 1, name: x.name, subj: encodeURIComponent(x.name + ' — my budget'), price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
+      return { t: x.t, ti: seen[x.t] - 1, name: x.name, subj: encodeURIComponent(x.name + ': my budget'), price: x.price, work: x.work, desc: x.desc, img: x.img, alt: 'Example of ' + x.name + ', made with RikoDZN art', note: x.note || '', save: x.save || '', hasSave: !!x.save };
     });
   }
   renderVals() {
@@ -2103,11 +2103,11 @@ class Component extends DCLogic {
     const update = () => {
       const { picked, sum, names, range } = buildSummary();
       if (!picked.length) {
-        est.textContent = 'Pick items above to build a ballpark — every price stays negotiable.';
+        est.textContent = 'Pick items above to build a ballpark. Every price stays negotiable.';
         if (mail) mail.href = 'mailto:dznriko061@gmail.com?subject=My%20budget';
         return;
       }
-      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') · Target: ' + range + ' — always open to negotiation.';
+      est.textContent = 'Ballpark, from $' + sum + ' (' + names + ') · Target: ' + range + '. Always open to negotiation.';
       if (mail) {
         mail.href = 'mailto:dznriko061@gmail.com?subject=' + encodeURIComponent('Budget inquiry: ' + names)
           + '&body=' + encodeURIComponent('Hi Riko,\n\nI am interested in: ' + names + ' (ballpark from $' + sum + ').\nTarget budget: ' + range + '\nDeadline / details: ');
@@ -2166,7 +2166,7 @@ class Component extends DCLogic {
         title: 'Pass 03 · Crowd Render (Crowd Scatter add-on)',
         src: 'images/w03-crowd-lg.webp',
         alt: 'Crowd render by RikoDZN using Crowd Scatter',
-        note: 'Pull back from Hero Focus to Full Crowd Scatter — my own Blender add-on wraps crowds cleanly around the hero without clipping.',
+        note: 'Pull back from Hero Focus to Full Crowd Scatter. My own Blender add-on wraps crowds cleanly around the hero without clipping.',
         modes: [['hero', 'Hero Focus'], ['crowd', 'Full Crowd Scatter']],
         def: 'hero'
       },
@@ -2175,7 +2175,7 @@ class Component extends DCLogic {
         title: 'Pass 04 · Best 30 Year Old (Mobile feed readability)',
         src: 'images/w04-best30-lg.webp',
         alt: 'Best 30 Year Old thumbnail by RikoDZN',
-        note: 'Glow, colour and headline text go on last in Photoshop — shrink down to phone-feed size above to see how it pops on mobile.',
+        note: 'Glow, colour and headline text go on last in Photoshop. Shrink it down to phone-feed size above to see how it pops on mobile.',
         modes: [['feed', 'Phone Feed Size'], ['clean', 'Full 16:9 View']],
         def: 'feed'
       }

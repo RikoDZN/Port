@@ -2964,6 +2964,19 @@ a:hover{color:inherit}
 .cta-dm{margin:22px 0 0;font-size:15px;color:var(--ink-3)}
 .cta-dm .tl{color:var(--ink)}
 
+/* === V13 theme switch (Dec 17, Claude). Dark is the default. Light lives in light.css, which tools/light.py generates
+   from this file on every build; it loads only for visitors who pick light. The choice is kept in localStorage
+   ("rk-theme") and applied by a small script in the head before first paint. The switch itself sits in dark zones. === */
+.th-tog{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-left:6px;padding:0;border:1px solid rgba(255,255,255,0.14);border-radius:50%;background:rgba(255,255,255,0.05);color:var(--ink-2);cursor:pointer;transition:color 0.2s,border-color 0.2s,background 0.2s}
+.th-tog:hover{color:var(--ink);border-color:rgba(255,140,205,0.6);background:rgba(255,92,138,0.14)}
+.th-tog svg{width:17px;height:17px}
+.th-moon,.th-l-light{display:none}
+html[data-theme="light"] .th-moon{display:block}
+html[data-theme="light"] .th-sun{display:none}
+html[data-theme="light"] .th-l-light{display:inline}
+html[data-theme="light"] .th-l-dark{display:none}
+button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:pointer}
+
 .ch-scroll-cue{color:var(--ink)}
 
 /* 15. Full screens in svh (small viewport), so phone browser bars never cover the bottom */

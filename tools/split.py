@@ -89,9 +89,20 @@ if not style_m:
 site_css = style_m.group(1).strip() + FIX_CSS
 css_v = short_hash(site_css)
 open(os.path.join(OUT, 'site.css'), 'w', encoding='utf-8').write(site_css)
+# Light theme: generated from the dark CSS by tools/light.py (see the notes at the top of that file).
+import sys
+sys.dont_write_bytecode = True  # no tools/__pycache__ next to the published site
+import light
+light_css = light.build(site_css)
+light_v = short_hash(light_css)
+open(os.path.join(OUT, 'light.css'), 'w', encoding='utf-8').write(light_css)
+THEME_BOOT = ('<script>window.__lightCss="light.css?v=%s";try{if(localStorage.getItem("rk-theme")==="light"){'
+              'document.documentElement.setAttribute("data-theme","light");'
+              'document.write(\'<link rel="stylesheet" id="lightCss" href="\'+window.__lightCss+\'">\')}}catch(e){}</script>' % light_v)
 head_part = (
     head_part[:style_m.start()]
     + f'<link rel="stylesheet" href="site.css?v={css_v}">'
+    + THEME_BOOT
     + head_part[style_m.end():]
 )
 
@@ -111,6 +122,7 @@ tail_part = (
 css_gz = len(gzip.compress(site_css.encode('utf-8')))
 js_gz = len(gzip.compress(site_js.encode('utf-8')))
 print(f'site.css?v={css_v}  raw {len(site_css) / 1024:.1f} KB, gzip {css_gz / 1024:.1f} KB')
+print(f'light.css?v={light_v} raw {len(light_css) / 1024:.1f} KB, gzip {len(gzip.compress(light_css.encode("utf-8"))) / 1024:.1f} KB (loads only in light mode)')
 print(f'site.js?v={js_v}   raw {len(site_js) / 1024:.1f} KB, gzip {js_gz / 1024:.1f} KB')
 
 BASE_URL = 'https://rikodzn.github.io/Port/'

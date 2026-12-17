@@ -1623,6 +1623,7 @@ class Component extends DCLogic {
     this.feedPopInit();
     this.copyInit();
     this.glInit();
+    this.themeInit();
     this.mdSpotInit();
     this.mdScroll();
     this.wkRailScroll();
@@ -1796,6 +1797,25 @@ class Component extends DCLogic {
           pre.observe(cv);
         } else { vis = true; kick(); }
       } catch (err) {}
+    });
+  }
+  themeInit() {
+    if (window.__rkTheme) return;
+    window.__rkTheme = 1;
+    const root = document.documentElement;
+    document.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+      if (!b) return;
+      const light = root.getAttribute('data-theme') !== 'light';
+      if (light) {
+        if (!document.getElementById('lightCss')) {
+          const l = document.createElement('link');
+          l.id = 'lightCss'; l.rel = 'stylesheet'; l.href = window.__lightCss || 'light.css';
+          document.head.appendChild(l);
+        }
+        root.setAttribute('data-theme', 'light');
+      } else root.removeAttribute('data-theme');
+      try { localStorage.setItem('rk-theme', light ? 'light' : 'dark'); } catch (err) {}
     });
   }
   copyInit() {

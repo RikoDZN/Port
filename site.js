@@ -2264,6 +2264,8 @@ class Component extends DCLogic {
     let fontsOk = !document.fonts;
     try { if (document.fonts) document.fonts.ready.then(() => { fontsOk = true; align(); }); } catch (err) { fontsOk = true; }
     const n = el.querySelector('.ld-n');
+    const ps = el.querySelector('.ld-pass');
+    const PASS = ['Rig & pose', 'Light & render', 'Crowds & FX', 'Finish & text'];
     let shown = 0, done = false;
     const finish = () => {
       if (done) return;
@@ -2271,6 +2273,7 @@ class Component extends DCLogic {
       align();
       el.style.setProperty('--lp', '1');
       if (n) n.textContent = '100';
+      if (ps) ps.textContent = PASS[3];
       window.removeEventListener('resize', this._ldAlign);
       this._ldOut = setTimeout(() => {
         align(true);
@@ -2309,6 +2312,7 @@ class Component extends DCLogic {
       if (el2 >= MAX || (timeP >= 1 && ready >= 1 && shown > 0.985)) { finish(); return; }
       el.style.setProperty('--lp', shown.toFixed(4));
       if (n) n.textContent = String(Math.round(shown * 100)).padStart(3, '0');
+      if (ps) { const pt = PASS[Math.min(3, Math.floor(shown * 4))]; if (ps.textContent !== pt) ps.textContent = pt; }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

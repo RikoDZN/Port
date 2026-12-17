@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gRWg/PKdJlSMzKF62ibfa99olpqyZGYtup+LNofxsSE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work · RikoDZN</title>
 <meta name="description" content="Portfolio of Fortnite and UEFN key art, thumbnails, lobby art and 3D renders by RikoDZN — posed, lit and rendered in Blender (EEVEE) and finished in Photoshop.">
@@ -61,14 +62,14 @@
 <div class="isl-end">
 <span class="isl-live mono" aria-hidden="true"><i></i>Open</span>
 <a class="b b-a isl-cta" href="https://getskystudio.com/shop/riko">Order</a>
-<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" data-onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </div>
 </div>
 <div class="isl-menu">
-<a class="isl-link" href="#make" onClick="{{ closeIsl }}">Work</a>
-<a class="isl-link" href="prices.html" onClick="{{ closeIsl }}">Prices</a>
-<a class="isl-link" href="about.html" onClick="{{ closeIsl }}">Process</a>
-<a class="isl-link" href="about.html#about" onClick="{{ closeIsl }}">About</a>
+<a class="isl-link" href="#make" data-onClick="{{ closeIsl }}">Work</a>
+<a class="isl-link" href="prices.html" data-onClick="{{ closeIsl }}">Prices</a>
+<a class="isl-link" href="about.html" data-onClick="{{ closeIsl }}">Process</a>
+<a class="isl-link" href="about.html#about" data-onClick="{{ closeIsl }}">About</a>
 <button type="button" class="isl-link th-row" data-theme-toggle><span class="th-n1">Light mode</span><span class="th-n2">Black &amp; gold</span><span class="th-n3">Dark mode</span></button>
 </div>
 <span class="isl-prog" aria-hidden="true"></span>
@@ -97,62 +98,62 @@
 </nav>
 <article class="ch" aria-labelledby="ch-a">
 <div class="ch-stage">
-<div class="ch-frame"><img class="ch-img" src="images/w18-entity-hunters-lg.webp" alt="Entity Hunters map key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Map key art example full size" onClick="{{ ch.a.open }}"></button></div>
+<div class="ch-frame"><img class="ch-img" src="images/w18-entity-hunters-lg.webp" alt="Entity Hunters map key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Map key art example full size" data-onClick="{{ ch.a.open }}"></button></div>
 <div class="ch-ui">
 <p class="ch-n mono"><span class="ch-scroll-cue">Scroll through 4 categories ↓</span></p>
 <h2 class="ch-t" id="ch-a">Map<span>key art</span></h2>
 <p class="ch-d">The image players see first in Discover. Landscape and portrait key art, lobby backgrounds and update art for your island. Usually delivered in a week.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$125</b></p>
-<div class="ch-act"><a class="b b-a" href="prices.html" onClick="{{ ch.a.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+<div class="ch-act"><a class="b b-a" href="prices.html" data-onClick="{{ ch.a.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
 </div>
-<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.a.s0 }}" aria-label="Open Bfast Lobby"><img src="images/w26-bfast-lobby-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Bfast Lobby</span></button><button type="button" class="ch-th" onClick="{{ ch.a.s1 }}" aria-label="Open TQ4 Party Royale"><img src="images/w09-party-royale-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">TQ4 Party Royale</span></button></div>
+<div class="ch-side"><button type="button" class="ch-th" data-onClick="{{ ch.a.s0 }}" aria-label="Open Bfast Lobby"><img src="images/w26-bfast-lobby-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Bfast Lobby</span></button><button type="button" class="ch-th" data-onClick="{{ ch.a.s1 }}" aria-label="Open TQ4 Party Royale"><img src="images/w09-party-royale-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">TQ4 Party Royale</span></button></div>
 <div class="ch-bar t" aria-hidden="true"></div><div class="ch-bar b" aria-hidden="true"></div><div class="ch-cut" aria-hidden="true"></div>
 </div>
 </article>
 <article class="ch" aria-labelledby="ch-b">
 <div class="ch-stage">
-<div class="ch-frame"><img class="ch-img" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View YouTube thumbnails example full size" onClick="{{ ch.b.open }}"></button></div>
+<div class="ch-frame"><img class="ch-img" src="images/w05-loadouts-lg.webp" alt="Loadouts thumbnail by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View YouTube thumbnails example full size" data-onClick="{{ ch.b.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-b">YouTube<span>thumbnails</span></h2>
 <p class="ch-d">Thumbnails built to win the click, with A/B versions so you can test which one does. Usually delivered in 1–2 days.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$40</b></p>
-<div class="ch-act"><a class="b b-a" href="prices.html" onClick="{{ ch.b.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+<div class="ch-act"><a class="b b-a" href="prices.html" data-onClick="{{ ch.b.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
 </div>
-<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.b.s0 }}" aria-label="Open Clutch IQ"><img src="images/w16-clutch-iq-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Clutch IQ</span></button><button type="button" class="ch-th" onClick="{{ ch.b.s1 }}" aria-label="Open Hide &amp; Seek"><img src="images/w08-hide-seek-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Hide &amp; Seek</span></button></div>
+<div class="ch-side"><button type="button" class="ch-th" data-onClick="{{ ch.b.s0 }}" aria-label="Open Clutch IQ"><img src="images/w16-clutch-iq-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Clutch IQ</span></button><button type="button" class="ch-th" data-onClick="{{ ch.b.s1 }}" aria-label="Open Hide &amp; Seek"><img src="images/w08-hide-seek-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Hide &amp; Seek</span></button></div>
 <div class="ch-bar t" aria-hidden="true"></div><div class="ch-bar b" aria-hidden="true"></div><div class="ch-cut" aria-hidden="true"></div>
 </div>
 </article>
 <article class="ch" aria-labelledby="ch-c">
 <div class="ch-stage">
-<div class="ch-frame"><img class="ch-img" src="images/w14-eclipse-lg.webp" alt="Eclipse wallpaper by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Wallpapers &amp; renders example full size" onClick="{{ ch.c.open }}"></button></div>
+<div class="ch-frame"><img class="ch-img" src="images/w14-eclipse-lg.webp" alt="Eclipse wallpaper by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Wallpapers &amp; renders example full size" data-onClick="{{ ch.c.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-c">Wallpapers<span>&amp; renders</span></h2>
 <p class="ch-d">High-res wallpapers and 3D renders, starring your own skin or character, for desktop and phone. Usually delivered in a week.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$75</b></p>
-<div class="ch-act"><a class="b b-a" href="prices.html" onClick="{{ ch.c.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+<div class="ch-act"><a class="b b-a" href="prices.html" data-onClick="{{ ch.c.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
 </div>
-<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.c.s0 }}" aria-label="Open Sea Queen"><img src="images/w13-sea-queen-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Sea Queen</span></button><button type="button" class="ch-th" onClick="{{ ch.c.s1 }}" aria-label="Open Crowd Render"><img src="images/w03-crowd-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Crowd Render</span></button></div>
+<div class="ch-side"><button type="button" class="ch-th" data-onClick="{{ ch.c.s0 }}" aria-label="Open Sea Queen"><img src="images/w13-sea-queen-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Sea Queen</span></button><button type="button" class="ch-th" data-onClick="{{ ch.c.s1 }}" aria-label="Open Crowd Render"><img src="images/w03-crowd-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Crowd Render</span></button></div>
 <div class="ch-bar t" aria-hidden="true"></div><div class="ch-bar b" aria-hidden="true"></div><div class="ch-cut" aria-hidden="true"></div>
 </div>
 </article>
 <article class="ch" aria-labelledby="ch-d">
 <div class="ch-stage">
-<div class="ch-frame"><img class="ch-img" src="images/w09-party-royale-lg.webp" alt="TQ4 Party Royale key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Launch kits example full size" onClick="{{ ch.d.open }}"></button></div>
+<div class="ch-frame"><img class="ch-img" src="images/w09-party-royale-lg.webp" alt="TQ4 Party Royale key art by RikoDZN" loading="lazy" decoding="async"><div class="ch-fx" aria-hidden="true"><i class="ray"></i><i class="ray r2"></i><i class="dust"></i><i class="dust d2"></i></div><button type="button" class="ch-big" aria-label="View Launch kits example full size" data-onClick="{{ ch.d.open }}"></button></div>
 <div class="ch-ui">
 <h2 class="ch-t" id="ch-d">Launch<span>kits</span></h2>
 <p class="ch-d">Matching key art, lobby, portrait and update art in one order, for a launch or a whole season. Bigger orders take longer, and you get a delivery date before I start.</p>
 <div class="ch-row">
 <p class="ch-p"><span class="mono">From</span><b>$175</b></p>
-<div class="ch-act"><a class="b b-a" href="prices.html" onClick="{{ ch.d.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
+<div class="ch-act"><a class="b b-a" href="prices.html" data-onClick="{{ ch.d.go }}">See prices</a><a class="b b-g" href="mailto:dznriko061@gmail.com?subject=My%20budget">Name your budget</a></div>
 </div>
 </div>
-<div class="ch-side"><button type="button" class="ch-th" onClick="{{ ch.d.s0 }}" aria-label="Open Winter Zipline"><img src="images/w11-winter-zipline-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Winter Zipline</span></button><button type="button" class="ch-th" onClick="{{ ch.d.s1 }}" aria-label="Open Duck Squad"><img src="images/w07-duck-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Duck Squad</span></button></div>
+<div class="ch-side"><button type="button" class="ch-th" data-onClick="{{ ch.d.s0 }}" aria-label="Open Winter Zipline"><img src="images/w11-winter-zipline-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Winter Zipline</span></button><button type="button" class="ch-th" data-onClick="{{ ch.d.s1 }}" aria-label="Open Duck Squad"><img src="images/w07-duck-sm.webp" alt="" loading="lazy" decoding="async"><span class="mono">Duck Squad</span></button></div>
 <div class="ch-bar t" aria-hidden="true"></div><div class="ch-bar b" aria-hidden="true"></div><div class="ch-cut" aria-hidden="true"></div>
 </div>
 </article>
@@ -173,10 +174,10 @@
 <p class="note rv">Browse the key art, hold anywhere on a piece to zoom into the detail, or click to see it full size.</p>
 </div>
 <div class="wk-pin">
-<div class="wk-stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected work. Use the arrow keys to browse." onKeyDown="{{ wkKey }}">
+<div class="wk-stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected work. Use the arrow keys to browse." data-onKeyDown="{{ wkKey }}">
 <div class="wk-amb" aria-hidden="true"><sc-for list="{{ wkItems }}" as="w" hint-placeholder-count="8"><img class="{{ w.cls }}" src="{{ w.sm }}" alt="" loading="lazy" decoding="async"></sc-for></div>
-<div class="wk-scr" onPointerDown="{{ wkDown }}" onPointerMove="{{ wkMove }}" onPointerUp="{{ wkUp }}" onPointerCancel="{{ wkUp }}" onPointerLeave="{{ wkLeave }}" onContextMenu="{{ wkCtx }}">
-<div class="wk-fb" aria-hidden="true"><sc-for list="{{ wkItems }}" as="w" hint-placeholder-count="8"><img class="{{ w.cls }}" src="{{ w.src }}" alt="" loading="lazy" decoding="async" draggable="false" onLoad="{{ w.load }}"></sc-for></div>
+<div class="wk-scr" data-onPointerDown="{{ wkDown }}" data-onPointerMove="{{ wkMove }}" data-onPointerUp="{{ wkUp }}" data-onPointerCancel="{{ wkUp }}" data-onPointerLeave="{{ wkLeave }}" data-onContextMenu="{{ wkCtx }}">
+<div class="wk-fb" aria-hidden="true"><sc-for list="{{ wkItems }}" as="w" hint-placeholder-count="8"><img class="{{ w.cls }}" src="{{ w.src }}" alt="" loading="lazy" decoding="async" draggable="false" data-onLoad="{{ w.load }}"></sc-for></div>
 <canvas class="wk-gl" aria-hidden="true"></canvas>
 <div class="wk-shade" aria-hidden="true"></div>
 <i class="wk-gloss" aria-hidden="true"></i>
@@ -185,7 +186,7 @@
 <div class="wk-ui">
 <div class="wk-top">
 <p class="wk-count mono"><b>{{ wkN }}</b><span>/ 08</span></p>
-<div class="wk-tr"><p class="wk-hint mono" aria-hidden="true"><span class="m">{{ wkHint }}</span><span class="t">{{ wkHintT }}</span></p><button type="button" class="wk-skip mono" aria-label="Skip to the archive" onClick="{{ wkSkip }}">Skip<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button></div>
+<div class="wk-tr"><p class="wk-hint mono" aria-hidden="true"><span class="m">{{ wkHint }}</span><span class="t">{{ wkHintT }}</span></p><button type="button" class="wk-skip mono" aria-label="Skip to the archive" data-onClick="{{ wkSkip }}">Skip<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button></div>
 </div>
 <div class="wk-bot">
 <div class="wk-row">
@@ -196,12 +197,12 @@
 <p class="wk-desc">{{ wkDesc }}</p>
 </div>
 <div class="wk-act">
-<div class="wk-nav"><button type="button" class="wk-nb" aria-label="Previous piece" onClick="{{ wkPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="wk-nb" aria-label="Next piece" onClick="{{ wkNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
-<button type="button" class="b b-g wk-view" onClick="{{ wkView }}">View full size</button>
+<div class="wk-nav"><button type="button" class="wk-nb" aria-label="Previous piece" data-onClick="{{ wkPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="wk-nb" aria-label="Next piece" data-onClick="{{ wkNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+<button type="button" class="b b-g wk-view" data-onClick="{{ wkView }}">View full size</button>
 <a class="b b-a" href="https://getskystudio.com/shop/riko">Order like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 </div>
 </div>
-<div class="wk-strip"><sc-for list="{{ wkItems }}" as="w" hint-placeholder-count="8"><button type="button" class="wk-th {{ w.cls }}" aria-label="{{ w.label }}" aria-current="{{ w.cur }}" onClick="{{ w.go }}"><img src="{{ w.sm }}" alt="" loading="lazy" decoding="async" draggable="false" onLoad="{{ w.smLoad }}"></button></sc-for><span class="wk-bar" aria-hidden="true"><i></i></span></div>
+<div class="wk-strip"><sc-for list="{{ wkItems }}" as="w" hint-placeholder-count="8"><button type="button" class="wk-th {{ w.cls }}" aria-label="{{ w.label }}" aria-current="{{ w.cur }}" data-onClick="{{ w.go }}"><img src="{{ w.sm }}" alt="" loading="lazy" decoding="async" draggable="false" data-onLoad="{{ w.smLoad }}"></button></sc-for><span class="wk-bar" aria-hidden="true"><i></i></span></div>
 </div>
 </div>
 </div>
@@ -243,11 +244,11 @@
 <div>
 <h2 class="h2 rv-h"><span class="w"><span class="wi">Every</span></span> <span class="w"><span class="wi" style="--wi: 1">piece</span></span></h2>
 </div>
-<div class="filt rv-g"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" class="fp {{ f.cls }}" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}<span class="mono">{{ f.n }}</span></button></sc-for></div>
+<div class="filt rv-g"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" class="fp {{ f.cls }}" aria-pressed="{{ f.pressed }}" data-onClick="{{ f.pick }}">{{ f.label }}<span class="mono">{{ f.n }}</span></button></sc-for></div>
 </div>
-<div class="grid-w" onMouseMove="{{ spot }}" onMouseLeave="{{ unspot }}">
+<div class="grid-w" data-onMouseMove="{{ spot }}" data-onMouseLeave="{{ unspot }}">
 <div class="grid" data-f="{{ filt }}">
-<sc-for list="{{ archive }}" as="x" hint-placeholder-count="30"><figure class="g rv-i {{ x.size }}" data-c="{{ x.c }}"><button type="button" class="g-btn" onClick="{{ x.open }}" aria-label="{{ x.label }}"><img src="{{ x.src }}" alt="{{ x.alt }}" loading="lazy" decoding="async"><span class="g-cap"><span class="g-id mono">{{ x.id }}</span><span class="g-name">{{ x.name }}</span><span class="g-cat mono">{{ x.cat }}</span></span></button></figure></sc-for>
+<sc-for list="{{ archive }}" as="x" hint-placeholder-count="30"><figure class="g rv-i {{ x.size }}" data-c="{{ x.c }}"><button type="button" class="g-btn" data-onClick="{{ x.open }}" aria-label="{{ x.label }}"><img src="{{ x.src }}" alt="{{ x.alt }}" loading="lazy" decoding="async"><span class="g-cap"><span class="g-id mono">{{ x.id }}</span><span class="g-name">{{ x.name }}</span><span class="g-cat mono">{{ x.cat }}</span></span></button></figure></sc-for>
 </div>
 <div class="spot" aria-hidden="true"></div>
 </div>
@@ -274,8 +275,8 @@
 <div class="wrap">
 <h2 class="cta-h rv-h"><span class="w"><span class="wi" style="--wi: 0">Want</span></span> <span class="w"><span class="wi" style="--wi: 1">art</span></span> <span class="w"><span class="wi" style="--wi: 2">like</span></span> <span class="w"><span class="wi" style="--wi: 3">this?</span></span></h2>
 <div class="cta-row rv-g">
-<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<a class="b b-g b-xl mag" href="prices.html" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See prices</a>
+<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="b b-g b-xl mag" href="prices.html" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">See prices</a>
 </div>
 <p class="cta-dm rv">Or order by DM: <a class="tl" href="https://x.com/DznRiko" rel="me noopener">message me on X</a>.</p>
 
@@ -294,22 +295,22 @@
 </footer>
 
 <!-- ART VIEWER -->
-<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" onClick="{{ lbBackdrop }}" onKeyDown="{{ lbKey }}">
+<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" data-onClick="{{ lbBackdrop }}" data-onKeyDown="{{ lbKey }}">
 <div>
-<div class="lbx-vp" onClick="{{ lbZoom }}" onPointerMove="{{ lbPan }}" onPointerLeave="{{ lbPanReset }}">
-<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" onPointerDown="{{ lbSwDown }}" onPointerUp="{{ lbSwUp }}">
+<div class="lbx-vp" data-onClick="{{ lbZoom }}" data-onPointerMove="{{ lbPan }}" data-onPointerLeave="{{ lbPanReset }}">
+<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" data-onPointerDown="{{ lbSwDown }}" data-onPointerUp="{{ lbSwUp }}">
 <span class="lbx-zhint mono" aria-hidden="true">Click to zoom 2×</span>
 </div>
 <div class="lbx-bar">
 <div><span class="lbx-meta mono">{{ lb.id }} · {{ lb.cat }} · {{ lb.price }}</span><p class="lbx-name">{{ lb.name }}</p></div>
 <div class="lbx-btns">
-<button type="button" class="b b-g lbx-zm" onClick="{{ lbZoom }}">Zoom 2×</button>
+<button type="button" class="b b-g lbx-zm" data-onClick="{{ lbZoom }}">Zoom 2×</button>
 <a class="b b-g lbx-neg" href="mailto:dznriko061@gmail.com?subject={{ lb.subj }}">Name your budget</a>
 <a class="b b-a lbx-order" href="https://getskystudio.com/shop/riko">Order like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<button type="button" class="lbx-b" aria-label="Previous piece" onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Previous piece" data-onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <span class="lbx-pos mono">{{ lb.pos }} / {{ lb.total }}</span>
-<button type="button" class="lbx-b" aria-label="Next piece" onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<button type="button" class="lbx-b" aria-label="Close viewer" onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Next piece" data-onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Close viewer" data-onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>
 </div>
@@ -321,6 +322,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=bfde7e1f"></script>
+<script defer src="site.js?v=9a15a8d8"></script>
 </body>
 </html>

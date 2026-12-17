@@ -8,6 +8,8 @@ import sys
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'full.html')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 full = open(SRC, encoding='utf-8').read()
+# full.html is the working file, not a public page: it carries a noindex tag that the built pages must not get.
+full = full.replace('<meta name="robots" content="noindex" data-dev>\n', '')
 # Stamp the footer's "Updated <month year>" with the month of this build.
 import datetime, re as _re
 _now = datetime.date.today()
@@ -112,6 +114,34 @@ head_part = (
     + THEME_BOOT
     + head_part[style_m.end():]
 )
+
+# Content Security Policy. GitHub Pages cannot send security headers, so the policy goes in a <meta> at the top of
+# every page: only this site's own files may run or load, plus Google Fonts. Every inline <script> left in a page is
+# allowed by its hash, computed here at build time. To load anything from another host (a CDN script, an analytics
+# tool, an embed), add that host to the right line below, or the browser will block it.
+import base64
+CSP = [
+    "default-src 'self'",
+    "script-src 'self' {hashes}",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob:",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+    "frame-src 'none'",
+]
+
+
+def add_csp(html):
+    hashes = ' '.join(
+        "'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
+        for m in re.finditer(r'<script>([\s\S]*?)</script>', html))
+    meta = '<meta http-equiv="Content-Security-Policy" content="%s">' % '; '.join(CSP).format(hashes=hashes)
+    assert html.count('<meta charset="utf-8">') == 1
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta, 1)
+
 
 # Extract the inline <script> blocks after </template> + FIX_JS into site.js.
 script_matches = list(re.finditer(r'<script>([\s\S]*?)</script>', tail_part))
@@ -263,6 +293,8 @@ for page, cfg in PAGES.items():
         assert '<div class="ld"' in s and 'hw-first' in site_js, 'index.html: missing loader or .hw-first logic'
 
     page_html[page] = s
+    s = re.sub(r'\son([A-Za-z]+)="\{\{', r' data-on\1="{{', s)  # see the note on event holes in the runtime
+    s = add_csp(s)
     open(os.path.join(OUT, page), 'w', encoding='utf-8').write(s)
     print(f'{page:<12} sections: {cfg["keep"]}  size {len(s) / 1024:.1f} KB')
 

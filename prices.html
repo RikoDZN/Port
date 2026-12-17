@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gRWg/PKdJlSMzKF62ibfa99olpqyZGYtup+LNofxsSE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prices · RikoDZN</title>
 <meta name="description" content="Pricing for Fortnite and UEFN thumbnails (from $40), map key art (from $125), packs and add-ons by RikoDZN. Starting prices are negotiable — share your budget.">
@@ -61,14 +62,14 @@
 <div class="isl-end">
 <span class="isl-live mono" aria-hidden="true"><i></i>Open</span>
 <a class="b b-a isl-cta" href="https://getskystudio.com/shop/riko">Order</a>
-<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" data-onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </div>
 </div>
 <div class="isl-menu">
-<a class="isl-link" href="work.html" onClick="{{ closeIsl }}">Work</a>
-<a class="isl-link" href="#services" onClick="{{ closeIsl }}">Prices</a>
-<a class="isl-link" href="about.html" onClick="{{ closeIsl }}">Process</a>
-<a class="isl-link" href="about.html#about" onClick="{{ closeIsl }}">About</a>
+<a class="isl-link" href="work.html" data-onClick="{{ closeIsl }}">Work</a>
+<a class="isl-link" href="#services" data-onClick="{{ closeIsl }}">Prices</a>
+<a class="isl-link" href="about.html" data-onClick="{{ closeIsl }}">Process</a>
+<a class="isl-link" href="about.html#about" data-onClick="{{ closeIsl }}">About</a>
 <button type="button" class="isl-link th-row" data-theme-toggle><span class="th-n1">Light mode</span><span class="th-n2">Black &amp; gold</span><span class="th-n3">Dark mode</span></button>
 </div>
 <span class="isl-prog" aria-hidden="true"></span>
@@ -115,7 +116,7 @@
 <div class="eta-c eta-w"><dt>Bundles &amp; plans</dt><dd>Longer. You get a delivery date before I start.</dd></div>
 </dl>
 </div>
-<div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
+<div class="tabs rv-g"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" class="fp {{ t.cls }}" aria-pressed="{{ t.pressed }}" data-onClick="{{ t.pick }}">{{ t.label }}<span class="mono">{{ t.n }}</span></button></sc-for></div>
 <div class="cards {{ svcCls }}" data-t="{{ tab }}">
 <sc-for list="{{ svc }}" as="it" hint-placeholder-count="6"><article class="card" data-t="{{ it.t }}" style="--i: {{ it.ti }}"><div class="card-img"><img src="{{ it.img }}" alt="{{ it.alt }}" width="960" height="540" loading="lazy" decoding="async"><sc-if value="{{ it.hasSave }}" hint-placeholder-val="{{ false }}"><span class="card-save mono">Save {{ it.save }}</span></sc-if></div><div class="card-body"><span class="card-work mono">{{ it.work }}</span><h3 class="card-name">{{ it.name }}</h3><p class="card-desc">{{ it.desc }}</p><ul class="card-perks" aria-label="Included"><li>Posed, lit &amp; rendered in Blender (EEVEE) + Photoshop</li><li>2 revision rounds included</li><li>Price open to your budget — just ask</li></ul><div class="card-foot"><span class="card-price">{{ it.price }}</span><span class="card-note mono">{{ it.note }}</span></div><div class="card-links"><a class="card-lnk pri" href="https://getskystudio.com/shop/riko">Order on Sky ↗</a><a class="card-lnk" href="mailto:dznriko061@gmail.com?subject={{ it.subj }}">Name your budget</a></div></div></article></sc-for>
 </div>
@@ -149,7 +150,7 @@
 <p class="bud-d">Every price on this page is a starting point, not a wall. Tell me what you need and what you can spend, and we&#39;ll negotiate something that works for both of us.</p>
 </div>
 <div class="bud-act">
-<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Name your budget</a>
+<a class="b b-a mag bud-mail" href="mailto:dznriko061@gmail.com?subject=My%20budget" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Name your budget</a>
 </div>
 <div class="bud-build" aria-label="Quick ballpark budget builder">
 <p class="mono" style="margin:0;color:rgba(8,6,12,0.78)">Quick ballpark builder — tap what you need:</p>
@@ -212,13 +213,13 @@
 <div class="wrap">
 <h2 class="cta-h rv-h"><span class="w"><span class="wi">Give</span></span> <span class="w"><span class="wi" style="--wi: 1">your</span></span> <span class="w"><span class="wi" style="--wi: 2">map</span></span> <span class="w"><span class="wi" style="--wi: 3">the</span></span> <span class="w"><span class="wi" style="--wi: 4">art</span></span> <span class="w"><span class="wi" style="--wi: 5">it</span></span> <span class="w"><em class="wi" style="--wi: 6">deserves.</em></span></h2>
 <div class="cta-row rv-g">
-<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<a class="b b-g b-xl mag" href="mailto:dznriko061@gmail.com?subject=My%20budget" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Name your budget</a>
+<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="b b-g b-xl mag" href="mailto:dznriko061@gmail.com?subject=My%20budget" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Name your budget</a>
 </div>
 <p class="cta-dm rv">Or order by DM: <a class="tl" href="https://x.com/DznRiko" rel="me noopener">message me on X</a>.</p>
 <div class="q2">
-<article class="qc rv"><h3>Solo queue</h3><p class="qc-d">For creators. Thumbnails from $40, map key art from $125. Pick an item or a plan in my Sky shop and order in a few clicks, or DM me on X. On a budget? Tell me and we&#39;ll work it out.</p><div class="qc-acts"><a class="b b-g mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky</a><a class="b b-g mag" href="https://x.com/DznRiko" rel="me noopener" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">DM me on X</a></div></article>
-<article class="qc rv" style="--d: 120ms"><h3>Squad queue</h3><p class="qc-d">For studios and map teams. Island kits from $239, the Season Pack and the monthly plan. Bigger projects are quoted in chat before I start.</p><div class="qc-acts"><a class="b b-g mag" href="mailto:dznriko061@gmail.com" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg>dznriko061@gmail.com</a><button type="button" class="b b-g copy-em" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy</button></div></article>
+<article class="qc rv"><h3>Solo queue</h3><p class="qc-d">For creators. Thumbnails from $40, map key art from $125. Pick an item or a plan in my Sky shop and order in a few clicks, or DM me on X. On a budget? Tell me and we&#39;ll work it out.</p><div class="qc-acts"><a class="b b-g mag" href="https://getskystudio.com/shop/riko" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Order on Sky</a><a class="b b-g mag" href="https://x.com/DznRiko" rel="me noopener" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">DM me on X</a></div></article>
+<article class="qc rv" style="--d: 120ms"><h3>Squad queue</h3><p class="qc-d">For studios and map teams. Island kits from $239, the Season Pack and the monthly plan. Bigger projects are quoted in chat before I start.</p><div class="qc-acts"><a class="b b-g mag" href="mailto:dznriko061@gmail.com" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg>dznriko061@gmail.com</a><button type="button" class="b b-g copy-em" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy</button></div></article>
 </div>
 </div>
 </section>
@@ -235,22 +236,22 @@
 </footer>
 
 <!-- ART VIEWER -->
-<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" onClick="{{ lbBackdrop }}" onKeyDown="{{ lbKey }}">
+<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" data-onClick="{{ lbBackdrop }}" data-onKeyDown="{{ lbKey }}">
 <div>
-<div class="lbx-vp" onClick="{{ lbZoom }}" onPointerMove="{{ lbPan }}" onPointerLeave="{{ lbPanReset }}">
-<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" onPointerDown="{{ lbSwDown }}" onPointerUp="{{ lbSwUp }}">
+<div class="lbx-vp" data-onClick="{{ lbZoom }}" data-onPointerMove="{{ lbPan }}" data-onPointerLeave="{{ lbPanReset }}">
+<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" data-onPointerDown="{{ lbSwDown }}" data-onPointerUp="{{ lbSwUp }}">
 <span class="lbx-zhint mono" aria-hidden="true">Click to zoom 2×</span>
 </div>
 <div class="lbx-bar">
 <div><span class="lbx-meta mono">{{ lb.id }} · {{ lb.cat }} · {{ lb.price }}</span><p class="lbx-name">{{ lb.name }}</p></div>
 <div class="lbx-btns">
-<button type="button" class="b b-g lbx-zm" onClick="{{ lbZoom }}">Zoom 2×</button>
+<button type="button" class="b b-g lbx-zm" data-onClick="{{ lbZoom }}">Zoom 2×</button>
 <a class="b b-g lbx-neg" href="mailto:dznriko061@gmail.com?subject={{ lb.subj }}">Name your budget</a>
 <a class="b b-a lbx-order" href="https://getskystudio.com/shop/riko">Order like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<button type="button" class="lbx-b" aria-label="Previous piece" onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Previous piece" data-onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <span class="lbx-pos mono">{{ lb.pos }} / {{ lb.total }}</span>
-<button type="button" class="lbx-b" aria-label="Next piece" onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<button type="button" class="lbx-b" aria-label="Close viewer" onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Next piece" data-onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Close viewer" data-onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>
 </div>
@@ -262,6 +263,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=bfde7e1f"></script>
+<script defer src="site.js?v=9a15a8d8"></script>
 </body>
 </html>

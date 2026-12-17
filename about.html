@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gRWg/PKdJlSMzKF62ibfa99olpqyZGYtup+LNofxsSE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · RikoDZN</title>
 <meta name="description" content="How RikoDZN creates Fortnite and UEFN key art in Blender (EEVEE) and Photoshop, plus project process and contact details.">
@@ -61,14 +62,14 @@
 <div class="isl-end">
 <span class="isl-live mono" aria-hidden="true"><i></i>Open</span>
 <a class="b b-a isl-cta" href="https://getskystudio.com/shop/riko">Order</a>
-<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<button type="button" class="isl-btn" aria-expanded="{{ islAria }}" aria-label="Menu" data-onClick="{{ toggleIsl }}"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </div>
 </div>
 <div class="isl-menu">
-<a class="isl-link" href="work.html" onClick="{{ closeIsl }}">Work</a>
-<a class="isl-link" href="prices.html" onClick="{{ closeIsl }}">Prices</a>
-<a class="isl-link" href="#process" onClick="{{ closeIsl }}">Process</a>
-<a class="isl-link" href="#about" onClick="{{ closeIsl }}">About</a>
+<a class="isl-link" href="work.html" data-onClick="{{ closeIsl }}">Work</a>
+<a class="isl-link" href="prices.html" data-onClick="{{ closeIsl }}">Prices</a>
+<a class="isl-link" href="#process" data-onClick="{{ closeIsl }}">Process</a>
+<a class="isl-link" href="#about" data-onClick="{{ closeIsl }}">About</a>
 <button type="button" class="isl-link th-row" data-theme-toggle><span class="th-n1">Light mode</span><span class="th-n2">Black &amp; gold</span><span class="th-n3">Dark mode</span></button>
 </div>
 <span class="isl-prog" aria-hidden="true"></span>
@@ -191,8 +192,8 @@
 <div class="wrap">
 <h2 class="cta-h rv-h"><span class="w"><span class="wi" style="--wi: 0">Ready</span></span> <span class="w"><span class="wi" style="--wi: 1">to</span></span> <span class="w"><span class="wi" style="--wi: 2">start</span></span> <span class="w"><span class="wi" style="--wi: 3">a</span></span> <span class="w"><span class="wi" style="--wi: 4">piece?</span></span></h2>
 <div class="cta-row rv-g">
-<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<a class="b b-g b-xl mag" href="prices.html" onMouseMove="{{ mag }}" onMouseLeave="{{ unmag }}">See prices</a>
+<a class="b b-a b-xl mag" href="https://getskystudio.com/shop/riko" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">Order on Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="b b-g b-xl mag" href="prices.html" data-onMouseMove="{{ mag }}" data-onMouseLeave="{{ unmag }}">See prices</a>
 </div>
 <p class="cta-dm rv">Or order by DM: <a class="tl" href="https://x.com/DznRiko" rel="me noopener">message me on X</a>.</p>
 
@@ -211,22 +212,22 @@
 </footer>
 
 <!-- ART VIEWER -->
-<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" onClick="{{ lbBackdrop }}" onKeyDown="{{ lbKey }}">
+<dialog class="lbx" aria-label="Artwork viewer" tabindex="-1" data-onClick="{{ lbBackdrop }}" data-onKeyDown="{{ lbKey }}">
 <div>
-<div class="lbx-vp" onClick="{{ lbZoom }}" onPointerMove="{{ lbPan }}" onPointerLeave="{{ lbPanReset }}">
-<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" onPointerDown="{{ lbSwDown }}" onPointerUp="{{ lbSwUp }}">
+<div class="lbx-vp" data-onClick="{{ lbZoom }}" data-onPointerMove="{{ lbPan }}" data-onPointerLeave="{{ lbPanReset }}">
+<img class="lbx-img {{ lb.k }}" src="{{ lb.src }}" alt="{{ lb.alt }}" loading="lazy" decoding="async" draggable="false" data-onPointerDown="{{ lbSwDown }}" data-onPointerUp="{{ lbSwUp }}">
 <span class="lbx-zhint mono" aria-hidden="true">Click to zoom 2×</span>
 </div>
 <div class="lbx-bar">
 <div><span class="lbx-meta mono">{{ lb.id }} · {{ lb.cat }} · {{ lb.price }}</span><p class="lbx-name">{{ lb.name }}</p></div>
 <div class="lbx-btns">
-<button type="button" class="b b-g lbx-zm" onClick="{{ lbZoom }}">Zoom 2×</button>
+<button type="button" class="b b-g lbx-zm" data-onClick="{{ lbZoom }}">Zoom 2×</button>
 <a class="b b-g lbx-neg" href="mailto:dznriko061@gmail.com?subject={{ lb.subj }}">Name your budget</a>
 <a class="b b-a lbx-order" href="https://getskystudio.com/shop/riko">Order like this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
-<button type="button" class="lbx-b" aria-label="Previous piece" onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Previous piece" data-onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <span class="lbx-pos mono">{{ lb.pos }} / {{ lb.total }}</span>
-<button type="button" class="lbx-b" aria-label="Next piece" onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<button type="button" class="lbx-b" aria-label="Close viewer" onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Next piece" data-onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" class="lbx-b" aria-label="Close viewer" data-onClick="{{ lbClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 </div>
 </div>
@@ -238,6 +239,6 @@
 </div>
 </template>
 <noscript><p style="color:#F4F1EA;font-family:system-ui,sans-serif;padding:40px">RikoDZN — Fortnite &amp; UEFN key art. This portfolio needs JavaScript. Order at <a style="color:#D9FF3F" href="https://getskystudio.com/shop/riko">getskystudio.com/shop/riko</a>.</p></noscript>
-<script defer src="site.js?v=bfde7e1f"></script>
+<script defer src="site.js?v=9a15a8d8"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex" data-dev>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RikoDZN — Fortnite &amp; UEFN Key Art</title>
 <meta name="description" content="RikoDZN: Fortnite and UEFN key art, thumbnails and 3D renders for creators, map makers and studios. Thumbnails from $40, map key art from $125.">
@@ -6576,7 +6577,10 @@ class Component extends DCLogic {
     var h = {}, ta = [];
     Array.from(node.attributes).forEach(function (a) {
       if (a.name.indexOf('hint-') === 0) return;
-      if (/^on[a-z]+$/.test(a.name) && /\{\{/.test(a.value)) { h[a.name.slice(2)] = hole(a.value, scope); return; }
+      // Event holes: onClick="{{ fn }}" in this file; split.py renames them to data-onclick in the built pages so the
+      // pages carry no inline event-handler attributes at all (the Content Security Policy blocks those).
+      var en = a.name.indexOf('data-on') === 0 ? a.name.slice(5) : a.name;
+      if (/^on[a-z]+$/.test(en) && /\{\{/.test(a.value)) { h[en.slice(2)] = hole(a.value, scope); return; }
       el.setAttribute(a.name, fill(a.value, scope));
       ta.push(a.name);
     });

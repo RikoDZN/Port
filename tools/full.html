@@ -3003,11 +3003,12 @@ a:hover{color:inherit}
 .th-tog{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-left:6px;padding:0;border:1px solid rgba(255,255,255,0.14);border-radius:50%;background:rgba(255,255,255,0.05);color:var(--ink-2);cursor:pointer;transition:color 0.2s,border-color 0.2s,background 0.2s}
 .th-tog:hover{color:var(--ink);border-color:rgba(255,140,205,0.6);background:rgba(255,92,138,0.14)}
 .th-tog svg{width:17px;height:17px}
-.th-moon,.th-l-light{display:none}
-html[data-theme="light"] .th-moon{display:block}
-html[data-theme="light"] .th-sun{display:none}
-html[data-theme="light"] .th-l-light{display:inline}
-html[data-theme="light"] .th-l-dark{display:none}
+/* Three looks: dark (default), light, gold. The button always shows the NEXT one: sun = light, gem = gold, moon = dark. */
+.th-gem,.th-moon,.th-n2,.th-n3{display:none}
+html[data-theme="light"] .th-sun,html[data-theme="gold"] .th-sun,html[data-theme="light"] .th-n1,html[data-theme="gold"] .th-n1{display:none}
+html[data-theme="light"] .th-gem,html[data-theme="gold"] .th-moon{display:block}
+html[data-theme="light"] .th-n2,html[data-theme="gold"] .th-n3{display:inline}
+.v2{--gl-a:#FFB547;--gl-c:#9B5CFF}
 button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:pointer}
 
 .ch-scroll-cue{color:var(--ink)}
@@ -3081,7 +3082,7 @@ button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;l
 <a href="#services">Prices</a>
 <a href="#process">Process</a>
 <a href="#about">About</a>
-<button type="button" class="th-tog" data-theme-toggle aria-label="Switch between light and dark mode"><svg class="th-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg><svg class="th-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<button type="button" class="th-tog" data-theme-toggle aria-label="Change the look: dark, light, or black and gold"><svg class="th-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg><svg class="th-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"></path></svg><svg class="th-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
 </div>
 <div class="isl-end">
 <span class="isl-live mono" aria-hidden="true"><i></i>Open</span>
@@ -3094,7 +3095,7 @@ button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;l
 <a class="isl-link" href="#services" onClick="{{ closeIsl }}">Prices</a>
 <a class="isl-link" href="#process" onClick="{{ closeIsl }}">Process</a>
 <a class="isl-link" href="#about" onClick="{{ closeIsl }}">About</a>
-<button type="button" class="isl-link th-row" data-theme-toggle><span class="th-l-dark">Light mode</span><span class="th-l-light">Dark mode</span></button>
+<button type="button" class="isl-link th-row" data-theme-toggle><span class="th-n1">Light mode</span><span class="th-n2">Black &amp; gold</span><span class="th-n3">Dark mode</span></button>
 </div>
 <span class="isl-prog" aria-hidden="true"></span>
 </nav>
@@ -3540,7 +3541,7 @@ button.isl-link{width:100%;background:none;border:0;font:inherit;color:inherit;l
 <p class="fw"><span class="sr">RikoDZN</span><span aria-hidden="true" style="--k: 0">R</span><span aria-hidden="true" style="--k: 1">I</span><span aria-hidden="true" style="--k: 2">K</span><span aria-hidden="true" style="--k: 3">O</span><span aria-hidden="true" style="--k: 4">D</span><span aria-hidden="true" style="--k: 5">Z</span><span aria-hidden="true" style="--k: 6">N</span></p>
 <div class="frow">
 <span class="mono rv-t">© 2026 RikoDZN · Key art artist</span>
-<div class="flinks"><a href="#top">Back to top</a><a href="https://getskystudio.com/shop/riko">Sky shop</a><a href="https://x.com/DznRiko" rel="me noopener">X @DznRiko</a><button type="button" class="fl-copy copy-em mono" data-copy="rikodzn" data-msg="Discord username copied: rikodzn. Add me as a friend to message me." aria-label="Copy my Discord username, rikodzn">Discord: rikodzn</button><a href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a><button type="button" class="fl-copy copy-em mono" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy email</button><button type="button" class="fl-copy mono" data-theme-toggle><span class="th-l-dark">Light mode</span><span class="th-l-light">Dark mode</span></button></div>
+<div class="flinks"><a href="#top">Back to top</a><a href="https://getskystudio.com/shop/riko">Sky shop</a><a href="https://x.com/DznRiko" rel="me noopener">X @DznRiko</a><button type="button" class="fl-copy copy-em mono" data-copy="rikodzn" data-msg="Discord username copied: rikodzn. Add me as a friend to message me." aria-label="Copy my Discord username, rikodzn">Discord: rikodzn</button><a href="mailto:dznriko061@gmail.com">dznriko061@gmail.com</a><button type="button" class="fl-copy copy-em mono" data-copy="dznriko061@gmail.com" aria-label="Copy email address">Copy email</button><button type="button" class="fl-copy mono" data-theme-toggle><span class="th-n1">Light mode</span><span class="th-n2">Black &amp; gold</span><span class="th-n3">Dark mode</span></button></div>
 </div>
 </div>
 </footer>
@@ -5246,13 +5247,13 @@ class Component extends DCLogic {
       '#else',
       'precision mediump float;',
       '#endif',
-      'uniform vec2 uR;uniform float uS,uT,uP,uM,uY;uniform vec3 uA;',
+      'uniform vec2 uR;uniform float uS,uT,uP,uM,uY;uniform vec3 uA,uB,uC;',
       'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
       'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s/.875;}',
       'void main(){',
       '  vec2 P=vec2(gl_FragCoord.x,uR.y*uS-gl_FragCoord.y)/uS;',
-      '  vec3 amber=vec3(1.,.71,.28),vio=vec3(.61,.36,1.),col=vec3(0.);',
+      '  vec3 amber=uB,vio=uC,col=vec3(0.);',
       '  if(uM<.5){',
       '    float R=clamp(uR.x*.85,340.,1150.);',
       '    vec2 q=P-vec2(uR.x*.5,uY+(1.-uP)*64.+R);',
@@ -5280,8 +5281,8 @@ class Component extends DCLogic {
       '  gl_FragColor=vec4(col,max(col.r,max(col.g,col.b)));',
       '}'
     ].join('\n');
-    const hex = (v) => {
-      const m = /^#?([0-9a-f]{6})$/i.exec((v || '').trim());
+    const hex = (v, d) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec((v || '').trim()) || /^#?([0-9a-f]{6})$/i.exec(d);
       if (!m) return [1, 0.36, 0.54];
       const x = parseInt(m[1], 16);
       return [(x >> 16 & 255) / 255, (x >> 8 & 255) / 255, (x & 255) / 255];
@@ -5306,10 +5307,14 @@ class Component extends DCLogic {
         const loc = gl.getAttribLocation(pr, 'p');
         gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         const U = {};
-        ['uR', 'uS', 'uT', 'uP', 'uM', 'uY', 'uA'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+        ['uR', 'uS', 'uT', 'uP', 'uM', 'uY', 'uA', 'uB', 'uC'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
         const rays = cv.getAttribute('data-gl') === 'rays';
-        const acc = hex(getComputedStyle(host).getPropertyValue('--a'));
-        gl.uniform1f(U.uM, rays ? 1 : 0); gl.uniform3f(U.uA, acc[0], acc[1], acc[2]);
+        const cols = () => {
+          const cs = getComputedStyle(host);
+          const a = hex(cs.getPropertyValue('--a'), '#FF5C8A'), b = hex(cs.getPropertyValue('--gl-a'), '#FFB547'), c = hex(cs.getPropertyValue('--gl-c'), '#9B5CFF');
+          gl.uniform3f(U.uA, a[0], a[1], a[2]); gl.uniform3f(U.uB, b[0], b[1], b[2]); gl.uniform3f(U.uC, c[0], c[1], c[2]);
+        };
+        gl.uniform1f(U.uM, rays ? 1 : 0); cols();
         let cw = 0, ch = 0, hh = 0, y0 = 100, vis = false, raf = 0, last = 0, dead = false, shown = false;
         let budget = 320000, prev = 0, since = 0, seen = 0, slow = 0, sy = -1, rc = rays || rm ? 1 : 0;
         const fit = () => {
@@ -5368,6 +5373,7 @@ class Component extends DCLogic {
         fit();
         if ('ResizeObserver' in window) new ResizeObserver(refit).observe(cv); else window.addEventListener('resize', refit);
         window.addEventListener('load', refit);
+        window.addEventListener('rk-theme', () => { if (dead) return; setTimeout(() => { if (dead) return; cols(); if (vis && shown) paint(performance.now()); }, 80); });
         document.addEventListener('visibilitychange', kick);
         if ('IntersectionObserver' in window) {
           new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; kick(); }).observe(cv);
@@ -5384,16 +5390,22 @@ class Component extends DCLogic {
     document.addEventListener('click', (e) => {
       const b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
       if (!b) return;
-      const light = root.getAttribute('data-theme') !== 'light';
-      if (light) {
-        if (!document.getElementById('lightCss')) {
-          const l = document.createElement('link');
-          l.id = 'lightCss'; l.rel = 'stylesheet'; l.href = window.__lightCss || 'light.css';
+      const cur = root.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : cur === 'light' ? 'gold' : 'dark';
+      const say = () => { try { window.dispatchEvent(new Event('rk-theme')); } catch (err) {} };
+      ['light', 'gold'].forEach((k) => {
+        let l = document.getElementById('themeCss-' + k);
+        if (k === next && !l) {
+          l = document.createElement('link');
+          l.id = 'themeCss-' + k; l.rel = 'stylesheet'; l.href = (window.__themeCss || {})[k] || (k + '.css');
+          l.onload = say;
           document.head.appendChild(l);
         }
-        root.setAttribute('data-theme', 'light');
-      } else root.removeAttribute('data-theme');
-      try { localStorage.setItem('rk-theme', light ? 'light' : 'dark'); } catch (err) {}
+        if (l) l.disabled = k !== next;
+      });
+      if (next === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rk-theme', next); } catch (err) {}
+      say();
     });
   }
   copyInit() {

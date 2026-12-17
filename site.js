@@ -1668,13 +1668,13 @@ class Component extends DCLogic {
       '#else',
       'precision mediump float;',
       '#endif',
-      'uniform vec2 uR;uniform float uS,uT,uP,uM,uY;uniform vec3 uA;',
+      'uniform vec2 uR;uniform float uS,uT,uP,uM,uY;uniform vec3 uA,uB,uC;',
       'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
       'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s/.875;}',
       'void main(){',
       '  vec2 P=vec2(gl_FragCoord.x,uR.y*uS-gl_FragCoord.y)/uS;',
-      '  vec3 amber=vec3(1.,.71,.28),vio=vec3(.61,.36,1.),col=vec3(0.);',
+      '  vec3 amber=uB,vio=uC,col=vec3(0.);',
       '  if(uM<.5){',
       '    float R=clamp(uR.x*.85,340.,1150.);',
       '    vec2 q=P-vec2(uR.x*.5,uY+(1.-uP)*64.+R);',
@@ -1702,8 +1702,8 @@ class Component extends DCLogic {
       '  gl_FragColor=vec4(col,max(col.r,max(col.g,col.b)));',
       '}'
     ].join('\n');
-    const hex = (v) => {
-      const m = /^#?([0-9a-f]{6})$/i.exec((v || '').trim());
+    const hex = (v, d) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec((v || '').trim()) || /^#?([0-9a-f]{6})$/i.exec(d);
       if (!m) return [1, 0.36, 0.54];
       const x = parseInt(m[1], 16);
       return [(x >> 16 & 255) / 255, (x >> 8 & 255) / 255, (x & 255) / 255];
@@ -1728,10 +1728,14 @@ class Component extends DCLogic {
         const loc = gl.getAttribLocation(pr, 'p');
         gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         const U = {};
-        ['uR', 'uS', 'uT', 'uP', 'uM', 'uY', 'uA'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+        ['uR', 'uS', 'uT', 'uP', 'uM', 'uY', 'uA', 'uB', 'uC'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
         const rays = cv.getAttribute('data-gl') === 'rays';
-        const acc = hex(getComputedStyle(host).getPropertyValue('--a'));
-        gl.uniform1f(U.uM, rays ? 1 : 0); gl.uniform3f(U.uA, acc[0], acc[1], acc[2]);
+        const cols = () => {
+          const cs = getComputedStyle(host);
+          const a = hex(cs.getPropertyValue('--a'), '#FF5C8A'), b = hex(cs.getPropertyValue('--gl-a'), '#FFB547'), c = hex(cs.getPropertyValue('--gl-c'), '#9B5CFF');
+          gl.uniform3f(U.uA, a[0], a[1], a[2]); gl.uniform3f(U.uB, b[0], b[1], b[2]); gl.uniform3f(U.uC, c[0], c[1], c[2]);
+        };
+        gl.uniform1f(U.uM, rays ? 1 : 0); cols();
         let cw = 0, ch = 0, hh = 0, y0 = 100, vis = false, raf = 0, last = 0, dead = false, shown = false;
         let budget = 320000, prev = 0, since = 0, seen = 0, slow = 0, sy = -1, rc = rays || rm ? 1 : 0;
         const fit = () => {
@@ -1790,6 +1794,7 @@ class Component extends DCLogic {
         fit();
         if ('ResizeObserver' in window) new ResizeObserver(refit).observe(cv); else window.addEventListener('resize', refit);
         window.addEventListener('load', refit);
+        window.addEventListener('rk-theme', () => { if (dead) return; setTimeout(() => { if (dead) return; cols(); if (vis && shown) paint(performance.now()); }, 80); });
         document.addEventListener('visibilitychange', kick);
         if ('IntersectionObserver' in window) {
           new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; kick(); }).observe(cv);
@@ -1806,16 +1811,22 @@ class Component extends DCLogic {
     document.addEventListener('click', (e) => {
       const b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
       if (!b) return;
-      const light = root.getAttribute('data-theme') !== 'light';
-      if (light) {
-        if (!document.getElementById('lightCss')) {
-          const l = document.createElement('link');
-          l.id = 'lightCss'; l.rel = 'stylesheet'; l.href = window.__lightCss || 'light.css';
+      const cur = root.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : cur === 'light' ? 'gold' : 'dark';
+      const say = () => { try { window.dispatchEvent(new Event('rk-theme')); } catch (err) {} };
+      ['light', 'gold'].forEach((k) => {
+        let l = document.getElementById('themeCss-' + k);
+        if (k === next && !l) {
+          l = document.createElement('link');
+          l.id = 'themeCss-' + k; l.rel = 'stylesheet'; l.href = (window.__themeCss || {})[k] || (k + '.css');
+          l.onload = say;
           document.head.appendChild(l);
         }
-        root.setAttribute('data-theme', 'light');
-      } else root.removeAttribute('data-theme');
-      try { localStorage.setItem('rk-theme', light ? 'light' : 'dark'); } catch (err) {}
+        if (l) l.disabled = k !== next;
+      });
+      if (next === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rk-theme', next); } catch (err) {}
+      say();
     });
   }
   copyInit() {

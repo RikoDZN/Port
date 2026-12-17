@@ -10,12 +10,14 @@
 import re
 import colorsys
 
-# Sections that stay dark in both themes (they also get a dark background of their own).
-DARK_SECTIONS = ['.ld', '.hw', '.shd', '.chs', '.wk', '.cta', '.foot', '.tapes', '.proc']
-# Smaller pieces that stay dark wherever they are (overlays on art, the floating nav, the viewer).
-DARK_ISLANDS = ['.nav', '.lbx', '.toast', '.g', '.card-img', '.bud', '.ab-art']
+# Riko wants light mode light EVERYWHERE (Dec 17), so no section stays dark.
+DARK_SECTIONS = []
+# The only things that keep their dark styling are small labels laid directly on a picture (white text on a dark fade
+# is what stays readable on any art) and the sunset banner, which is a colour block with its own dark text.
+DARK_ISLANDS = ['.g', '.card-img', '.bud', '.ab-art']
 DARK = DARK_SECTIONS + DARK_ISLANDS
 
+MODE = 'light'  # set by build() / build_gold()
 KEEP_VARS = {'--a', '--sun', '--sun-t', '--on-sun', '--sh', '--sh-sun'}
 PAGE_BG = '#F4F2F9'
 
@@ -72,7 +74,34 @@ def _fmt(r, g, b, a):
     return 'rgba(%d,%d,%d,%s)' % (R, G, B, ('%.3f' % a).rstrip('0').rstrip('.'))
 
 
+def _gold(tok):
+    """Black & gold: neutrals lose the purple and go warm, every brand colour moves onto a gold-to-bronze ramp."""
+    c = _parse(tok)
+    if c is None:
+        return tok
+    r, g, b, a = c
+    if a == 0:
+        return tok
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    deg = h * 360
+    if s < 0.30 or l < 0.13 or l > 0.93:
+        if l < 0.13:
+            return _fmt(*colorsys.hls_to_rgb(0.11, l * 0.82, min(s, 0.5) * 0.35), a)
+        return _fmt(*colorsys.hls_to_rgb(0.11, l, min(s, 0.35) * 0.55), a)
+    if 75 <= deg <= 200:  # greens and cyans are status colours, leave them
+        return tok
+    if 20 <= deg < 75:
+        nh, nl, ns = 44 / 360, l * 0.94, min(s, 0.84)
+    elif 200 < deg < 300:
+        nh, nl, ns = 32 / 360, l * 0.62, min(s, 0.80)
+    else:
+        nh, nl, ns = 41 / 360, min(0.9, l * 1.04), min(s, 0.74)
+    return _fmt(*colorsys.hls_to_rgb(nh, nl, ns), a)
+
+
 def _map(tok, kind):
+    if MODE == 'gold':
+        return _gold(tok)
     c = _parse(tok)
     if c is None:
         return tok
@@ -109,7 +138,8 @@ def _value(val, kind):
         return '\x00%d\x00' % (len(urls) - 1)
 
     v = URL_RE.sub(stash, val)
-    v = SH_RE.sub(lambda m: 'rgb(var(--sh) / %s)' % ('%.3f' % max(0.03, float(m.group(1)) * 0.24)).rstrip('0'), v)
+    if MODE == 'light':
+        v = SH_RE.sub(lambda m: 'rgb(var(--sh) / %s)' % ('%.3f' % max(0.03, float(m.group(1)) * 0.24)).rstrip('0'), v)
     v = COLOR_RE.sub(lambda m: _map(m.group(0), kind), v)
     return re.sub('\x00(\\d+)\x00', lambda m: urls[int(m.group(1))], v)
 
@@ -153,7 +183,9 @@ def _selector(sel):
         main = main.rstrip()
         if main.startswith(':root') or main.startswith('html'):
             rest = main[5:] if main.startswith(':root') else main[4:]
-            out.append(':root:where([data-theme="light"])' + rest + pe)
+            out.append(':root:where([data-theme="%s"])' % MODE + rest + pe)
+        elif MODE == 'gold':
+            out.append(':where(html[data-theme="gold"]) ' + (main or '*') + pe)
         else:
             out.append(_PRE + (main or '*') + _NOT + pe)
     return ','.join(out)
@@ -168,7 +200,7 @@ def _decls(body):
         prop, val = prop.strip(), val.strip()
         low = prop.lower()
         if low.startswith('--'):
-            if low in KEEP_VARS or not (COLOR_RE.search(val) or SH_RE.search(val)):
+            if (MODE == 'light' and low in KEEP_VARS) or not (COLOR_RE.search(val) or SH_RE.search(val)):
                 continue
             nv = _value(val, 'bg')
             if nv != val:
@@ -211,6 +243,10 @@ def _walk(css, tokens):
                 inner = _walk(body, tokens)
                 if inner:
                     out.append('%s{%s}' % (prelude, inner))
+            elif MODE == 'gold' and 'keyframes' in name:
+                nb = _value(body, 'bg')  # keyframes cannot be scoped: gold.css is only enabled while gold is on
+                if nb != body:
+                    out.append('%s{%s}' % (prelude, nb))
             continue
         ds = _decls(body)
         if not ds:
@@ -222,6 +258,8 @@ def _walk(css, tokens):
 
 
 def build(css):
+    global MODE
+    MODE = 'light'
     css = re.sub(r'/\*[\s\S]*?\*/', '', css)
     tokens = []
     rules = _walk(css, tokens)
@@ -235,7 +273,23 @@ def build(css):
     tail = '\n'.join([
         '/* Dark zones: give them back the dark tokens and a dark floor. */',
         '%s:is(%s){%s;color:var(--ink)}' % (_PRE, zone, restore),
-        '%s:is(%s){background-color:#07060A}' % (_PRE, ','.join(DARK_SECTIONS)),
+        ('%s:is(%s){background-color:#07060A}' % (_PRE, ','.join(DARK_SECTIONS))) if DARK_SECTIONS else '',
         'html[data-theme="light"] :is(.svc,.proc) > .glow-cv{display:none}',
     ])
     return head + '\n' + rules + '\n' + tail + '\n'
+
+
+def build_gold(css):
+    """gold.css: the black & gold look. Applies everywhere (no dark zones). Loaded and enabled only while it is chosen."""
+    global MODE
+    MODE = 'gold'
+    css = re.sub(r'/\*[\s\S]*?\*/', '', css)
+    rules = _walk(css, [])
+    out = '\n'.join([
+        '/* Black & gold look. GENERATED by tools/light.py from site.css. Do not edit by hand. */',
+        rules,
+        'html[data-theme="gold"] body{background:%s}' % _gold('#07060A'),
+        'html[data-theme="gold"] .v2{--a:%s !important;--sh:8 6 2;--sh-sun:84 56 6}' % _gold('#FF5C8A'),
+    ]) + '\n'
+    MODE = 'light'
+    return out

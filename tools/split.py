@@ -96,9 +96,12 @@ import light
 light_css = light.build(site_css)
 light_v = short_hash(light_css)
 open(os.path.join(OUT, 'light.css'), 'w', encoding='utf-8').write(light_css)
-THEME_BOOT = ('<script>window.__lightCss="light.css?v=%s";try{if(localStorage.getItem("rk-theme")==="light"){'
-              'document.documentElement.setAttribute("data-theme","light");'
-              'document.write(\'<link rel="stylesheet" id="lightCss" href="\'+window.__lightCss+\'">\')}}catch(e){}</script>' % light_v)
+gold_css = light.build_gold(site_css)
+gold_v = short_hash(gold_css)
+open(os.path.join(OUT, 'gold.css'), 'w', encoding='utf-8').write(gold_css)
+THEME_BOOT = ('<script>window.__themeCss={light:"light.css?v=%s",gold:"gold.css?v=%s"};try{var t=localStorage.getItem("rk-theme");'
+              'if(t==="light"||t==="gold"){document.documentElement.setAttribute("data-theme",t);'
+              'document.write(\'<link rel="stylesheet" id="themeCss-\'+t+\'" href="\'+window.__themeCss[t]+\'">\')}}catch(e){}</script>' % (light_v, gold_v))
 head_part = (
     head_part[:style_m.start()]
     + f'<link rel="stylesheet" href="site.css?v={css_v}">'
@@ -122,6 +125,7 @@ tail_part = (
 css_gz = len(gzip.compress(site_css.encode('utf-8')))
 js_gz = len(gzip.compress(site_js.encode('utf-8')))
 print(f'site.css?v={css_v}  raw {len(site_css) / 1024:.1f} KB, gzip {css_gz / 1024:.1f} KB')
+print(f'gold.css?v={gold_v}  raw {len(gold_css) / 1024:.1f} KB (loads only for the black & gold look)')
 print(f'light.css?v={light_v} raw {len(light_css) / 1024:.1f} KB, gzip {len(gzip.compress(light_css.encode("utf-8"))) / 1024:.1f} KB (loads only in light mode)')
 print(f'site.js?v={js_v}   raw {len(site_js) / 1024:.1f} KB, gzip {js_gz / 1024:.1f} KB')
 

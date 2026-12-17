@@ -1638,6 +1638,7 @@ class Component extends DCLogic {
   }
   copyText(text, label) {
     const done = () => this.showToast(label || 'Copied to clipboard!');
+    const fail = () => this.showToast(text.length < 60 ? "Couldn't copy. It's: " + text : "Couldn't copy. Select the text and copy it by hand.");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => {
         try {
@@ -1645,7 +1646,7 @@ class Component extends DCLogic {
           ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
           document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
           done();
-        } catch (e) {}
+        } catch (e) { fail(); }
       });
     } else {
       try {
@@ -1809,6 +1810,8 @@ class Component extends DCLogic {
     window.__rkTheme = 1;
     const root = document.documentElement;
     document.addEventListener('click', (e) => {
+      const sk = e.target && e.target.closest ? e.target.closest('.skip') : null;
+      if (sk) { const c = document.getElementById('content'); if (c) { e.preventDefault(); c.focus({ preventScroll: true }); } return; }
       const b = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
       if (!b) return;
       const cur = root.getAttribute('data-theme') || 'dark';

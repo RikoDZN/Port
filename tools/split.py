@@ -8,6 +8,10 @@ import sys
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'full.html')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 full = open(SRC, encoding='utf-8').read()
+# Stamp the footer's "Updated <month year>" with the month of this build.
+import datetime, re as _re
+_now = datetime.date.today()
+full = _re.sub(r'<time class="upd"[^>]*>[^<]*</time>', '<time class="upd" datetime="%s">%s</time>' % (_now.strftime('%Y-%m'), _now.strftime('%B %Y')), full)
 
 ta = full.index('<template id="dc-tpl">')
 tb = full.index('</template>', ta)

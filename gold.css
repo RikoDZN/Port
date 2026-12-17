@@ -754,6 +754,11 @@
 :where(html[data-theme="gold"]) .th-tog:hover{color:var(--ink);border-color:rgba(242,219,169,0.6);background:rgba(236,201,125,0.14)}
 :where(html[data-theme="gold"]) .v2{--gl-a:#EFC144;--gl-c:#C27116}
 :where(html[data-theme="gold"]) button.isl-link{background:none;border:0;color:inherit}
+:where(html[data-theme="gold"]) .skip{background:var(--ink);color:var(--bg);text-decoration:none}
+:where(html[data-theme="gold"]) #content{outline:none}
+:where(html[data-theme="gold"]) .pgbar{background:var(--sun)}
+@media print{:root:where([data-theme="gold"]),:where(html[data-theme="gold"]) body,:where(html[data-theme="gold"]) .v2{background:#FFFFFF !important}
+:where(html[data-theme="gold"]) .v2 *,:where(html[data-theme="gold"]) .v2 *::before,:where(html[data-theme="gold"]) .v2 *::after{color:#161512 !important;-webkit-text-fill-color:#161512 !important;background:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;border-color:#D2CFC8 !important}}
 :where(html[data-theme="gold"]) .ch-scroll-cue{color:var(--ink)}
 :where(html[data-theme="gold"]) .bud .b-a{box-shadow:0 14px 32px -10px rgb(var(--sh-sun) / 0.55) !important}
 :where(html[data-theme="gold"]) .bud-rng[aria-pressed="true"]{box-shadow:0 8px 20px -6px rgb(var(--sh-sun) / 0.5) !important}
